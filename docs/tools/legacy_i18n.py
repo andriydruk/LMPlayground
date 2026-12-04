@@ -4173,7 +4173,7 @@ for _code, _v in CHAT_I18N.items():
 # Build the bundle.
 # ============================================================
 # ============================================================
-# iOS — the App Store listing is coming soon, so the site names both platforms.
+# iOS — the app is on the App Store, so the site names both platforms.
 # IOS_WEB holds website-original strings. IOS_APP holds the iOS app's own FAQ and
 # privacy translations (ios/LMPlayground/Localizable.xcstrings): where the two
 # apps differ, faq.aN shows both answers under a platform label.
@@ -4184,7 +4184,7 @@ IOS_WEB = {
     "nav.cta": "Get the app",
     "faq.a1": "LM Playground lets you run large language models directly on your Android device, iPhone or iPad. All processing happens locally – no cloud servers needed.",
     "faq.ios.q": "Is LM Playground available on iPhone and iPad?",
-    "faq.ios.a": "Coming soon to the App Store. LM Playground for iOS will need iOS 26 or later and an iPhone 15 Pro or newer, or an iPad with an M1 chip or newer. Chat, vision, documents, dictation and tools all run on your device, just as they do on Android.",
+    "faq.ios.a": "Yes, it’s on the App Store. LM Playground for iOS needs iOS 26 or later and an iPhone 15 Pro or newer, or an iPad with an M1 chip or newer. Chat, vision, documents, dictation and tools all run on your device, just as they do on Android.",
   },
   "de": {
     "store.ios": "App Store (Bald)",
@@ -4193,7 +4193,7 @@ IOS_WEB = {
     "footer.about": "Open-Source-App, um große Sprachmodelle lokal auszuführen – auf Android und bald auch auf iPhone und iPad. Aufgebaut auf llama.cpp. MIT-lizenziert.",
     "pillar4.body": "Modelle haben mehrere Gigabyte. Auf Android lädst du sie in einen beliebigen Ordner — internen Speicher, SD-Karte oder externe Festplatte — und verschiebst sie jederzeit. Auf iPhone und iPad liegen sie in der Dateien-App.",
     "faq.ios.q": "Gibt es LM Playground für iPhone und iPad?",
-    "faq.ios.a": "Bald im App Store. LM Playground für iOS wird iOS 26 oder neuer und ein iPhone 15 Pro oder neuer oder ein iPad mit M1-Chip oder neuer benötigen. Chat, Bilder, Dokumente, Diktat und Werkzeuge laufen wie auf Android direkt auf deinem Gerät.",
+    "faq.ios.a": "Ja, die App ist im App Store erhältlich. LM Playground für iOS benötigt iOS 26 oder neuer und ein iPhone 15 Pro oder neuer oder ein iPad mit M1-Chip oder neuer. Chat, Bilder, Dokumente, Diktat und Werkzeuge laufen wie auf Android direkt auf deinem Gerät.",
   },
   "es": {
     "store.ios": "App Store (Próximamente)",
@@ -4202,7 +4202,7 @@ IOS_WEB = {
     "footer.about": "App de código abierto para ejecutar grandes modelos de lenguaje localmente en Android, y pronto en iPhone y iPad. Construida sobre llama.cpp. Licencia MIT.",
     "pillar4.body": "Los modelos pesan varios gigabytes. En Android, descárgalos a cualquier carpeta — almacenamiento interno, tarjeta SD o disco externo — y muévelos cuando quieras. En iPhone y iPad, están en la app Archivos.",
     "faq.ios.q": "¿LM Playground está disponible para iPhone y iPad?",
-    "faq.ios.a": "Próximamente en el App Store. LM Playground para iOS necesitará iOS 26 o posterior y un iPhone 15 Pro o más reciente, o un iPad con chip M1 o más reciente. El chat, la visión, los documentos, el dictado y las herramientas funcionan en tu dispositivo, igual que en Android.",
+    "faq.ios.a": "Sí, ya está en el App Store. LM Playground para iOS necesita iOS 26 o posterior y un iPhone 15 Pro o más reciente, o un iPad con chip M1 o más reciente. El chat, la visión, los documentos, el dictado y las herramientas funcionan en tu dispositivo, igual que en Android.",
   },
   "fr": {
     "store.ios": "App Store (Bientôt)",
@@ -4211,7 +4211,7 @@ IOS_WEB = {
     "footer.about": "App open-source pour exécuter de grands modèles de langage localement sur Android, et bientôt sur iPhone et iPad. Construite sur llama.cpp. Licence MIT.",
     "pillar4.body": "Les modèles font plusieurs gigaoctets. Sur Android, téléchargez-les dans n'importe quel dossier — stockage interne, carte SD ou disque externe — et déplacez-les à tout moment. Sur iPhone et iPad, ils se trouvent dans l'app Fichiers.",
     "faq.ios.q": "LM Playground est-il disponible sur iPhone et iPad ?",
-    "faq.ios.a": "Bientôt sur l'App Store. LM Playground pour iOS nécessitera iOS 26 ou version ultérieure et un iPhone 15 Pro ou plus récent, ou un iPad avec puce M1 ou plus récente. Le chat, la vision, les documents, la dictée et les outils fonctionnent sur votre appareil, comme sur Android.",
+    "faq.ios.a": "Oui, elle est disponible sur l’App Store. LM Playground pour iOS nécessite iOS 26 ou version ultérieure et un iPhone 15 Pro ou plus récent, ou un iPad avec puce M1 ou plus récente. Le chat, la vision, les documents, la dictée et les outils fonctionnent sur votre appareil, comme sur Android.",
   },
   "it": {
     "store.ios": "App Store (In arrivo)",
@@ -4220,7 +4220,7 @@ IOS_WEB = {
     "footer.about": "App open source per eseguire grandi modelli di linguaggio in locale su Android e presto su iPhone e iPad. Costruita su llama.cpp. Licenza MIT.",
     "pillar4.body": "I modelli pesano vari gigabyte. Su Android, scaricali in qualsiasi cartella — memoria interna, scheda SD o disco esterno — e spostali quando vuoi. Su iPhone e iPad, si trovano nell'app File.",
     "faq.ios.q": "LM Playground è disponibile per iPhone e iPad?",
-    "faq.ios.a": "In arrivo sull'App Store. LM Playground per iOS richiederà iOS 26 o versioni successive e un iPhone 15 Pro o più recente, oppure un iPad con chip M1 o più recente. Chat, visione, documenti, dettatura e strumenti funzionano sul tuo dispositivo, proprio come su Android.",
+    "faq.ios.a": "Sì, è disponibile sull'App Store. LM Playground per iOS richiede iOS 26 o versioni successive e un iPhone 15 Pro o più recente, oppure un iPad con chip M1 o più recente. Chat, visione, documenti, dettatura e strumenti funzionano sul tuo dispositivo, proprio come su Android.",
   },
   "pt": {
     "store.ios": "App Store (Em breve)",
@@ -4229,7 +4229,7 @@ IOS_WEB = {
     "footer.about": "App de código aberto para rodar grandes modelos de linguagem localmente no Android e, em breve, no iPhone e iPad. Construído sobre llama.cpp. Licença MIT.",
     "pillar4.body": "Os modelos têm vários gigabytes. No Android, baixe-os para qualquer pasta — armazenamento interno, cartão SD ou disco externo — e mova-os quando quiser. No iPhone e iPad, eles ficam no app Arquivos.",
     "faq.ios.q": "O LM Playground está disponível para iPhone e iPad?",
-    "faq.ios.a": "Em breve na App Store. O LM Playground para iOS vai exigir iOS 26 ou posterior e um iPhone 15 Pro ou mais recente, ou um iPad com chip M1 ou mais recente. Chat, visão, documentos, ditado e ferramentas funcionam no seu dispositivo, assim como no Android.",
+    "faq.ios.a": "Sim, já está na App Store. O LM Playground para iOS exige iOS 26 ou posterior e um iPhone 15 Pro ou mais recente, ou um iPad com chip M1 ou mais recente. Chat, visão, documentos, ditado e ferramentas funcionam no seu dispositivo, assim como no Android.",
   },
   "nl": {
     "store.ios": "App Store (Binnenkort)",
@@ -4238,7 +4238,7 @@ IOS_WEB = {
     "footer.about": "Open-source app om grote taalmodellen lokaal te draaien op Android en binnenkort op iPhone en iPad. Gebouwd op llama.cpp. MIT-licentie.",
     "pillar4.body": "Modellen zijn meerdere gigabytes. Op Android download je ze naar elke map — interne opslag, SD-kaart of externe schijf — en verplaats je ze wanneer je wilt. Op iPhone en iPad staan ze in de Bestanden-app.",
     "faq.ios.q": "Is LM Playground beschikbaar voor iPhone en iPad?",
-    "faq.ios.a": "Binnenkort in de App Store. LM Playground voor iOS vereist iOS 26 of nieuwer en een iPhone 15 Pro of nieuwer, of een iPad met een M1-chip of nieuwer. Chat, beeldherkenning, documenten, dicteren en tools draaien op je apparaat, net als op Android.",
+    "faq.ios.a": "Ja, de app staat in de App Store. LM Playground voor iOS vereist iOS 26 of nieuwer en een iPhone 15 Pro of nieuwer, of een iPad met een M1-chip of nieuwer. Chat, beeldherkenning, documenten, dicteren en tools draaien op je apparaat, net als op Android.",
   },
   "pl": {
     "store.ios": "App Store (Wkrótce)",
@@ -4247,7 +4247,7 @@ IOS_WEB = {
     "footer.about": "Otwartoźródłowa aplikacja do uruchamiania dużych modeli językowych lokalnie na Androidzie, a wkrótce także na iPhonie i iPadzie. Zbudowana na llama.cpp. Licencja MIT.",
     "pillar4.body": "Modele mają wiele gigabajtów. Na Androidzie pobieraj je do dowolnego folderu — pamięci wewnętrznej, karty SD lub zewnętrznego dysku — i przenoś w dowolnej chwili. Na iPhonie i iPadzie znajdziesz je w aplikacji Pliki.",
     "faq.ios.q": "Czy LM Playground jest dostępny na iPhone'a i iPada?",
-    "faq.ios.a": "Wkrótce w App Store. LM Playground na iOS będzie wymagać iOS 26 lub nowszego oraz iPhone'a 15 Pro lub nowszego albo iPada z czipem M1 lub nowszym. Czat, obrazy, dokumenty, dyktowanie i narzędzia działają na Twoim urządzeniu, tak jak na Androidzie.",
+    "faq.ios.a": "Tak, jest już w App Store. LM Playground na iOS wymaga iOS 26 lub nowszego oraz iPhone'a 15 Pro lub nowszego albo iPada z czipem M1 lub nowszym. Czat, obrazy, dokumenty, dyktowanie i narzędzia działają na Twoim urządzeniu, tak jak na Androidzie.",
   },
   "cs": {
     "store.ios": "App Store (Brzy)",
@@ -4256,7 +4256,7 @@ IOS_WEB = {
     "footer.about": "Open-source aplikace pro spouštění velkých jazykových modelů lokálně na Androidu a brzy i na iPhonu a iPadu. Postavena na llama.cpp. Licence MIT.",
     "pillar4.body": "Modely mají několik gigabajtů. Na Androidu je stáhněte do libovolné složky — interní úložiště, SD karta nebo externí disk — a kdykoli je přesuňte. Na iPhonu a iPadu jsou v aplikaci Soubory.",
     "faq.ios.q": "Je LM Playground dostupný pro iPhone a iPad?",
-    "faq.ios.a": "Brzy v App Store. LM Playground pro iOS bude vyžadovat iOS 26 nebo novější a iPhone 15 Pro nebo novější, případně iPad s čipem M1 nebo novějším. Chat, rozpoznávání obrázků, dokumenty, diktování a nástroje běží na vašem zařízení, stejně jako na Androidu.",
+    "faq.ios.a": "Ano, je v App Store. LM Playground pro iOS vyžaduje iOS 26 nebo novější a iPhone 15 Pro nebo novější, případně iPad s čipem M1 nebo novějším. Chat, rozpoznávání obrázků, dokumenty, diktování a nástroje běží na vašem zařízení, stejně jako na Androidu.",
   },
   "uk": {
     "store.ios": "App Store (Незабаром)",
@@ -4265,7 +4265,7 @@ IOS_WEB = {
     "footer.about": "Open-source застосунок для запуску великих мовних моделей локально на Android, а незабаром і на iPhone та iPad. Побудовано на llama.cpp. Ліцензія MIT.",
     "pillar4.body": "Моделі важать кілька гігабайтів. На Android завантажуй у будь-яку папку — внутрішнє сховище, SD-карту чи зовнішній диск — і переміщуй коли захочеш. На iPhone та iPad вони лежать у застосунку «Файли».",
     "faq.ios.q": "Чи доступний LM Playground на iPhone та iPad?",
-    "faq.ios.a": "Незабаром в App Store. LM Playground для iOS потребуватиме iOS 26 або новішої версії та iPhone 15 Pro або новішого чи iPad із чипом M1 або новішим. Чат, зображення, документи, диктування та інструменти працюють на вашому пристрої, так само як на Android.",
+    "faq.ios.a": "Так, він уже в App Store. LM Playground для iOS потребує iOS 26 або новішої версії та iPhone 15 Pro або новішого чи iPad із чипом M1 або новішим. Чат, зображення, документи, диктування та інструменти працюють на вашому пристрої, так само як на Android.",
   },
   "da": {
     "store.ios": "App Store (Snart)",
@@ -4274,7 +4274,7 @@ IOS_WEB = {
     "footer.about": "Open source-app til at køre store sprogmodeller lokalt på Android og snart på iPhone og iPad. Bygget på llama.cpp. MIT-licens.",
     "pillar4.body": "Modeller fylder flere gigabyte. På Android henter du dem til en hvilken som helst mappe — intern lagerplads, SD-kort eller ekstern disk — og flytter dem, når du vil. På iPhone og iPad ligger de i appen Arkiver.",
     "faq.ios.q": "Findes LM Playground til iPhone og iPad?",
-    "faq.ios.a": "Kommer snart i App Store. LM Playground til iOS vil kræve iOS 26 eller nyere og en iPhone 15 Pro eller nyere, eller en iPad med M1-chip eller nyere. Chat, billedgenkendelse, dokumenter, diktering og værktøjer kører på din enhed, ligesom på Android.",
+    "faq.ios.a": "Ja, den findes i App Store. LM Playground til iOS kræver iOS 26 eller nyere og en iPhone 15 Pro eller nyere, eller en iPad med M1-chip eller nyere. Chat, billedgenkendelse, dokumenter, diktering og værktøjer kører på din enhed, ligesom på Android.",
   },
   "nb": {
     "store.ios": "App Store (Snart)",
@@ -4283,7 +4283,7 @@ IOS_WEB = {
     "footer.about": "Open source-app for å kjøre store språkmodeller lokalt på Android og snart på iPhone og iPad. Bygget på llama.cpp. MIT-lisens.",
     "pillar4.body": "Modeller er flere gigabyte. På Android laster du dem ned til hvilken som helst mappe — intern lagring, SD-kort eller ekstern disk — og flytter dem når du vil. På iPhone og iPad ligger de i Filer-appen.",
     "faq.ios.q": "Finnes LM Playground for iPhone og iPad?",
-    "faq.ios.a": "Kommer snart til App Store. LM Playground for iOS vil kreve iOS 26 eller nyere og en iPhone 15 Pro eller nyere, eller en iPad med M1-brikke eller nyere. Chat, bildeforståelse, dokumenter, diktering og verktøy kjører på enheten din, akkurat som på Android.",
+    "faq.ios.a": "Ja, den er tilgjengelig i App Store. LM Playground for iOS krever iOS 26 eller nyere og en iPhone 15 Pro eller nyere, eller en iPad med M1-brikke eller nyere. Chat, bildeforståelse, dokumenter, diktering og verktøy kjører på enheten din, akkurat som på Android.",
   },
   "sv": {
     "store.ios": "App Store (Snart)",
@@ -4292,7 +4292,7 @@ IOS_WEB = {
     "footer.about": "Open source-app för att köra stora språkmodeller lokalt på Android och snart på iPhone och iPad. Byggd på llama.cpp. MIT-licens.",
     "pillar4.body": "Modellerna är flera gigabyte. På Android laddar du ner dem till valfri mapp — intern lagring, SD-kort eller extern disk — och flyttar dem när du vill. På iPhone och iPad finns de i appen Filer.",
     "faq.ios.q": "Finns LM Playground för iPhone och iPad?",
-    "faq.ios.a": "Kommer snart till App Store. LM Playground för iOS kommer att kräva iOS 26 eller senare och en iPhone 15 Pro eller nyare, eller en iPad med M1-chip eller nyare. Chatt, bildanalys, dokument, diktering och verktyg körs på din enhet, precis som på Android.",
+    "faq.ios.a": "Ja, den finns på App Store. LM Playground för iOS kräver iOS 26 eller senare och en iPhone 15 Pro eller nyare, eller en iPad med M1-chip eller nyare. Chatt, bildanalys, dokument, diktering och verktyg körs på din enhet, precis som på Android.",
   },
   "fi": {
     "store.ios": "App Store (Tulossa)",
@@ -4301,7 +4301,7 @@ IOS_WEB = {
     "footer.about": "Avoimen lähdekoodin sovellus suurten kielimallien ajamiseen paikallisesti Androidilla ja pian myös iPhonella ja iPadilla. Rakennettu llama.cpp:n päälle. MIT-lisenssi.",
     "pillar4.body": "Mallit ovat usean gigatavun kokoisia. Androidilla lataat ne mihin tahansa kansioon — sisäiseen muistiin, SD-kortille tai ulkoiselle levylle — ja siirrät milloin haluat. iPhonella ja iPadilla ne ovat Tiedostot-apissa.",
     "faq.ios.q": "Onko LM Playground saatavilla iPhonelle ja iPadille?",
-    "faq.ios.a": "Tulossa pian App Storeen. LM Playground iOS:lle vaatii iOS 26:n tai uudemman ja iPhone 15 Pron tai uudemman tai iPadin, jossa on M1-siru tai uudempi. Keskustelu, kuvat, asiakirjat, sanelu ja työkalut toimivat laitteellasi aivan kuten Androidilla.",
+    "faq.ios.a": "Kyllä, se on App Storessa. LM Playground iOS:lle vaatii iOS 26:n tai uudemman ja iPhone 15 Pron tai uudemman tai iPadin, jossa on M1-siru tai uudempi. Keskustelu, kuvat, asiakirjat, sanelu ja työkalut toimivat laitteellasi aivan kuten Androidilla.",
   },
   "ro": {
     "store.ios": "App Store (În curând)",
@@ -4310,7 +4310,7 @@ IOS_WEB = {
     "footer.about": "Aplicație open source pentru a rula modele lingvistice mari local pe Android și, în curând, pe iPhone și iPad. Construită pe llama.cpp. Licență MIT.",
     "pillar4.body": "Modelele au mai mulți gigaocteți. Pe Android, descarcă-le în orice folder — stocare internă, card SD sau disc extern — și mută-le oricând. Pe iPhone și iPad, se află în aplicația Fișiere.",
     "faq.ios.q": "Este LM Playground disponibil pentru iPhone și iPad?",
-    "faq.ios.a": "În curând în App Store. LM Playground pentru iOS va necesita iOS 26 sau o versiune ulterioară și un iPhone 15 Pro sau mai nou ori un iPad cu cip M1 sau mai nou. Chatul, viziunea, documentele, dictarea și instrumentele rulează pe dispozitivul tău, la fel ca pe Android.",
+    "faq.ios.a": "Da, este disponibilă în App Store. LM Playground pentru iOS necesită iOS 26 sau o versiune ulterioară și un iPhone 15 Pro sau mai nou ori un iPad cu cip M1 sau mai nou. Chatul, viziunea, documentele, dictarea și instrumentele rulează pe dispozitivul tău, la fel ca pe Android.",
   },
   "ja": {
     "store.ios": "App Store(近日公開)",
@@ -4319,7 +4319,7 @@ IOS_WEB = {
     "footer.about": "大規模言語モデルをローカルで実行するオープンソースアプリ。Android に対応し、iPhone と iPad にも近日対応。llama.cppの上に構築。MITライセンス。",
     "pillar4.body": "モデルは数ギガバイト。Android では内部ストレージ、SDカード、外付けドライブなど、どのフォルダーへでもダウンロードでき、いつでも移動できます。iPhone と iPad では「ファイル」アプリに保存されます。",
     "faq.ios.q": "LM Playground は iPhone や iPad で使えますか?",
-    "faq.ios.a": "近日中に App Store で公開予定です。iOS 版には iOS 26 以降と、iPhone 15 Pro 以降、または M1 チップ以降を搭載した iPad が必要です。チャット、画像認識、ドキュメント、音声入力、ツールは Android と同じくデバイス上で動作します。",
+    "faq.ios.a": "はい、App Store で公開中です。iOS 版には iOS 26 以降と、iPhone 15 Pro 以降、または M1 チップ以降を搭載した iPad が必要です。チャット、画像認識、ドキュメント、音声入力、ツールは Android と同じくデバイス上で動作します。",
   },
   "zh": {
     "store.ios": "App Store(即将推出)",
@@ -4328,7 +4328,7 @@ IOS_WEB = {
     "footer.about": "用于在本地运行大语言模型的开源应用，支持 Android，即将支持 iPhone 和 iPad。基于 llama.cpp。MIT 许可证。",
     "pillar4.body": "模型动辄数 GB。在 Android 上，可下载到任何文件夹——内部存储、SD 卡或外置硬盘——并随时移动。在 iPhone 和 iPad 上，模型保存在“文件”App 中。",
     "faq.ios.q": "LM Playground 支持 iPhone 和 iPad 吗？",
-    "faq.ios.a": "即将在 App Store 推出。iOS 版需要 iOS 26 或更高版本，以及 iPhone 15 Pro 或更新机型，或搭载 M1 或更新芯片的 iPad。聊天、图像识别、文档、语音输入和工具都在您的设备上运行，与 Android 版相同。",
+    "faq.ios.a": "是的，现已在 App Store 上架。iOS 版需要 iOS 26 或更高版本，以及 iPhone 15 Pro 或更新机型，或搭载 M1 或更新芯片的 iPad。聊天、图像识别、文档、语音输入和工具都在您的设备上运行，与 Android 版相同。",
   },
   "ko": {
     "store.ios": "App Store (출시 예정)",
@@ -4337,7 +4337,7 @@ IOS_WEB = {
     "footer.about": "대규모 언어 모델을 로컬에서 실행하는 오픈 소스 앱. Android를 지원하며 iPhone과 iPad도 곧 지원합니다. llama.cpp 위에 구축. MIT 라이선스.",
     "pillar4.body": "모델은 수 기가바이트입니다. Android에서는 내부 저장소, SD 카드, 외장 드라이브 등 어떤 폴더로든 다운로드하고 언제든 옮길 수 있습니다. iPhone과 iPad에서는 파일 앱에 보관됩니다.",
     "faq.ios.q": "LM Playground를 iPhone과 iPad에서 사용할 수 있나요?",
-    "faq.ios.a": "곧 App Store에 출시됩니다. iOS 버전을 사용하려면 iOS 26 이상과 iPhone 15 Pro 이상, 또는 M1 칩 이상을 탑재한 iPad가 필요합니다. 채팅, 이미지 인식, 문서, 음성 입력, 도구는 Android와 마찬가지로 기기에서 실행됩니다.",
+    "faq.ios.a": "네, App Store에서 다운로드할 수 있습니다. iOS 버전을 사용하려면 iOS 26 이상과 iPhone 15 Pro 이상, 또는 M1 칩 이상을 탑재한 iPad가 필요합니다. 채팅, 이미지 인식, 문서, 음성 입력, 도구는 Android와 마찬가지로 기기에서 실행됩니다.",
   },
   "vi": {
     "store.ios": "App Store (Sắp ra mắt)",
@@ -4346,7 +4346,7 @@ IOS_WEB = {
     "footer.about": "Ứng dụng mã nguồn mở chạy mô hình ngôn ngữ lớn cục bộ trên Android và sắp có trên iPhone, iPad. Xây dựng trên llama.cpp. Giấy phép MIT.",
     "pillar4.body": "Mô hình nặng nhiều gigabyte. Trên Android, hãy tải vào bất kỳ thư mục nào — bộ nhớ trong, thẻ SD hoặc ổ ngoài — và di chuyển bất cứ lúc nào. Trên iPhone và iPad, mô hình nằm trong ứng dụng Tệp.",
     "faq.ios.q": "LM Playground có dùng được trên iPhone và iPad không?",
-    "faq.ios.a": "Sắp ra mắt trên App Store. LM Playground cho iOS sẽ cần iOS 26 trở lên và iPhone 15 Pro trở lên, hoặc iPad dùng chip M1 trở lên. Trò chuyện, nhận diện hình ảnh, tài liệu, đọc chính tả và công cụ đều chạy trên thiết bị của bạn, giống như trên Android.",
+    "faq.ios.a": "Có, ứng dụng đã có trên App Store. LM Playground cho iOS cần iOS 26 trở lên và iPhone 15 Pro trở lên, hoặc iPad dùng chip M1 trở lên. Trò chuyện, nhận diện hình ảnh, tài liệu, đọc chính tả và công cụ đều chạy trên thiết bị của bạn, giống như trên Android.",
   },
   "th": {
     "store.ios": "App Store (เร็ว ๆ นี้)",
@@ -4355,7 +4355,7 @@ IOS_WEB = {
     "footer.about": "แอปโอเพนซอร์สสำหรับรันโมเดลภาษาขนาดใหญ่ในเครื่องบน Android และจะรองรับ iPhone กับ iPad เร็ว ๆ นี้ สร้างบน llama.cpp สัญญา MIT",
     "pillar4.body": "โมเดลขนาดหลายกิกะไบต์ บน Android ดาวน์โหลดเข้าโฟลเดอร์ใดก็ได้ — หน่วยความจำภายใน การ์ด SD หรือไดรฟ์ภายนอก — และย้ายได้ตลอดเวลา บน iPhone และ iPad โมเดลจะอยู่ในแอปไฟล์",
     "faq.ios.q": "LM Playground ใช้กับ iPhone และ iPad ได้ไหม",
-    "faq.ios.a": "เร็ว ๆ นี้บน App Store LM Playground สำหรับ iOS ต้องใช้ iOS 26 ขึ้นไป และ iPhone 15 Pro ขึ้นไป หรือ iPad ที่ใช้ชิป M1 ขึ้นไป แชต การมองเห็น เอกสาร การป้อนตามคำบอก และเครื่องมือทำงานบนอุปกรณ์ของคุณ เช่นเดียวกับบน Android",
+    "faq.ios.a": "ใช่ มีให้ดาวน์โหลดบน App Store แล้ว LM Playground สำหรับ iOS ต้องใช้ iOS 26 ขึ้นไป และ iPhone 15 Pro ขึ้นไป หรือ iPad ที่ใช้ชิป M1 ขึ้นไป แชต การมองเห็น เอกสาร การป้อนตามคำบอก และเครื่องมือทำงานบนอุปกรณ์ของคุณ เช่นเดียวกับบน Android",
   },
   "in": {
     "store.ios": "App Store (Segera hadir)",
@@ -4364,7 +4364,7 @@ IOS_WEB = {
     "footer.about": "Aplikasi sumber terbuka untuk menjalankan model bahasa besar secara lokal di Android dan segera hadir di iPhone dan iPad. Dibangun di atas llama.cpp. Lisensi MIT.",
     "pillar4.body": "Model berukuran beberapa gigabyte. Di Android, unduh ke folder mana pun — penyimpanan internal, kartu SD, atau drive eksternal — dan pindahkan kapan saja. Di iPhone dan iPad, model tersimpan di app File.",
     "faq.ios.q": "Apakah LM Playground tersedia untuk iPhone dan iPad?",
-    "faq.ios.a": "Segera hadir di App Store. LM Playground untuk iOS memerlukan iOS 26 atau lebih baru dan iPhone 15 Pro atau lebih baru, atau iPad dengan chip M1 atau lebih baru. Chat, visi, dokumen, dikte, dan alat berjalan di perangkat Anda, sama seperti di Android.",
+    "faq.ios.a": "Ya, sudah tersedia di App Store. LM Playground untuk iOS memerlukan iOS 26 atau lebih baru dan iPhone 15 Pro atau lebih baru, atau iPad dengan chip M1 atau lebih baru. Chat, visi, dokumen, dikte, dan alat berjalan di perangkat Anda, sama seperti di Android.",
   },
   "ms": {
     "store.ios": "App Store (Akan datang)",
@@ -4373,7 +4373,7 @@ IOS_WEB = {
     "footer.about": "Aplikasi sumber terbuka untuk menjalankan model bahasa besar secara setempat pada Android dan tidak lama lagi pada iPhone dan iPad. Dibina di atas llama.cpp. Lesen MIT.",
     "pillar4.body": "Model bersaiz beberapa gigabait. Pada Android, muat turun ke mana-mana folder — storan dalaman, kad SD atau pemacu luaran — dan alihkan pada bila-bila masa. Pada iPhone dan iPad, model disimpan dalam app Fail.",
     "faq.ios.q": "Adakah LM Playground tersedia untuk iPhone dan iPad?",
-    "faq.ios.a": "Akan datang ke App Store. LM Playground untuk iOS memerlukan iOS 26 atau lebih baharu dan iPhone 15 Pro atau lebih baharu, atau iPad dengan cip M1 atau lebih baharu. Sembang, penglihatan, dokumen, imlak dan alat berjalan pada peranti anda, sama seperti pada Android.",
+    "faq.ios.a": "Ya, ia kini tersedia di App Store. LM Playground untuk iOS memerlukan iOS 26 atau lebih baharu dan iPhone 15 Pro atau lebih baharu, atau iPad dengan cip M1 atau lebih baharu. Sembang, penglihatan, dokumen, imlak dan alat berjalan pada peranti anda, sama seperti pada Android.",
   },
   "fil": {
     "store.ios": "App Store (Malapit na)",
@@ -4382,7 +4382,7 @@ IOS_WEB = {
     "footer.about": "Open source na app para magpatakbo ng malalaking modelo ng wika nang lokal sa Android, at malapit na sa iPhone at iPad. Itinayo sa llama.cpp. Lisensyang MIT.",
     "pillar4.body": "Ilang gigabyte ang laki ng mga modelo. Sa Android, i-download ang mga ito sa kahit anong folder — internal storage, SD card, o external drive — at ilipat anumang oras. Sa iPhone at iPad, nasa Files app ang mga ito.",
     "faq.ios.q": "Available ba ang LM Playground sa iPhone at iPad?",
-    "faq.ios.a": "Malapit na sa App Store. Kakailanganin ng LM Playground para sa iOS ang iOS 26 o mas bago at iPhone 15 Pro o mas bago, o iPad na may M1 chip o mas bago. Tumatakbo ang chat, vision, mga dokumento, dictation, at mga tool sa iyong device, gaya ng sa Android.",
+    "faq.ios.a": "Oo, nasa App Store na ito. Kailangan ng LM Playground para sa iOS ang iOS 26 o mas bago at iPhone 15 Pro o mas bago, o iPad na may M1 chip o mas bago. Tumatakbo ang chat, vision, mga dokumento, dictation, at mga tool sa iyong device, gaya ng sa Android.",
   },
   "tr": {
     "store.ios": "App Store (Yakında)",
@@ -4391,7 +4391,7 @@ IOS_WEB = {
     "footer.about": "Büyük dil modellerini Android'de ve yakında iPhone ile iPad'de yerel olarak çalıştırmak için açık kaynak uygulama. llama.cpp üzerine inşa edildi. MIT lisanslı.",
     "pillar4.body": "Modeller birkaç gigabayt. Android'de istediğin klasöre indir — dahili depolama, SD kart veya harici disk — ve istediğin zaman taşı. iPhone ve iPad'de Dosyalar uygulamasında dururlar.",
     "faq.ios.q": "LM Playground iPhone ve iPad'de kullanılabilir mi?",
-    "faq.ios.a": "Yakında App Store'da. iOS için LM Playground, iOS 26 veya üstü ile iPhone 15 Pro veya daha yenisini ya da M1 veya daha yeni çipli bir iPad'i gerektirecek. Sohbet, görsel analiz, belgeler, dikte ve araçlar, Android'de olduğu gibi cihazınızda çalışır.",
+    "faq.ios.a": "Evet, App Store'da mevcut. iOS için LM Playground, iOS 26 veya üstü ile iPhone 15 Pro veya daha yenisini ya da M1 veya daha yeni çipli bir iPad'i gerektirir. Sohbet, görsel analiz, belgeler, dikte ve araçlar, Android'de olduğu gibi cihazınızda çalışır.",
   },
   "ar": {
     "store.ios": "App Store (قريبًا)",
@@ -4400,7 +4400,7 @@ IOS_WEB = {
     "footer.about": "تطبيق مفتوح المصدر لتشغيل نماذج اللغة الكبيرة محليًا على Android، وقريبًا على iPhone وiPad. مبنيّ على llama.cpp. مرخّص بـMIT.",
     "pillar4.body": "النماذج بحجم عدّة جيجابايت. على Android، نزّلها إلى أيّ مجلد — التخزين الداخلي أو بطاقة SD أو قرص خارجي — وانقلها وقت ما تشاء. وعلى iPhone وiPad، تجدها في تطبيق الملفات.",
     "faq.ios.q": "هل يتوفر LM Playground على iPhone وiPad؟",
-    "faq.ios.a": "قريبًا على App Store. سيتطلب LM Playground لنظام iOS الإصدار iOS 26 أو أحدث، وجهاز iPhone 15 Pro أو أحدث، أو جهاز iPad بشريحة M1 أو أحدث. تعمل الدردشة والرؤية والمستندات والإملاء والأدوات على جهازك، تمامًا كما على Android.",
+    "faq.ios.a": "نعم، إنه متوفر على App Store. يتطلب LM Playground لنظام iOS الإصدار iOS 26 أو أحدث، وجهاز iPhone 15 Pro أو أحدث، أو جهاز iPad بشريحة M1 أو أحدث. تعمل الدردشة والرؤية والمستندات والإملاء والأدوات على جهازك، تمامًا كما على Android.",
   },
   "iw": {
     "store.ios": "App Store (בקרוב)",
@@ -4409,7 +4409,7 @@ IOS_WEB = {
     "footer.about": "אפליקציה בקוד פתוח להרצת מודלי שפה גדולים מקומית באנדרואיד, ובקרוב גם ב-iPhone וב-iPad. נבנתה על llama.cpp. ברישיון MIT.",
     "pillar4.body": "המודלים שוקלים כמה ג'יגה-בייט. באנדרואיד, הורד אותם לכל תיקייה — אחסון פנימי, כרטיס SD או דיסק חיצוני — והזז אותם מתי שתרצה. ב-iPhone וב-iPad הם נמצאים באפליקציית 'קבצים'.",
     "faq.ios.q": "האם LM Playground זמין ל-iPhone ול-iPad?",
-    "faq.ios.a": "בקרוב ב-App Store. LM Playground ל-iOS ידרוש iOS 26 ומעלה ו-iPhone 15 Pro ומעלה, או iPad עם שבב M1 ומעלה. צ'אט, ראייה ממוחשבת, מסמכים, הכתבה וכלים פועלים במכשיר שלך, בדיוק כמו באנדרואיד.",
+    "faq.ios.a": "כן, האפליקציה זמינה ב-App Store. LM Playground ל-iOS דורש iOS 26 ומעלה ו-iPhone 15 Pro ומעלה, או iPad עם שבב M1 ומעלה. צ'אט, ראייה ממוחשבת, מסמכים, הכתבה וכלים פועלים במכשיר שלך, בדיוק כמו באנדרואיד.",
   },
   "hi": {
     "store.ios": "App Store (जल्द आ रहा है)",
@@ -4418,7 +4418,7 @@ IOS_WEB = {
     "footer.about": "बड़े भाषा मॉडल को Android पर और जल्द ही iPhone और iPad पर लोकल रूप से चलाने के लिए ओपन-सोर्स ऐप। llama.cpp पर बना। MIT लाइसेंस।",
     "pillar4.body": "मॉडल कई गीगाबाइट के होते हैं। Android पर किसी भी फ़ोल्डर में डाउनलोड करें — आंतरिक स्टोरेज, SD कार्ड या बाहरी ड्राइव — और कभी भी जगह बदलें। iPhone और iPad पर वे Files ऐप में रहते हैं।",
     "faq.ios.q": "क्या LM Playground iPhone और iPad पर उपलब्ध है?",
-    "faq.ios.a": "जल्द ही App Store पर। iOS के लिए LM Playground को iOS 26 या नया और iPhone 15 Pro या नया, या M1 या नए चिप वाला iPad चाहिए होगा। चैट, विज़न, दस्तावेज़, डिक्टेशन और टूल Android की तरह ही आपके डिवाइस पर चलते हैं।",
+    "faq.ios.a": "हाँ, यह App Store पर उपलब्ध है। iOS के लिए LM Playground को iOS 26 या नया और iPhone 15 Pro या नया, या M1 या नए चिप वाला iPad चाहिए। चैट, विज़न, दस्तावेज़, डिक्टेशन और टूल Android की तरह ही आपके डिवाइस पर चलते हैं।",
   },
   "bn": {
     "store.ios": "App Store (শীঘ্রই)",
@@ -4427,7 +4427,7 @@ IOS_WEB = {
     "footer.about": "বড় ভাষা মডেল Android-এ এবং শীঘ্রই iPhone ও iPad-এ স্থানীয়ভাবে চালানোর জন্য ওপেন-সোর্স অ্যাপ। llama.cpp-এর উপর তৈরি। MIT লাইসেন্স।",
     "pillar4.body": "মডেলগুলো বহু গিগাবাইটের। Android-এ যেকোনো ফোল্ডারে ডাউনলোড করুন — অভ্যন্তরীণ স্টোরেজ, SD কার্ড বা বাইরের ড্রাইভ — এবং যেকোনো সময় স্থানান্তর করুন। iPhone ও iPad-এ সেগুলো Files অ্যাপে থাকে।",
     "faq.ios.q": "LM Playground কি iPhone ও iPad-এ পাওয়া যায়?",
-    "faq.ios.a": "শীঘ্রই App Store-এ আসছে। iOS-এর জন্য LM Playground-এ iOS 26 বা নতুন সংস্করণ এবং iPhone 15 Pro বা নতুন মডেল, অথবা M1 বা নতুন চিপের iPad লাগবে। চ্যাট, ভিশন, নথি, ডিকটেশন ও টুল Android-এর মতোই আপনার ডিভাইসে চলে।",
+    "faq.ios.a": "হ্যাঁ, এটি App Store-এ পাওয়া যাচ্ছে। iOS-এর জন্য LM Playground-এ iOS 26 বা নতুন সংস্করণ এবং iPhone 15 Pro বা নতুন মডেল, অথবা M1 বা নতুন চিপের iPad লাগে। চ্যাট, ভিশন, নথি, ডিকটেশন ও টুল Android-এর মতোই আপনার ডিভাইসে চলে।",
   },
 }
 
