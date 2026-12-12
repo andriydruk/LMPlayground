@@ -134,6 +134,12 @@ public:
 
 private:
     void finalizeResponse();
+    // Set [parser_params] from a freshly rendered template, or clear
+    // [parser_initialized] when the template has no parser.
+    void setParser(const common_chat_params &render);
+    // Text that was not sampled here (replayed history, a stopped reply),
+    // tokenized so its special tokens carry their ids for the parser.
+    common_chat_input parserInput(const std::string &text) const;
     common_chat_params renderTemplate(bool enableThinking, bool addGenerationPrompt = true);
 
     // First-message-only: try to load a saved preamble KV state from
@@ -293,6 +299,10 @@ private:
     // and aborts the process.
     llama_batch batch = {};
     std::string response;
+    // [response] with the id of every sampled token. The chat parsers match
+    // special tokens (<think>, <tool_call>, ...) by id, so parsing the bare
+    // text misses them. Kept in step with [response].
+    common_chat_input response_input;
     common_chat_parser_params parser_params;
     bool parser_initialized = false;
     SamplerParams sampler_params;

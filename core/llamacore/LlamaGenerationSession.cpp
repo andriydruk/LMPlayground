@@ -554,6 +554,7 @@ int LlamaGenerationSession::rewindToTurn(int turnIndex, const char *expectedText
     batch = {};
     prompt_tokens.clear();
     response.clear();
+    response_input = {};
     pending_tool_calls.clear();
     skip_first_decode = false;
     checkpoint_after = -1;
@@ -633,16 +634,10 @@ int LlamaGenerationSession::addMessage(const char *string, bool enableThinking) 
     // the strip-thinking pass below. The parser is template-derived, so
     // re-rendering after compaction yields the same parser; no need to
     // redo this setup later in the function.
-    if (!result.parser.empty()) {
-        // The parser is built at render time: it extracts reasoning because
-        // renderTemplate always passes reasoning_format=DEEPSEEK, and parses
-        // tool calls only when renderTemplate passed tools.
-        parser_params = common_chat_parser_params(result);
-        parser_params.parser = result.parser;
-        parser_initialized = true;
-    } else {
-        parser_initialized = false;
-    }
+    // The parser is built at render time: it extracts reasoning because
+    // renderTemplate always passes reasoning_format=DEEPSEEK, and parses
+    // tool calls only when renderTemplate passed tools.
+    setParser(result);
 
     // Build a fresh tool-calling sampler (grammar + budget) for this turn when
     // tools are active; otherwise tear it down so normal chat uses [smpl].
@@ -653,6 +648,7 @@ int LlamaGenerationSession::addMessage(const char *string, bool enableThinking) 
     }
 
     response.clear();
+    response_input = {};
     skip_first_decode = false;
 
     // Vision path: tokenize and eval the full prompt together with the image
@@ -825,7 +821,7 @@ int LlamaGenerationSession::compactContextIfNeeded(
             for (size_t i = 0; i + 1 < messages.size(); i++) {
                 if (messages[i].role != "assistant") continue;
                 try {
-                    auto parsed = common_chat_parse(common_chat_input(messages[i].content), false, parser_params);
+                    auto parsed = common_chat_parse(parserInput(messages[i].content), false, parser_params);
                     if (!parsed.reasoning_content.empty()) {
                         messages[i].content = parsed.content;
                         messages[i].reasoning_content.clear();
@@ -1044,6 +1040,24 @@ int LlamaGenerationSession::processImageTurn(std::vector<unsigned char> &image_d
     return 0;
 }
 
+void LlamaGenerationSession::setParser(const common_chat_params &render) {
+    if (render.parser.empty()) {
+        parser_initialized = false;
+        return;
+    }
+    parser_params = common_chat_parser_params(render);
+    parser_params.parser = render.parser;
+    // The parser runs on generation_prompt + reply. Its special tokens
+    // (e.g. Qwen's "<think>\n\n</think>" for thinking off) must carry their
+    // ids, or the parser reads them as content.
+    parser_params.generation_prompt = parserInput(render.generation_prompt);
+    parser_initialized = true;
+}
+
+common_chat_input LlamaGenerationSession::parserInput(const std::string &text) const {
+    return common_chat_input_tokenize(vocab, text);
+}
+
 void LlamaGenerationSession::finalizeResponse() {
     turn_open = false;
     common_chat_msg assistant_msg;
@@ -1053,7 +1067,7 @@ void LlamaGenerationSession::finalizeResponse() {
 
     if (parser_initialized) {
         try {
-            auto parsed = common_chat_parse(common_chat_input(response), /*is_partial=*/false, parser_params);
+            auto parsed = common_chat_parse(response_input, /*is_partial=*/false, parser_params);
             prev_had_thinking = !parsed.reasoning_content.empty();
         } catch (const std::exception &e) {
             LOGe("PEG parse failed in finalizeResponse: %s", e.what());
@@ -1209,11 +1223,13 @@ int LlamaGenerationSession::generate(const ResponseCallback& callback) {
         }
         std::string piece(buf, n);
         response += piece;
+        response_input.append(piece, last_token);
 
         for (const auto& stop : additional_stops) {
             if (response.size() >= stop.size() &&
                 response.compare(response.size() - stop.size(), stop.size(), stop) == 0) {
                 response.erase(response.size() - stop.size());
+                response_input.truncate(response.size());
                 is_eog = true;
                 break;
             }
@@ -1223,7 +1239,7 @@ int LlamaGenerationSession::generate(const ResponseCallback& callback) {
             // Use PEG parser to normalize thinking format for the UI
             if (parser_initialized) {
                 try {
-                    auto parsed = common_chat_parse(common_chat_input(response), /*is_partial=*/true, parser_params);
+                    auto parsed = common_chat_parse(response_input, /*is_partial=*/true, parser_params);
                     std::string normalized;
                     if (!parsed.reasoning_content.empty()) {
                         normalized = "<think>" + parsed.reasoning_content;
@@ -1267,7 +1283,7 @@ int LlamaGenerationSession::generate(const ResponseCallback& callback) {
         common_chat_msg parsed;
         bool parsed_ok = false;
         try {
-            parsed = common_chat_parse(common_chat_input(response), /*is_partial=*/false, parser_params);
+            parsed = common_chat_parse(response_input, /*is_partial=*/false, parser_params);
             parsed_ok = true;
         } catch (const std::exception &e) {
             // Some templates' tool-call parsers throw on their own model's
@@ -1319,6 +1335,7 @@ int LlamaGenerationSession::generate(const ResponseCallback& callback) {
             LOGi("Tool calls detected: %zu calls (KV preserved at pos %d)",
                  pending_tool_calls.size(), last_prompt_end_pos);
             response.clear();
+            response_input = {};
             turn_open = false;  // reopened by submitToolResults
             return 2;
         }
@@ -1356,6 +1373,7 @@ void LlamaGenerationSession::replayHistory(const std::vector<std::pair<std::stri
     prev_had_thinking = false;
     prev_enable_thinking = false;
     response.clear();
+    response_input = {};
     last_full_prompt.clear();
     last_prompt_end_pos = 0;
     dropped_user_turns = 0;
@@ -1720,13 +1738,7 @@ int LlamaGenerationSession::continueResponse(bool enableThinking) {
     checkpoint_after = -1;
 
     additional_stops = result.additional_stops;
-    if (!result.parser.empty()) {
-        parser_params = common_chat_parser_params(result);
-        parser_params.parser = result.parser;
-        parser_initialized = true;
-    } else {
-        parser_initialized = false;
-    }
+    setParser(result);
     if (tools_enabled && !result.grammar.empty()) {
         recreateToolSampler(result);
     } else {
@@ -1735,6 +1747,7 @@ int LlamaGenerationSession::continueResponse(bool enableThinking) {
 
     // The reply keeps growing from the partial text.
     response = partial.content;
+    response_input = parserInput(partial.content);
     last_full_prompt = full_prompt;
     skip_first_decode = false;
     turn_open = true;
@@ -1787,6 +1800,7 @@ int LlamaGenerationSession::submitToolResults(const char *resultsJson, bool enab
     std::string full_prompt = result.prompt.str();
     additional_stops = result.additional_stops;
     response.clear();
+    response_input = {};
 
     // Same prefix-reuse strategy as addMessage: if the new full prompt
     // starts with [prev_rendered_prompt] (which generate()'s tool-call
@@ -1848,9 +1862,7 @@ int LlamaGenerationSession::submitToolResults(const char *resultsJson, bool enab
     turn_open = true;
 
     if (!result.parser.empty()) {
-        parser_params = common_chat_parser_params(result);
-        parser_params.parser = result.parser;
-        parser_initialized = true;
+        setParser(result);
     }
 
     // Refresh the tool sampler for the response phase: a fresh lazy grammar
