@@ -8,7 +8,41 @@ on:
 
 jobs:
 
+  # Which apps the pull request touches: android/ runs AndroidTest, ios/ runs
+  # iOSTest, and the shared C++ core (core/, llama.cpp included), the version
+  # file, the submodule list or this workflow run both. A job skipped here
+  # counts as passed, so required checks don't wait on it.
+  Changes:
+    runs-on: ubuntu-24.04
+    outputs:
+      android: ${{ steps.filter.outputs.android }}
+      ios: ${{ steps.filter.outputs.ios }}
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+    - name: Match changed folders
+      id: filter
+      env:
+        BASE: ${{ github.event.pull_request.base.sha }}
+        HEAD: ${{ github.event.pull_request.head.sha }}
+      run: |
+        set -euo pipefail
+        changed="$(git diff --name-only "$BASE...$HEAD")"
+        printf '%s\n' "$changed"
+        shared='^(core/|version\.properties$|\.gitmodules$|\.github/workflows/pull-request-check\.yml$)'
+        android=false
+        ios=false
+        if grep -qE "$shared|^android/" <<< "$changed"; then android=true; fi
+        if grep -qE "$shared|^ios/" <<< "$changed"; then ios=true; fi
+        echo "android=$android" >> "$GITHUB_OUTPUT"
+        echo "ios=$ios" >> "$GITHUB_OUTPUT"
+        echo "AndroidTest: $android, iOSTest: $ios"
+
   AndroidTest:
+    needs: Changes
+    if: needs.Changes.outputs.android == 'true'
     defaults:
       run:
         working-directory: android
@@ -78,6 +112,8 @@ jobs:
       run: ./gradlew app:mvdApi35Check
 
   iOSTest:
+    needs: Changes
+    if: needs.Changes.outputs.ios == 'true'
     defaults:
       run:
         working-directory: ios
