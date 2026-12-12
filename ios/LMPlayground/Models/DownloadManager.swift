@@ -1,4 +1,5 @@
 import Foundation
+import Network
 import Observation
 import UserNotifications
 
@@ -22,14 +23,33 @@ final class DownloadManager {
         }
     }
 
+    /// Why queued transfers aren't moving, when the network is the reason.
+    enum NetworkWait: Sendable { case wifi, connection }
+
     /// In-flight and failed downloads, keyed by destination filename.
     private(set) var downloads: [String: Progress] = [:]
 
     /// Multi-GB files: off by default on cellular.
     var allowsCellular: Bool {
         get { access(keyPath: \.allowsCellular); return UserDefaults.standard.bool(forKey: Self.cellularKey) }
-        set { withMutation(keyPath: \.allowsCellular) { UserDefaults.standard.set(newValue, forKey: Self.cellularKey) } }
+        set {
+            withMutation(keyPath: \.allowsCellular) { UserDefaults.standard.set(newValue, forKey: Self.cellularKey) }
+            updateNetworkWait()
+            if newValue { restartForCellular() }
+        }
     }
+
+    /// Set while transfers sit waiting: background sessions don't fail
+    /// without a usable network, they wait for one.
+    private(set) var networkWait: NetworkWait?
+
+    /// Set when a download starts while it would wait for Wi‑Fi, so the app
+    /// can offer cellular data.
+    var cellularPrompt = false
+
+    /// Views that can show the cellular prompt, newest last: only the
+    /// frontmost one presents it.
+    var promptHosts: [UUID] = []
 
     /// Called with each filename that finished.
     var onFinished: ((String) -> Void)?
@@ -47,6 +67,9 @@ final class DownloadManager {
     @ObservationIgnored private var sources: [String: URL] = [:]
     @ObservationIgnored private var retries: [String: Int] = [:]
     @ObservationIgnored private var lastSample: [String: (time: Date, bytes: Int64)] = [:]
+    @ObservationIgnored private var restarting: Set<String> = []
+    @ObservationIgnored private let pathMonitor = NWPathMonitor()
+    @ObservationIgnored private var path = (satisfied: true, expensive: false)
 
     init(directory: URL = AppDirectories.models) {
         self.directory = directory
@@ -61,6 +84,15 @@ final class DownloadManager {
         #endif
         session = URLSession(configuration: configuration, delegate: delegate, delegateQueue: nil)
         restore()
+        pathMonitor.pathUpdateHandler = { [weak self] path in
+            let satisfied = path.status == .satisfied
+            let expensive = path.isExpensive
+            Task { @MainActor in
+                self?.path = (satisfied, expensive)
+                self?.updateNetworkWait()
+            }
+        }
+        pathMonitor.start(queue: DispatchQueue(label: "com.druk.lmplayground.downloads.path"))
     }
 
     func isDownloading(_ filename: String) -> Bool {
@@ -98,6 +130,7 @@ final class DownloadManager {
             }
             session.downloadTask(with: request(for: url)).tagged(filename).resume()
         }
+        if networkWait == .wifi { cellularPrompt = true }
     }
 
     func cancel(_ filename: String) {
@@ -122,6 +155,31 @@ final class DownloadManager {
 
     func dismissFailure(_ filename: String) {
         if downloads[filename]?.failure != nil { downloads[filename] = nil }
+    }
+
+    private func updateNetworkWait() {
+        let wait: NetworkWait? = !path.satisfied ? .connection
+            : path.expensive && !allowsCellular ? .wifi : nil
+        if wait != networkWait { networkWait = wait }
+    }
+
+    /// A transfer keeps the network policy it was created with, so once
+    /// cellular is allowed, recreate the queued ones. Those that haven't
+    /// received anything start afresh; the rest resume where they stopped.
+    private func restartForCellular() {
+        Task {
+            for case let task as URLSessionDownloadTask in await session.allTasks
+            where task.state == .running || task.state == .suspended {
+                guard let name = task.taskDescription,
+                      let url = sources[name] ?? task.originalRequest?.url else { continue }
+                sources[name] = url
+                restarting.insert(name)
+                let received = task.countOfBytesReceived
+                let resumeData = await task.cancelByProducingResumeData()
+                let replacement = received > 0 ? resumeData.map { session.downloadTask(withResumeData: $0) } : nil
+                (replacement ?? session.downloadTask(with: request(for: url))).tagged(name).resume()
+            }
+        }
     }
 
     private func request(for url: URL) -> URLRequest {
@@ -188,6 +246,9 @@ final class DownloadManager {
     }
 
     fileprivate func didFail(_ filename: String, error: Error, resumeData: Data?) {
+        if restarting.remove(filename) != nil, (error as? URLError)?.code == .cancelled {
+            return  // replaced by restartForCellular
+        }
         if (error as? URLError)?.code == .cancelled, resumeData == nil {
             return  // cancelled by the user
         }

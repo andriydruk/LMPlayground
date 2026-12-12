@@ -66,6 +66,7 @@ struct ModelLibraryView: View {
             }
         }
         .navigationTitle("Models")
+        .cellularDownloadPrompt()
         .refreshable { store.refresh() }
         .onAppear { store.refresh() }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.data]) { result in
@@ -201,8 +202,26 @@ struct DownloadProgressView: View {
                         .buttonStyle(.borderless)
                         .foregroundStyle(.secondary)
                 }
-                Text(detail).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                if let wait = downloads.networkWait {
+                    networkWaitStatus(wait).font(.caption)
+                } else {
+                    Text(detail).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                }
             }
+        }
+    }
+
+    @ViewBuilder
+    private func networkWaitStatus(_ wait: DownloadManager.NetworkWait) -> some View {
+        switch wait {
+        case .wifi:
+            VStack(alignment: .leading, spacing: 2) {
+                Label("Waiting for Wi‑Fi", systemImage: "wifi").foregroundStyle(.secondary)
+                Button("Use Cellular Data") { downloads.allowsCellular = true }
+                    .buttonStyle(.borderless)
+            }
+        case .connection:
+            Label("Waiting for a network connection", systemImage: "wifi.slash").foregroundStyle(.secondary)
         }
     }
 
@@ -339,5 +358,32 @@ struct StorageCard: View {
         if let url = URL(string: "shareddocuments://\(path)") {
             UIApplication.shared.open(url)
         }
+    }
+}
+
+extension View {
+    /// Offers cellular data when a download starts away from Wi‑Fi, instead
+    /// of leaving it to wait silently.
+    func cellularDownloadPrompt() -> some View {
+        modifier(CellularDownloadPrompt())
+    }
+}
+
+private struct CellularDownloadPrompt: ViewModifier {
+    @Environment(DownloadManager.self) private var downloads
+    @State private var id = UUID()
+
+    func body(content: Content) -> some View {
+        content
+            .onAppear { downloads.promptHosts.append(id) }
+            .onDisappear { downloads.promptHosts.removeAll { $0 == id } }
+            .alert("Download over cellular?", isPresented: Binding(
+                get: { downloads.cellularPrompt && downloads.promptHosts.last == id },
+                set: { if !$0 { downloads.cellularPrompt = false } })) {
+                Button("Use Cellular Data") { downloads.allowsCellular = true }
+                Button("Wait for Wi‑Fi", role: .cancel) {}
+            } message: {
+                Text("You're not on Wi‑Fi. Models are several gigabytes, so downloads wait for Wi‑Fi unless you allow cellular data.")
+            }
     }
 }
