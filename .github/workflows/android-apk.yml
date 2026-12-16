@@ -22,6 +22,14 @@ jobs:
           java-version: '21'
 
       - uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: false
+
+      - name: Accept Android SDK licenses
+        run: |
+          set +o pipefail
+          yes | sdkmanager --licenses
+          set -o pipefail
 
       - name: Install Vulkan dependencies
         run: |
@@ -30,7 +38,6 @@ jobs:
 
       - name: Install Android SDK
         run: |
-          yes | sdkmanager --licenses
           sdkmanager --install \
             "platforms;android-36" \
             "build-tools;36.0.0" \
