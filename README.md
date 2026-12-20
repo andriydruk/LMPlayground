@@ -52,6 +52,7 @@ LM Playground is an app for Android, iPhone, and iPad that runs language models 
 | LFM3 | 1.7B, Omni 2B (vision) | Liquid AI |
 | SmolLM3 | 3B | Hugging Face |
 | MiniCPM5 | 1B, 2B | OpenBMB |
+| MiniTranslator | 2B | Caldalis |
 | Spark-X2.6 | 4B | XHToken |
 | Ministral 3 | 3B, 8B (Instruct & Reasoning, all vision) | Mistral |
 | Llama 3.2 | 1B, 3B | Meta |
