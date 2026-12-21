@@ -192,6 +192,13 @@ object Expectations {
             notes = "greedy decoding loops (\"Thus answer: 9.\" x400) and never closes " +
                 "</think>; the app's sampler closes it in 900-1650 tokens on every seed " +
                 "tried, so thinking is optional here rather than broken"),
+        // ── Caldalis (MiniCPM5 2B fine-tune for translation) ────────────────
+        ModelExpectation("MiniTranslator-2B-Q4_K_M.gguf",
+            caps(tools = O, thinking = R, noThinking = R, vision = N, toolsWithThinking = N),
+            maxTokens = 2048,
+            notes = "translation fine-tune: the MiniCPM5 template still offers tools, but it " +
+                "answers in prose without thinking and leaks raw <function> markup in 1 of 3 " +
+                "tool calls with thinking on"),
     )
 
     fun byFilename(): Map<String, ModelExpectation> = ALL.associateBy { it.filename }
