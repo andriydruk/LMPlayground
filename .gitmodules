@@ -1,4 +1,4 @@
 [submodule "app/src/main/cpp/llama.cpp"]
 	path = core/llama.cpp
 	url=https://github.com/andriydruk/llama.cpp-android
-	branch = lmplayground-1.1.1
+	branch = lmplayground-1.2.0
