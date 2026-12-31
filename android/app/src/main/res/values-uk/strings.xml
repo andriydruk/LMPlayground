@@ -7,7 +7,7 @@
     <string name="menu_home">Головна</string>
     <string name="menu_gallery">Галерея</string>
     <string name="menu_slideshow">Слайдшоу</string>
-    <string name="conversations">Розмови</string>
+    <string name="conversations">Чати</string>
     <string name="profile">Профіль</string>
     <string name="jumpBottom">Перейти донизу</string>
     <string name="send">Надіслати</string>
@@ -37,6 +37,7 @@
     <string name="not_available_subtitle">Візьміть напій і перевірте пізніше!</string>
     <string name="attached_image">Прикріплене зображення</string>
     <string name="search">Пошук</string>
+    <string name="no_results">Немає результатів</string>
     <string name="info">Інформація</string>
     <string name="more_options">Додаткові параметри</string>
     <string name="touch_and_hold_to_record">Натисніть і утримуйте для запису</string>
@@ -103,7 +104,7 @@
     <string name="faq_q13">Чи надсилають вебінструменти мої дані в мережу?</string>
     <string name="faq_a13">Лише коли ви їх увімкнете. Пошук у мережі надсилає запит моделі до DuckDuckGo, а Завантажити вебсторінку завантажує сторінки, які модель вирішує відкрити — ці запити йдуть на самі вебсайти, а не до розробника. Виконати JavaScript працює повністю на вашому пристрої без доступу до інтернету. Коли всі інструменти вимкнено (за замовчуванням), нічого не залишає ваш пристрій. Детальніше див. у Політиці конфіденційності.</string>
     <string name="faq_q14">Чи сповістить мене додаток, коли відповідь буде готова?</string>
-    <string name="faq_a14">Так. Поки додаток працює у фоні, сповіщення відстежує стан моделі — завантажено, генерування, а потім відповідь готова — і дозволяє скопіювати або поділитися відповіддю. Ви також можете ввімкнути короткий сигнал завершення в Налаштування \u2192 Звук і вібрація. Завантаження моделей показують власне сповіщення про прогрес зі швидкістю та орієнтовним часом.</string>
+    <string name="faq_a14">Так. Поки додаток працює у фоні, сповіщення відстежує стан моделі — завантажено, генерування, а потім відповідь готова — і дозволяє скопіювати або поділитися відповіддю. Ви також можете ввімкнути короткий сигнал завершення в Налаштування → Загальні → Відтворювати звук після завершення генерації. Завантаження моделей показують власне сповіщення про прогрес зі швидкістю та орієнтовним часом.</string>
     <string name="faq_q15">Чи надсилає голосовий набір мій голос кудись?</string>
     <string name="faq_a15">Ні. Торкніться мікрофона в полі повідомлення й говоріть — модель розпізнавання мовлення перетворює ваші слова на текст просто на телефоні, поки ви говорите, 35 мовами. Аудіо ніколи не зберігається й нікуди не надсилається, тож голосовий набір працює повністю офлайн. Модель (718 МБ) завантажується один раз — коли ви вперше користуєтеся мікрофоном.</string>
     <string name="models">Моделі</string>
@@ -112,8 +113,6 @@
     <string name="download_model">Завантажити</string>
     <string name="storage_used_models">Моделі: %s</string>
     <string name="storage_available">%s доступно</string>
-    <string name="downloads_folder">Папка завантажень</string>
-    <string name="custom_folder">Власна папка</string>
     <string name="delete_model_confirm">Видалити %s?</string>
     <string name="delete_model_message">Файл моделі буде остаточно видалено.</string>
     <string name="downloaded_models">Завантажені</string>
@@ -144,14 +143,14 @@
     <string name="migrating_models">Переміщення моделей</string>
     <string name="migration_progress">Копіювання %1$d з %2$d</string>
     <string name="select_model">Обрати модель</string>
-    <string name="new_conversation">Нова розмова</string>
+    <string name="new_conversation">Новий чат</string>
     <string name="close">Закрити</string>
     <string name="pinned_label">Закріплені</string>
     <string name="unpin">Відкріпити</string>
     <string name="pin">Закріпити</string>
     <string name="rename">Перейменувати</string>
     <string name="delete">Видалити</string>
-    <string name="rename_conversation">Перейменувати розмову</string>
+    <string name="rename_conversation">Перейменувати чат</string>
     <string name="previously_used_model">Раніше використана: %s</string>
     <string name="choose_storage_folder">Оберіть папку зберігання</string>
     <string name="choose_storage_folder_message">Будь ласка, оберіть папку для зберігання моделей. Це необхідно для використання додатку.</string>
@@ -160,7 +159,7 @@
     <string name="generation_parameters">Параметри генерації</string>
     <string name="reset">Скинути</string>
     <string name="context_size">Розмір контексту</string>
-    <string name="will_reset_conversation">Розмову буде скинуто</string>
+    <string name="will_reset_conversation">Чат буде скинуто</string>
     <string name="thinking_budget">Бюджет мислення</string>
     <string name="tokens_value">%d токенів</string>
     <string name="temperature">Температура</string>
@@ -177,13 +176,6 @@
     <string name="expand_thinking">Розгорнути роздуми</string>
     <string name="thoughts">Роздуми</string>
     <string name="functionality_not_available">Функція недоступна \uD83D\uDE48</string>
-    <string name="whats_new">Що нового</string>
-    <string name="whats_new_vision">Vision — надішли фото та поспілкуйся про нього</string>
-    <string name="whats_new_vision_detail">Вибери зображення з галереї або зроби знімок</string>
-    <string name="whats_new_vision_models">Працює з Gemma, Qwen &amp; Ministral</string>
-    <string name="whats_new_item_1">Нові моделі Gemma 4 (E2B, E4B)</string>
-    <string name="whats_new_item_2">Параметри генерації для кожної моделі</string>
-    <string name="whats_new_item_3">Керування бюджетом мислення</string>
 
     <!-- System prompts -->
     <string name="system_prompts">Системні промпти</string>
@@ -246,7 +238,6 @@
     <string name="screenshot_fine_tune_sub">параметри генерації</string>
     <string name="supports_your_language">Підтримує вашу мову</string>
     <string name="other_models">Інші моделі</string>
-    <string name="language">Мова</string>
     <string name="language_system_default">Системні за замовчуванням</string>
     <!-- Inference engine service notification (foreground service while a
          model is loaded so the OS does not evict the :llama process). -->
@@ -257,9 +248,9 @@
     <string name="inference_notification_loaded_title">Модель завантажено</string>
     <string name="inference_engine_crashed">Ой — щось пішло не так.\nБудь ласка, перезавантажте модель.</string>
     <string name="message_too_large">Повідомлення має %1$d КБ, що перевищує ліміт %2$d КБ. Спробуйте надіслати коротше повідомлення.</string>
-    <string name="replay_history_too_large">Історія розмови завелика, щоб перезавантажити її в цю модель. Розпочніть новий чат, щоб продовжити.</string>
+    <string name="replay_history_too_large">Історія чату завелика, щоб перезавантажити її в цю модель. Розпочніть новий чат, щоб продовжити.</string>
     <string name="system_prompt_too_large">Системний промпт має %1$d КБ, що перевищує ліміт %2$d КБ. Спробуйте коротший промпт.</string>
-    <string name="history_message_too_large">Збережене повідомлення в цій розмові завелике для перезавантаження. Розпочніть новий чат, щоб продовжити.</string>
+    <string name="history_message_too_large">Збережене повідомлення у цьому чаті завелике для перезавантаження. Розпочніть новий чат, щоб продовжити.</string>
     <string name="model_load_failed_status">Не вдалося завантажити модель</string>
     <string name="model_load_failed_title">Не вдалося завантажити модель</string>
     <string name="model_load_failed_message">Не вдалося завантажити %1$s. Файл може бути пошкоджений або використовує архітектуру, яку ця версія застосунку ще не підтримує. Спробуйте іншу модель або оновіть застосунок.</string>
@@ -270,8 +261,6 @@
     <string name="cd_supports_tools">Підтримує інструменти</string>
     <string name="folder_picker_unavailable">Немає додатка для вибору папки. Установіть або увімкніть системний додаток Файли / Документи.</string>
     <string name="storage_fallback_used">Засіб вибору папки недоступний — для моделей буде використано сховище додатка.</string>
-    <string name="haptic_on_generation_desc">Легке посмикування під час надходження кожної частини відповіді.</string>
-    <string name="haptic_on_generation_title">Тактильний відгук під час генерації</string>
     <string name="inference_engine_unavailable">Рушій інференсу зараз недоступний. Спробуйте ще раз за мить.</string>
     <string name="inference_notification_generating_title">Генерування відповіді…</string>
     <string name="inference_notification_ready_title">Відповідь готова</string>
@@ -283,9 +272,6 @@
     </plurals>
     <string name="inference_notification_tokens_line">%1$s · %2$s</string>
     <string name="response_copied">Скопійовано в буфер обміну</string>
-    <string name="set_up_tools">Налаштувати інструменти</string>
-    <string name="sound_and_haptic">Звук і вібрація</string>
-    <string name="sound_and_haptic_subtitle">Звук завершення та вібрація при наборі</string>
     <string name="sound_on_completion_desc">Відтворює короткий сигнал, коли модель завершує відповідь, а додаток працює у фоні.</string>
     <string name="sound_on_completion_title">Відтворювати звук після завершення генерації</string>
     <string name="tool_call_input">Вхід</string>
@@ -304,8 +290,6 @@
     <string name="tools_params_sheet_subtitle">Модель може викликати їх під час відповіді</string>
     <string name="tools_section_intro">Інструменти дозволяють потужним моделям виконувати дії під час відповіді, як-от пошук у мережі чи виконання обчислень. Кожен інструмент вимкнено за замовчуванням — увімкніть лише ті, які потрібні. Інструменти працюють лише з моделями, що їх підтримують (шукайте значок із молотком).</string>
     <string name="tools_subtitle">Дозвольте потужним моделям виконувати дії</string>
-    <string name="whats_new_cache">Швидші відповіді завдяки кешуванню промптів &amp; інструментів</string>
-    <string name="whats_new_tools">Пошук у мережі, завантаження сторінок і виконання JavaScript</string>
     <string name="attach_document">Прикріпити документ</string>
     <string name="attached_document">Прикріплений документ</string>
     <string name="camera_unavailable">Камера недоступна</string>
@@ -344,12 +328,6 @@
     <string name="tools_unsupported">Ця модель не підтримує інструменти</string>
     <string name="vision_module_available">Додати підтримку зображень · Завантажити</string>
     <string name="vision_module_downloading">Завантаження підтримки зображень — буде готово під час наступного завантаження цієї моделі</string>
-    <string name="whats_new_documents">Документи — ставте запитання про свої файли</string>
-    <string name="whats_new_documents_detail">Прикріплюйте PDF, файли Word, електронні книги тощо</string>
-    <string name="whats_new_documents_search">Пошук на пристрої знаходить потрібні фрагменти</string>
-    <string name="whats_new_voice">Голос — торкніться мікрофона й говоріть</string>
-    <string name="whats_new_voice_detail">Слова з\'являються, поки ви говорите</string>
-    <string name="whats_new_voice_languages">Працює офлайн 35 мовами</string>
     <string name="dictation_start">Почати диктування</string>
     <string name="dictation_stop">Зупинити диктування</string>
     <string name="dictation_permission_denied">Дозвольте доступ до мікрофона, щоб диктувати.</string>
@@ -365,4 +343,30 @@
     <string name="branch_title">%1$s (гілка)</string>
     <string name="branch_title_numbered">%1$s (гілка %2$d)</string>
     <string name="branch_created">Продовження в новому чаті</string>
+
+    <!-- General settings -->
+    <string name="general">Загальні</string>
+    <string name="general_subtitle">Оформлення, мова та тактильний відгук</string>
+    <string name="first_screen">Перший екран</string>
+    <string name="last_opened_chat">Останній відкритий чат</string>
+    <string name="appearance">Оформлення</string>
+    <string name="appearance_system">Системне</string>
+    <string name="appearance_light">Світле</string>
+    <string name="appearance_dark">Темне</string>
+    <string name="app_language">Мова додатка</string>
+    <string name="haptic_feedback">Тактильний відгук</string>
+    <string name="greeting_morning">Доброго ранку</string>
+    <string name="greeting_afternoon">Добрий день</string>
+    <string name="greeting_evening">Добрий вечір</string>
+    <string name="greeting_mind_today">Що у вас на думці сьогодні?</string>
+    <string name="greeting_mind_tonight">Що у вас на думці цього вечора?</string>
+    <string name="greeting_help">Чим можу допомогти?</string>
+    <string name="greeting_start">З чого почнемо?</string>
+    <string name="greeting_ask">Запитуйте про що завгодно</string>
+    <string name="greeting_working">Над чим ви працюєте?</string>
+    <string name="greeting_idea">Маєте ідею, яку варто дослідити?</string>
+    <string name="attach">Прикріпити</string>
+    <string name="remove_image">Вилучити зображення</string>
+    <string name="thinking_on">Міркування увімкнено</string>
+    <string name="thinking_off">Міркування вимкнено</string>
 </resources>

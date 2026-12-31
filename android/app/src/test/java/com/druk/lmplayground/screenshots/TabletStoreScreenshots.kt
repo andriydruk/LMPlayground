@@ -830,8 +830,6 @@ class TabletStoreScreenshots(
                     Surface(modifier = Modifier.fillMaxSize()) {
                         Column(modifier = Modifier.fillMaxSize()) {
                             ConversationBar(
-                                modelInfo = null,
-                                modelStatus = null,
                                 compact = true,
                                 showNavIcon = false,
                             )
@@ -910,8 +908,6 @@ class TabletStoreScreenshots(
                         Surface(modifier = Modifier.fillMaxSize()) {
                             Column {
                                 ConversationBar(
-                                    modelInfo = gemma4,
-                                    modelStatus = null,
                                     compact = true,
                                     showNavIcon = false,
                                 )
@@ -980,8 +976,6 @@ class TabletStoreScreenshots(
                         Surface(modifier = Modifier.fillMaxSize()) {
                             Column {
                                 ConversationBar(
-                                    modelInfo = gemma4,
-                                    modelStatus = null,
                                     compact = true,
                                     showNavIcon = false,
                                 )
@@ -1058,8 +1052,6 @@ class TabletStoreScreenshots(
                         Surface(modifier = Modifier.fillMaxSize()) {
                             Column {
                                 ConversationBar(
-                                    modelInfo = gemma4,
-                                    modelStatus = null,
                                     compact = true,
                                     showNavIcon = false,
                                 )

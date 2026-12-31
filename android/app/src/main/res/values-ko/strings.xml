@@ -7,7 +7,7 @@
     <string name="menu_home">홈</string>
     <string name="menu_gallery">갤러리</string>
     <string name="menu_slideshow">슬라이드쇼</string>
-    <string name="conversations">대화</string>
+    <string name="conversations">채팅</string>
     <string name="profile">프로필</string>
     <string name="jumpBottom">맨 아래로 이동</string>
     <string name="send">보내기</string>
@@ -37,6 +37,7 @@
     <string name="not_available_subtitle">잠시 후 다시 확인해 주세요!</string>
     <string name="attached_image">첨부된 이미지</string>
     <string name="search">검색</string>
+    <string name="no_results">결과 없음</string>
     <string name="info">정보</string>
     <string name="more_options">더 보기</string>
     <string name="touch_and_hold_to_record">길게 눌러서 녹음</string>
@@ -103,7 +104,7 @@
     <string name="faq_q13">웹 도구가 내 데이터를 온라인으로 전송하나요?</string>
     <string name="faq_a13">활성화했을 때만 그렇습니다. 웹 검색은 모델의 검색어를 DuckDuckGo로 보내고, 웹 페이지 가져오기는 모델이 열기로 선택한 페이지를 다운로드합니다——이러한 요청은 개발자가 아니라 웹사이트 자체로 전송됩니다. JavaScript 실행은 인터넷에 접근하지 않고 전적으로 기기에 머뭅니다. 모든 도구가 꺼져 있으면(기본값) 어떤 것도 기기를 벗어나지 않습니다. 자세한 내용은 개인정보 처리방침을 참조하세요.</string>
     <string name="faq_q14">응답이 준비되면 앱이 알려주나요?</string>
-    <string name="faq_a14">네. 앱이 백그라운드에 있는 동안 알림이 모델의 상태——로드됨, 생성 중, 그리고 응답 준비됨——를 추적하며, 응답을 복사하거나 공유할 수 있게 해줍니다. 설정 \u2192 소리 및 햅틱에서 짧은 완료 알림음을 켤 수도 있습니다. 모델 다운로드는 속도와 예상 남은 시간이 표시되는 자체 진행 알림을 보여줍니다.</string>
+    <string name="faq_a14">네. 앱이 백그라운드에 있는 동안 알림이 모델의 상태——로드됨, 생성 중, 그리고 응답 준비됨——를 추적하며, 응답을 복사하거나 공유할 수 있게 해줍니다. 설정 → 일반 → 생성 완료 시 소리 재생에서 짧은 완료 알림음을 켤 수도 있습니다. 모델 다운로드는 속도와 예상 남은 시간이 표시되는 자체 진행 알림을 보여줍니다.</string>
     <string name="faq_q15">음성 받아쓰기가 제 목소리를 어딘가로 보내나요?</string>
     <string name="faq_a15">아니요. 채팅 입력란의 마이크를 탭하고 말하면 음성 인식 모델이 말하는 동안 휴대폰에서 바로 글자로 변환합니다(35개 언어 지원). 오디오는 저장되거나 어디로도 전송되지 않으므로 받아쓰기는 완전히 오프라인으로 작동합니다. 모델(718MB)은 마이크를 처음 사용할 때 한 번만 다운로드됩니다.</string>
     <string name="models">모델</string>
@@ -112,8 +113,6 @@
     <string name="download_model">다운로드</string>
     <string name="storage_used_models">모델: %s</string>
     <string name="storage_available">%s 사용 가능</string>
-    <string name="downloads_folder">다운로드 폴더</string>
-    <string name="custom_folder">사용자 지정 폴더</string>
     <string name="delete_model_confirm">%s을(를) 삭제하시겠습니까?</string>
     <string name="delete_model_message">모델 파일이 영구적으로 삭제됩니다.</string>
     <string name="downloaded_models">다운로드 완료</string>
@@ -144,14 +143,14 @@
     <string name="migrating_models">모델 마이그레이션 중</string>
     <string name="migration_progress">%2$d개 중 %1$d개 복사 중</string>
     <string name="select_model">모델 선택</string>
-    <string name="new_conversation">새 대화</string>
+    <string name="new_conversation">새 채팅</string>
     <string name="close">닫기</string>
     <string name="pinned_label">고정됨</string>
     <string name="unpin">고정 해제</string>
     <string name="pin">고정</string>
     <string name="rename">이름 변경</string>
     <string name="delete">삭제</string>
-    <string name="rename_conversation">대화 이름 변경</string>
+    <string name="rename_conversation">채팅 이름 변경</string>
     <string name="previously_used_model">이전에 사용: %s</string>
     <string name="choose_storage_folder">저장 폴더 선택</string>
     <string name="choose_storage_folder_message">모델을 저장할 폴더를 선택하세요. 앱 사용에 필요합니다.</string>
@@ -160,7 +159,7 @@
     <string name="generation_parameters">생성 매개변수</string>
     <string name="reset">초기화</string>
     <string name="context_size">컨텍스트 크기</string>
-    <string name="will_reset_conversation">대화가 초기화됩니다</string>
+    <string name="will_reset_conversation">채팅이 초기화됩니다</string>
     <string name="thinking_budget">사고 예산</string>
     <string name="tokens_value">%d 토큰</string>
     <string name="temperature">온도</string>
@@ -177,13 +176,6 @@
     <string name="expand_thinking">사고 과정 펼치기</string>
     <string name="thoughts">사고 과정</string>
     <string name="functionality_not_available">기능을 사용할 수 없습니다 \uD83D\uDE48</string>
-    <string name="whats_new">새로운 기능</string>
-    <string name="whats_new_vision">Vision — 사진을 보내고 사진에 대해 대화하세요</string>
-    <string name="whats_new_vision_detail">갤러리에서 이미지를 선택하거나 촬영하세요</string>
-    <string name="whats_new_vision_models">Gemma, Qwen &amp; Ministral 지원</string>
-    <string name="whats_new_item_1">새로운 Gemma 4 모델 (E2B, E4B)</string>
-    <string name="whats_new_item_2">모델별 생성 매개변수</string>
-    <string name="whats_new_item_3">사고 예산 제어</string>
 
     <!-- System prompts -->
     <string name="system_prompts">시스템 프롬프트</string>
@@ -246,7 +238,6 @@
     <string name="screenshot_download_models_sub">원하는 폴더로</string>
     <string name="supports_your_language">사용자 언어 지원</string>
     <string name="other_models">기타 모델</string>
-    <string name="language">언어</string>
     <string name="language_system_default">시스템 기본값</string>
 
     <!-- Inference engine service notification (foreground service while a
@@ -258,26 +249,17 @@
     <string name="inference_notification_loaded_title">모델 로드 완료</string>
     <string name="inference_engine_crashed">이런, 문제가 발생했습니다.\n모델을 다시 로드해 주세요.</string>
     <string name="message_too_large">메시지가 %1$d KB로 %2$d KB 한도를 초과합니다. 더 짧은 메시지를 보내 보세요.</string>
-    <string name="replay_history_too_large">대화 기록이 너무 커서 이 모델로 다시 로드할 수 없습니다. 계속하려면 새 채팅을 시작하세요.</string>
+    <string name="replay_history_too_large">채팅 기록이 너무 커서 이 모델로 다시 로드할 수 없습니다. 계속하려면 새 채팅을 시작하세요.</string>
     <string name="system_prompt_too_large">시스템 프롬프트가 %1$d KB로 %2$d KB 한도를 초과합니다. 더 짧은 프롬프트를 시도하세요.</string>
-    <string name="history_message_too_large">이 대화에 저장된 메시지 중 하나가 너무 커서 다시 로드할 수 없습니다. 계속하려면 새 채팅을 시작하세요.</string>
+    <string name="history_message_too_large">이 채팅에 저장된 메시지 중 하나가 너무 커서 다시 로드할 수 없습니다. 계속하려면 새 채팅을 시작하세요.</string>
     <string name="model_load_failed_status">모델을 로드할 수 없습니다</string>
     <string name="model_load_failed_title">모델을 로드할 수 없습니다</string>
     <string name="model_load_failed_message">%1$s을(를) 로드할 수 없습니다. 파일이 손상되었거나 이 버전의 앱에서 아직 지원하지 않는 아키텍처를 사용하는 모델일 수 있습니다. 다른 모델을 시도하거나 앱을 업데이트해 주세요.</string>
     <string name="model_load_failed_dismiss">OK</string>
 
-    <!-- What's New (1.7.0) -->
-    <string name="whats_new_tools">웹 검색, 페이지 가져오기, JavaScript 실행</string>
-    <string name="whats_new_cache">캐시된 프롬프트 &amp; 도구로 더 빠른 응답</string>
-    <string name="set_up_tools">도구 설정</string>
-
-    <!-- Sound and Haptic -->
-    <string name="sound_and_haptic">소리 및 햅틱</string>
-    <string name="sound_and_haptic_subtitle">완료음과 입력 햅틱</string>
+    <!-- Completion sound -->
     <string name="sound_on_completion_title">생성 완료 시 소리 재생</string>
     <string name="sound_on_completion_desc">앱이 백그라운드에 있을 때 모델이 응답을 마치면 짧은 알림음을 재생합니다.</string>
-    <string name="haptic_on_generation_title">생성 시 햅틱 피드백</string>
-    <string name="haptic_on_generation_desc">응답의 각 부분이 스트리밍될 때 부드러운 진동을 전달합니다.</string>
 
     <!-- Tools -->
     <string name="tools">도구</string>
@@ -348,12 +330,6 @@
     <string name="tools_unsupported">이 모델은 도구를 지원하지 않습니다</string>
     <string name="vision_module_available">이미지 지원 추가 · 다운로드</string>
     <string name="vision_module_downloading">이미지 지원 다운로드 중 — 다음에 이 모델을 불러올 때 사용할 수 있습니다</string>
-    <string name="whats_new_documents">문서 — 내 파일에 대해 질문하기</string>
-    <string name="whats_new_documents_detail">PDF, Word 파일, 전자책 등을 첨부하세요</string>
-    <string name="whats_new_documents_search">기기 내 검색이 알맞은 구절을 찾아줍니다</string>
-    <string name="whats_new_voice">음성 — 마이크를 탭하고 말하세요</string>
-    <string name="whats_new_voice_detail">말하는 동안 바로 글자가 표시됩니다</string>
-    <string name="whats_new_voice_languages">35개 언어를 오프라인으로 지원</string>
     <string name="dictation_start">받아쓰기 시작</string>
     <string name="dictation_stop">받아쓰기 중지</string>
     <string name="dictation_permission_denied">받아쓰려면 마이크 접근을 허용하세요.</string>
@@ -369,4 +345,30 @@
     <string name="branch_title">%1$s (분기)</string>
     <string name="branch_title_numbered">%1$s (분기 %2$d)</string>
     <string name="branch_created">새 채팅에서 계속합니다</string>
+
+    <!-- General settings -->
+    <string name="general">일반</string>
+    <string name="general_subtitle">화면 모드, 언어 및 햅틱</string>
+    <string name="first_screen">첫 화면</string>
+    <string name="last_opened_chat">마지막으로 연 채팅</string>
+    <string name="appearance">화면 모드</string>
+    <string name="appearance_system">시스템</string>
+    <string name="appearance_light">라이트</string>
+    <string name="appearance_dark">다크</string>
+    <string name="app_language">앱 언어</string>
+    <string name="haptic_feedback">햅틱 피드백</string>
+    <string name="greeting_morning">좋은 아침이에요</string>
+    <string name="greeting_afternoon">좋은 오후예요</string>
+    <string name="greeting_evening">좋은 저녁이에요</string>
+    <string name="greeting_mind_today">오늘은 어떤 생각을 하고 계세요?</string>
+    <string name="greeting_mind_tonight">오늘 밤은 어떤 생각을 하고 계세요?</string>
+    <string name="greeting_help">무엇을 도와드릴까요?</string>
+    <string name="greeting_start">어디서부터 시작할까요?</string>
+    <string name="greeting_ask">무엇이든 물어보세요</string>
+    <string name="greeting_working">어떤 작업을 하고 계세요?</string>
+    <string name="greeting_idea">함께 살펴볼 아이디어가 있나요?</string>
+    <string name="attach">첨부</string>
+    <string name="remove_image">이미지 제거</string>
+    <string name="thinking_on">사고 켜기</string>
+    <string name="thinking_off">사고 끄기</string>
 </resources>

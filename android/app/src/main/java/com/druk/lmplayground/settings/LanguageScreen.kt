@@ -52,7 +52,7 @@ fun LanguageScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.language)) },
+                title = { Text(stringResource(R.string.app_language)) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(

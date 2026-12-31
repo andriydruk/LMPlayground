@@ -2,35 +2,30 @@
 
 package com.druk.lmplayground.settings
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.outlined.Article
 import androidx.compose.material.icons.outlined.BugReport
 import androidx.compose.material.icons.outlined.Build
 import androidx.compose.material.icons.outlined.HelpOutline
 import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Policy
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Storage
 import androidx.compose.material.icons.outlined.Tune
-import androidx.compose.material.icons.outlined.VolumeUp
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -42,19 +37,16 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.druk.lmplayground.R
 import com.druk.lmplayground.theme.PlaygroundTheme
-import java.util.Locale
 
 /**
  * Sub-screens that the tablet detail pane can render inline. Models and
@@ -62,28 +54,32 @@ import java.util.Locale
  * [promptsDetailContent] slots — the caller owns the ViewModels and passes
  * the appropriate Composable when on tablet.
  */
-private enum class SettingsDetail { Models, Prompts, Language, Tools, SoundHaptic, Advanced, PrivacyPolicy, Faq }
+private enum class SettingsDetail { General, Models, Prompts, Language, Tools, Advanced, PrivacyPolicy, Faq }
 
 @Composable
 fun SettingsScreen(
+    onGeneralClick: () -> Unit,
     onBackClick: () -> Unit,
     onModelsClick: () -> Unit,
     onSystemPromptsClick: () -> Unit,
-    onLanguageClick: () -> Unit,
     onPrivacyPolicyClick: () -> Unit,
     onFaqClick: () -> Unit,
     onToolsClick: () -> Unit,
-    onSoundHapticClick: () -> Unit,
     onAdvancedClick: () -> Unit,
     onSendFeedbackClick: () -> Unit,
     appVersion: String,
     /**
      * Tablet-only: when non-null, tapping Models in the master pane opens
      * this composable inline in the detail pane instead of navigating to
-     * the full-screen ModelsFragment. Phones leave it null and use
+     * the full-screen ModelsActivity. Phones leave it null and use
      * [onModelsClick] navigation.
      */
     modelsDetailContent: (@Composable () -> Unit)? = null,
+    /**
+     * Tablet-only mirror of [modelsDetailContent] for General; the argument
+     * opens the language list in the same pane.
+     */
+    generalDetailContent: (@Composable (onLanguageClick: () -> Unit) -> Unit)? = null,
     /**
      * Tablet-only mirror of [modelsDetailContent] for System Prompts.
      */
@@ -99,19 +95,9 @@ fun SettingsScreen(
      */
     toolsDetailContent: (@Composable () -> Unit)? = null,
     /**
-     * Tablet-only mirror of [modelsDetailContent] for the Sound and Haptic
-     * section.
-     */
-    soundHapticDetailContent: (@Composable () -> Unit)? = null,
-    /**
      * Tablet-only mirror of [modelsDetailContent] for the Advanced section.
      */
     advancedDetailContent: (@Composable () -> Unit)? = null,
-    /**
-     * Optional deep-link target: when "tools", the screen opens directly on the
-     * Tools detail (tablet). Used by the What's New "Set up tools" button.
-     */
-    initialDetailKey: String? = null,
     /**
      * Width of the master pane on tablet. Defaults to 320dp to match the
      * chat sidebar — callers can pass a different value to align the
@@ -136,12 +122,10 @@ fun SettingsScreen(
     // Default to Models on tablet (when the detail slot is provided) so the
     // user lands on a useful pane instead of an empty placeholder. On phone
     // the detail pane doesn't render at all so the initial value is moot.
-    var detail by remember {
+    // Saved: changing the appearance recreates the activity.
+    var detail by rememberSaveable {
         mutableStateOf<SettingsDetail?>(
-            when (initialDetailKey) {
-                "tools" -> SettingsDetail.Tools
-                else -> if (modelsDetailContent != null) SettingsDetail.Models else null
-            }
+            if (modelsDetailContent != null) SettingsDetail.Models else null
         )
     }
 
@@ -184,6 +168,13 @@ fun SettingsScreen(
                     tonalElevation = 2.dp,
                 ) {
                     SettingsList(
+                        onGeneralClick = {
+                            if (generalDetailContent != null) {
+                                detail = SettingsDetail.General
+                            } else {
+                                onGeneralClick()
+                            }
+                        },
                         appVersion = appVersion,
                         selectedDetail = detail,
                         // On tablet, Models/Prompts taps swap the detail pane
@@ -204,25 +195,11 @@ fun SettingsScreen(
                                 onSystemPromptsClick()
                             }
                         },
-                        onLanguageClick = {
-                            if (languageDetailContent != null) {
-                                detail = SettingsDetail.Language
-                            } else {
-                                onLanguageClick()
-                            }
-                        },
                         onToolsClick = {
                             if (toolsDetailContent != null) {
                                 detail = SettingsDetail.Tools
                             } else {
                                 onToolsClick()
-                            }
-                        },
-                        onSoundHapticClick = {
-                            if (soundHapticDetailContent != null) {
-                                detail = SettingsDetail.SoundHaptic
-                            } else {
-                                onSoundHapticClick()
                             }
                         },
                         onAdvancedClick = {
@@ -243,11 +220,11 @@ fun SettingsScreen(
             // (without a title) so the master/detail headers stay vertically
             // aligned.
             val detailTitle = when (detail) {
+                SettingsDetail.General -> stringResource(R.string.general)
                 SettingsDetail.Models -> stringResource(R.string.models)
                 SettingsDetail.Prompts -> stringResource(R.string.system_prompts)
-                SettingsDetail.Language -> stringResource(R.string.language)
+                SettingsDetail.Language -> stringResource(R.string.app_language)
                 SettingsDetail.Tools -> stringResource(R.string.tools)
-                SettingsDetail.SoundHaptic -> stringResource(R.string.sound_and_haptic)
                 SettingsDetail.Advanced -> stringResource(R.string.advanced)
                 SettingsDetail.PrivacyPolicy -> stringResource(R.string.privacy_policy)
                 SettingsDetail.Faq -> stringResource(R.string.faq)
@@ -263,13 +240,16 @@ fun SettingsScreen(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(detailPadding)
+                        .consumeWindowInsets(detailPadding)
                 ) {
                     when (detail) {
+                        SettingsDetail.General -> generalDetailContent?.invoke {
+                            detail = SettingsDetail.Language
+                        }
                         SettingsDetail.Models -> modelsDetailContent?.invoke()
                         SettingsDetail.Prompts -> promptsDetailContent?.invoke()
                         SettingsDetail.Language -> languageDetailContent?.invoke()
                         SettingsDetail.Tools -> toolsDetailContent?.invoke()
-                        SettingsDetail.SoundHaptic -> soundHapticDetailContent?.invoke()
                         SettingsDetail.Advanced -> advancedDetailContent?.invoke()
                         SettingsDetail.PrivacyPolicy ->
                             PrivacyPolicyContent(onSendFeedbackClick = onSendFeedbackClick)
@@ -301,13 +281,12 @@ fun SettingsScreen(
             }
         ) { padding ->
             SettingsList(
+                onGeneralClick = onGeneralClick,
                 appVersion = appVersion,
                 selectedDetail = null,
                 onModelsClick = onModelsClick,
                 onSystemPromptsClick = onSystemPromptsClick,
-                onLanguageClick = onLanguageClick,
                 onToolsClick = onToolsClick,
-                onSoundHapticClick = onSoundHapticClick,
                 onAdvancedClick = onAdvancedClick,
                 onPrivacyPolicyClick = onPrivacyPolicyClick,
                 onFaqClick = onFaqClick,
@@ -328,13 +307,12 @@ fun SettingsScreen(
 
 @Composable
 private fun SettingsList(
+    onGeneralClick: () -> Unit,
     appVersion: String,
     selectedDetail: SettingsDetail?,
     onModelsClick: () -> Unit,
     onSystemPromptsClick: () -> Unit,
-    onLanguageClick: () -> Unit,
     onToolsClick: () -> Unit,
-    onSoundHapticClick: () -> Unit,
     onAdvancedClick: () -> Unit,
     onPrivacyPolicyClick: () -> Unit,
     onFaqClick: () -> Unit,
@@ -345,6 +323,15 @@ private fun SettingsList(
     // available height — e.g. landscape phone, short tablet windows, or when
     // debug build adds the Crash row.
     Column(modifier = modifier.verticalScroll(rememberScrollState())) {
+        // General row; the language list opens from there.
+        SettingsRow(
+            icon = Icons.Outlined.Settings,
+            title = stringResource(R.string.general),
+            subtitle = stringResource(R.string.general_subtitle),
+            selected = selectedDetail == SettingsDetail.General || selectedDetail == SettingsDetail.Language,
+            onClick = onGeneralClick
+        )
+
         // Models row
         SettingsRow(
             icon = Icons.Outlined.Storage,
@@ -372,15 +359,6 @@ private fun SettingsList(
             onClick = onToolsClick
         )
 
-        // Sound and Haptic row
-        SettingsRow(
-            icon = Icons.Outlined.VolumeUp,
-            title = stringResource(R.string.sound_and_haptic),
-            subtitle = stringResource(R.string.sound_and_haptic_subtitle),
-            selected = selectedDetail == SettingsDetail.SoundHaptic,
-            onClick = onSoundHapticClick
-        )
-
         // Advanced row
         SettingsRow(
             icon = Icons.Outlined.Tune,
@@ -388,24 +366,6 @@ private fun SettingsList(
             subtitle = stringResource(R.string.advanced_subtitle),
             selected = selectedDetail == SettingsDetail.Advanced,
             onClick = onAdvancedClick
-        )
-
-        // Language row
-        val currentTag = currentLanguageTag()
-        val languageSubtitle = if (currentTag == null) {
-            stringResource(R.string.language_system_default)
-        } else {
-            Locale.forLanguageTag(currentTag).let { locale ->
-                locale.getDisplayName(locale)
-                    .replaceFirstChar { if (it.isLowerCase()) it.titlecase(locale) else it.toString() }
-            }
-        }
-        SettingsRow(
-            icon = Icons.Outlined.Language,
-            title = stringResource(R.string.language),
-            subtitle = languageSubtitle,
-            selected = selectedDetail == SettingsDetail.Language,
-            onClick = onLanguageClick
         )
 
         // Privacy Policy row
@@ -456,68 +416,16 @@ private fun SettingsList(
     }
 }
 
-@Composable
-fun SettingsRow(
-    icon: ImageVector,
-    title: String,
-    subtitle: String? = null,
-    selected: Boolean = false,
-    onClick: () -> Unit
-) {
-    // Unselected rows are transparent so the row picks up whatever surface
-    // the parent provides — surface for phone, surfaceContainer for the
-    // tablet floating card.
-    val background = if (selected) {
-        MaterialTheme.colorScheme.secondaryContainer
-    } else {
-        Color.Transparent
-    }
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(background)
-            .clickable(onClick = onClick)
-            .padding(16.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Spacer(Modifier.width(16.dp))
-        Column(Modifier.weight(1f)) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.bodyLarge
-            )
-            if (subtitle != null) {
-                Text(
-                    text = subtitle,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
-        Icon(
-                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-    }
-}
-
 @Preview
 @Composable
 private fun SettingsScreenPreview() {
     PlaygroundTheme {
         SettingsScreen(
+            onGeneralClick = {},
             onBackClick = {},
             onModelsClick = {},
             onSystemPromptsClick = {},
-            onLanguageClick = {},
             onToolsClick = {},
-            onSoundHapticClick = {},
             onAdvancedClick = {},
             onPrivacyPolicyClick = {},
             onFaqClick = {},

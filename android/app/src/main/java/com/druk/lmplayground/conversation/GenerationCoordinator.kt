@@ -193,6 +193,7 @@ class GenerationCoordinator(
             // Throttle the per-token haptic tick so fast streams feel
             // like rapid typing instead of one continuous buzz.
             var lastHapticMs = 0L
+            var lastHeartbeatMs = 0L
             override fun onFullResponse(response: String) {
                 totalTokens++
                 val nowMs = System.currentTimeMillis()
@@ -220,19 +221,24 @@ class GenerationCoordinator(
                 }
                 val currentThinkingTokens = if (thinkingComplete) thinkingTokenCount else totalTokens
 
-                // Typewriter-style haptic: a light tick per *output*
-                // token. Gated on thinkingComplete so the stream only
-                // buzzes for the visible answer, never the hidden
-                // thinking. Throttled, and only while the chat is
-                // on-screen (also satisfies the OS rule that bars
-                // background vibration).
-                if (hapticsAllowed &&
-                    thinkingComplete &&
-                    nowMs - lastHapticMs >= HAPTIC_MIN_INTERVAL_MS &&
-                    (app as? App)?.isAppInForeground == true
-                ) {
-                    lastHapticMs = nowMs
-                    GenerationHaptics.tick(app)
+                // A heartbeat while the model thinks, a typewriter-style
+                // tick per token of the visible answer. Throttled, and
+                // only while the chat is on-screen (also satisfies the OS
+                // rule that bars background vibration).
+                if (hapticsAllowed && (app as? App)?.isAppInForeground == true) {
+                    if (GenerationHaptics.isThinking(string)) {
+                        if (nowMs - lastHeartbeatMs >= GenerationHaptics.HEARTBEAT_INTERVAL_MS) {
+                            // On the beat, not on the token that came just
+                            // after it, so the rhythm holds; afresh after a gap.
+                            val due = lastHeartbeatMs + GenerationHaptics.HEARTBEAT_INTERVAL_MS
+                            lastHeartbeatMs =
+                                if (nowMs - due < GenerationHaptics.HEARTBEAT_INTERVAL_MS) due else nowMs
+                            GenerationHaptics.heartbeat(app)
+                        }
+                    } else if (nowMs - lastHapticMs >= HAPTIC_MIN_INTERVAL_MS) {
+                        lastHapticMs = nowMs
+                        GenerationHaptics.tick(app)
+                    }
                 }
 
                 listener.onAssistantDelta(

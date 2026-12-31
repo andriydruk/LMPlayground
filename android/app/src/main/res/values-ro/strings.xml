@@ -37,6 +37,7 @@
     <string name="not_available_subtitle">Ia o b\u0103utur\u0103 \u015Fi revino mai t\u00E2rziu!</string>
     <string name="attached_image">Imagine ata\u015Fat\u0103</string>
     <string name="search">Caut\u0103</string>
+    <string name="no_results">Niciun rezultat</string>
     <string name="info">Informa\u021Bii</string>
     <string name="more_options">Mai multe op\u021Biuni</string>
     <string name="touch_and_hold_to_record">Atinge \u015Fi \u021Bine ap\u0103sat pentru a \u00EEnregistra</string>
@@ -103,7 +104,7 @@
     <string name="faq_q13">Instrumentele web \u00EEmi trimit datele online?</string>
     <string name="faq_a13">Doar atunci c\u00E2nd le activezi. C\u0103utarea web trimite interogarea modelului c\u0103tre DuckDuckGo, iar \u00CEncarc\u0103 pagin\u0103 web descarc\u0103 paginile pe care modelul decide s\u0103 le deschid\u0103 \u2014 aceste solicit\u0103ri merg c\u0103tre site-urile web \u00EEn sine, nu c\u0103tre dezvoltator. Ruleaz\u0103 JavaScript r\u0103m\u00E2ne \u00EEn \u00EEntregime pe dispozitivul t\u0103u, f\u0103r\u0103 acces la internet. Cu toate instrumentele dezactivate (varianta implicit\u0103), nimic nu p\u0103r\u0103se\u015Fte dispozitivul t\u0103u. Consulta\u021Bi Politica de Confiden\u021Bialitate pentru detalii.</string>
     <string name="faq_q14">Aplica\u021Bia m\u0103 va notifica atunci c\u00E2nd un r\u0103spuns este gata?</string>
-    <string name="faq_a14">Da. C\u00E2t timp aplica\u021Bia este \u00EEn fundal, o notificare urm\u0103re\u015Fte starea modelului \u2014 \u00EEnc\u0103rcat, \u00EEn generare, apoi r\u0103spuns gata \u2014 \u015Fi \u00EE\u021Bi permite s\u0103 copiezi sau s\u0103 distribui r\u0103spunsul. Po\u021Bi activa \u015Fi un scurt semnal sonor de finalizare \u00EEn Set\u0103ri \u2192 Sunet \u015Fi vibra\u021Bii. Desc\u0103rc\u0103rile de modele afi\u015Feaz\u0103 propria notificare de progres, cu vitez\u0103 \u015Fi timp estimat.</string>
+    <string name="faq_a14">Da. Cât timp aplicația este în fundal, o notificare urmăreşte starea modelului — încărcat, în generare, apoi răspuns gata — şi îți permite să copiezi sau să distribui răspunsul. Poți activa şi un scurt semnal sonor de finalizare în Setări → General → Redă un sunet la finalizarea generării. Descărcările de modele afişează propria notificare de progres, cu viteză şi timp estimat.</string>
     <string name="faq_q15">Dictarea vocală îmi trimite vocea undeva?</string>
     <string name="faq_a15">Nu. Atinge microfonul din câmpul de mesaj și vorbește — un model de recunoaștere a vorbirii transformă cuvintele tale în text pe telefon, pe măsură ce vorbești, în 35 de limbi. Sunetul nu este niciodată salvat sau trimis nicăieri, așa că dictarea funcționează complet offline. Modelul (718 MB) se descarcă o singură dată, prima dată când folosești microfonul.</string>
     <string name="models">Modele</string>
@@ -112,8 +113,6 @@
     <string name="download_model">Descarc\u0103</string>
     <string name="storage_used_models">Modele: %s</string>
     <string name="storage_available">%s disponibil</string>
-    <string name="downloads_folder">Folder de desc\u0103rc\u0103ri</string>
-    <string name="custom_folder">Folder personalizat</string>
     <string name="delete_model_confirm">\u015Etergi %s?</string>
     <string name="delete_model_message">Aceasta va elimina permanent fi\u015Fierul modelului.</string>
     <string name="downloaded_models">Desc\u0103rcate</string>
@@ -177,13 +176,6 @@
     <string name="expand_thinking">Extinde ra\u021Bionamentul</string>
     <string name="thoughts">G\u00E2nduri</string>
     <string name="functionality_not_available">Func\u021Bionalitate indisponibil\u0103 \uD83D\uDE48</string>
-    <string name="whats_new">Nout\u0103\u021Bi</string>
-    <string name="whats_new_item_1">Modele noi Gemma 4 (E2B, E4B)</string>
-    <string name="whats_new_item_2">Parametri de generare per model</string>
-    <string name="whats_new_item_3">Control buget de ra\u021Bionament</string>
-    <string name="whats_new_vision">Viziune \u2014 trimite o fotografie \u0219i discut\u0103 despre ea</string>
-    <string name="whats_new_vision_detail">Alege o imagine din galerie sau f\u0103 una</string>
-    <string name="whats_new_vision_models">Func\u021Bioneaz\u0103 cu Gemma, Qwen &amp; Ministral</string>
 
     <!-- System prompts -->
     <string name="system_prompts">Prompturi de sistem</string>
@@ -246,7 +238,6 @@
     <string name="screenshot_fine_tune_sub">parametri de generare</string>
     <string name="supports_your_language">Acceptă limba ta</string>
     <string name="other_models">Alte modele</string>
-    <string name="language">Limbă</string>
     <string name="language_system_default">Implicit sistem</string>
 
     <!-- Notificare a serviciului motorului de inferență (serviciu în
@@ -279,17 +270,12 @@
     <string name="inference_engine_unavailable">Motorul de inferență nu este disponibil momentan. Încearcă din nou peste o clipă.</string>
 
     <!-- Sunet și vibrații -->
-    <string name="sound_and_haptic">Sunet și vibrații</string>
-    <string name="sound_and_haptic_subtitle">Sunet la finalizare și vibrații la tastare</string>
     <string name="sound_on_completion_title">Redă un sunet la finalizarea generării</string>
     <string name="sound_on_completion_desc">Redă un scurt semnal sonor când modelul termină un răspuns în timp ce aplicația este în fundal.</string>
-    <string name="haptic_on_generation_title">Vibrații în timpul generării</string>
-    <string name="haptic_on_generation_desc">O vibrație ușoară pe măsură ce fiecare parte a răspunsului sosește.</string>
 
     <!-- Instrumente -->
     <string name="tools">Instrumente</string>
     <string name="tools_subtitle">Lasă modelele capabile să întreprindă acțiuni</string>
-    <string name="set_up_tools">Configurează instrumentele</string>
     <string name="tools_section_intro">Instrumentele permit modelelor capabile să întreprindă acțiuni în timpul unui răspuns, cum ar fi căutarea pe web sau efectuarea unui calcul. Fiecare instrument este dezactivat implicit — activează-le doar pe cele dorite. Instrumentele funcționează numai cu modelele care le acceptă (caută insigna cu pictograma cheii).</string>
     <string name="tools_params_sheet_subtitle">Modelul le poate folosi în timpul unui răspuns</string>
     <string name="tools_example_label">Exemplu: %1$s</string>
@@ -311,8 +297,6 @@
     <string name="storage_fallback_used">Selectorul de foldere nu este disponibil — se va folosi stocarea aplicației pentru modele.</string>
 
     <!-- Noutăți -->
-    <string name="whats_new_tools">Căutare web, încărcare pagină și rulare JavaScript</string>
-    <string name="whats_new_cache">Răspunsuri mai rapide cu prompturi &amp; instrumente în cache</string>
     <string name="attach_document">Atașează document</string>
     <string name="attached_document">Document atașat</string>
     <string name="camera_unavailable">Nicio cameră disponibilă</string>
@@ -351,12 +335,6 @@
     <string name="tools_unsupported">Acest model nu acceptă instrumente</string>
     <string name="vision_module_available">Adaugă suport pentru imagini · Descarcă</string>
     <string name="vision_module_downloading">Se descarcă suportul pentru imagini — gata data viitoare când încarci acest model</string>
-    <string name="whats_new_documents">Documente — pune întrebări despre fișierele tale</string>
-    <string name="whats_new_documents_detail">Atașează PDF-uri, fișiere Word, cărți electronice și altele</string>
-    <string name="whats_new_documents_search">Căutarea pe dispozitiv găsește pasajele potrivite</string>
-    <string name="whats_new_voice">Voce — atinge microfonul și vorbește</string>
-    <string name="whats_new_voice_detail">Cuvintele apar pe măsură ce vorbești</string>
-    <string name="whats_new_voice_languages">Funcționează offline în 35 de limbi</string>
     <string name="dictation_start">Pornește dictarea</string>
     <string name="dictation_stop">Oprește dictarea</string>
     <string name="dictation_permission_denied">Permite accesul la microfon pentru a dicta.</string>
@@ -372,4 +350,30 @@
     <string name="branch_title">%1$s (ramură)</string>
     <string name="branch_title_numbered">%1$s (ramură %2$d)</string>
     <string name="branch_created">Se continuă într-un chat nou</string>
+
+    <!-- General settings -->
+    <string name="general">General</string>
+    <string name="general_subtitle">Aspect, limbă și răspuns haptic</string>
+    <string name="first_screen">Primul ecran</string>
+    <string name="last_opened_chat">Ultima conversație deschisă</string>
+    <string name="appearance">Aspect</string>
+    <string name="appearance_system">Sistem</string>
+    <string name="appearance_light">Luminos</string>
+    <string name="appearance_dark">Întunecat</string>
+    <string name="app_language">Limba aplicației</string>
+    <string name="haptic_feedback">Răspuns haptic</string>
+    <string name="greeting_morning">Bună dimineața</string>
+    <string name="greeting_afternoon">Bună ziua</string>
+    <string name="greeting_evening">Bună seara</string>
+    <string name="greeting_mind_today">La ce te gândești astăzi?</string>
+    <string name="greeting_mind_tonight">La ce te gândești în seara asta?</string>
+    <string name="greeting_help">Cu ce te pot ajuta?</string>
+    <string name="greeting_start">De unde începem?</string>
+    <string name="greeting_ask">Întreabă-mă orice</string>
+    <string name="greeting_working">La ce lucrezi?</string>
+    <string name="greeting_idea">Ai o idee de explorat?</string>
+    <string name="attach">Atașează</string>
+    <string name="remove_image">Elimină imaginea</string>
+    <string name="thinking_on">Gândire activată</string>
+    <string name="thinking_off">Gândire dezactivată</string>
 </resources>

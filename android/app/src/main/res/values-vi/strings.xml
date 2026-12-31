@@ -37,6 +37,7 @@
     <string name="not_available_subtitle">H\u00E3y ngh\u1EC9 gi\u1EA3i lao v\u00E0 quay l\u1EA1i sau nh\u00E9!</string>
     <string name="attached_image">\u1EA2nh \u0111\u00EDnh k\u00E8m</string>
     <string name="search">T\u00ECm ki\u1EBFm</string>
+    <string name="no_results">Không có kết quả</string>
     <string name="info">Th\u00F4ng tin</string>
     <string name="more_options">T\u00F9y ch\u1ECDn kh\u00E1c</string>
     <string name="touch_and_hold_to_record">Ch\u1EA1m v\u00E0 gi\u1EEF \u0111\u1EC3 ghi \u00E2m</string>
@@ -103,7 +104,7 @@
     <string name="faq_q13">C\u00E1c c\u00F4ng c\u1EE5 web c\u00F3 g\u1EEDi d\u1EEF li\u1EC7u c\u1EE7a t\u00F4i l\u00EAn m\u1EA1ng kh\u00F4ng?</string>
     <string name="faq_a13">Ch\u1EC9 khi b\u1EA1n b\u1EADt ch\u00FAng. T\u00ECm ki\u1EBFm web g\u1EEDi truy v\u1EA5n c\u1EE7a m\u00F4 h\u00ECnh \u0111\u1EBFn DuckDuckGo, v\u00E0 T\u1EA3i trang web t\u1EA3i xu\u1ED1ng c\u00E1c trang m\u00E0 m\u00F4 h\u00ECnh ch\u1ECDn m\u1EDF \u2014 nh\u1EEFng y\u00EAu c\u1EA7u \u0111\u00F3 \u0111i \u0111\u1EBFn ch\u00EDnh c\u00E1c trang web, kh\u00F4ng ph\u1EA3i \u0111\u1EBFn nh\u00E0 ph\u00E1t tri\u1EC3n. Ch\u1EA1y JavaScript v\u1EABn ho\u00E0n to\u00E0n n\u1EB1m tr\u00EAn thi\u1EBFt b\u1ECB c\u1EE7a b\u1EA1n v\u00E0 kh\u00F4ng c\u00F3 truy c\u1EADp internet. Khi t\u1EA5t c\u1EA3 c\u00F4ng c\u1EE5 \u0111\u1EC1u t\u1EAFt (m\u1EB7c \u0111\u1ECBnh), kh\u00F4ng c\u00F3 g\u00EC r\u1EDDi kh\u1ECFi thi\u1EBFt b\u1ECB c\u1EE7a b\u1EA1n. Xem Ch\u00EDnh s\u00E1ch B\u1EA3o m\u1EADt \u0111\u1EC3 bi\u1EBFt chi ti\u1EBFt.</string>
     <string name="faq_q14">\u1EE8ng d\u1EE5ng c\u00F3 th\u00F4ng b\u00E1o cho t\u00F4i khi ph\u1EA3n h\u1ED3i s\u1EB5n s\u00E0ng kh\u00F4ng?</string>
-    <string name="faq_a14">C\u00F3. Khi \u1EE9ng d\u1EE5ng ch\u1EA1y n\u1EC1n, m\u1ED9t th\u00F4ng b\u00E1o s\u1EBD theo d\u00F5i tr\u1EA1ng th\u00E1i c\u1EE7a m\u00F4 h\u00ECnh \u2014 \u0111\u00E3 t\u1EA3i, \u0111ang t\u1EA1o, r\u1ED3i ph\u1EA3n h\u1ED3i \u0111\u00E3 s\u1EB5n s\u00E0ng \u2014 v\u00E0 cho ph\u00E9p b\u1EA1n sao ch\u00E9p ho\u1EB7c chia s\u1EBB c\u00E2u tr\u1EA3 l\u1EDDi. B\u1EA1n c\u0169ng c\u00F3 th\u1EC3 b\u1EADt \u00E2m b\u00E1o ho\u00E0n t\u1EA5t ng\u1EAFn trong C\u00E0i \u0111\u1EB7t \u2192 \u00C2m thanh v\u00E0 Rung. C\u00E1c b\u1EA3n t\u1EA3i m\u00F4 h\u00ECnh hi\u1EC3n th\u1ECB th\u00F4ng b\u00E1o ti\u1EBFn tr\u00ECnh ri\u00EAng v\u1EDBi t\u1ED1c \u0111\u1ED9 v\u00E0 th\u1EDDi gian d\u1EF1 ki\u1EBFn.</string>
+    <string name="faq_a14">Có. Khi ứng dụng chạy nền, một thông báo sẽ theo dõi trạng thái của mô hình — đã tải, đang tạo, rồi phản hồi đã sẵn sàng — và cho phép bạn sao chép hoặc chia sẻ câu trả lời. Bạn cũng có thể bật âm báo hoàn tất ngắn trong Cài đặt → Chung → Phát âm thanh khi tạo xong. Các bản tải mô hình hiển thị thông báo tiến trình riêng với tốc độ và thời gian dự kiến.</string>
     <string name="faq_q15">Tính năng đọc chính tả có gửi giọng nói của tôi đi đâu không?</string>
     <string name="faq_a15">Không. Chạm vào micrô trong ô tin nhắn và nói — một mô hình nhận dạng giọng nói chuyển lời của bạn thành văn bản ngay trên điện thoại khi bạn nói, với 35 ngôn ngữ. Âm thanh không bao giờ được lưu hay gửi đi đâu, nên tính năng đọc chính tả hoạt động hoàn toàn ngoại tuyến. Mô hình (718 MB) chỉ tải về một lần, vào lần đầu bạn dùng micrô.</string>
     <string name="models">M\u00F4 h\u00ECnh</string>
@@ -112,8 +113,6 @@
     <string name="download_model">T\u1EA3i xu\u1ED1ng</string>
     <string name="storage_used_models">M\u00F4 h\u00ECnh: %s</string>
     <string name="storage_available">C\u00F2n tr\u1ED1ng %s</string>
-    <string name="downloads_folder">Th\u01B0 m\u1EE5c t\u1EA3i xu\u1ED1ng</string>
-    <string name="custom_folder">Th\u01B0 m\u1EE5c t\u00F9y ch\u1EC9nh</string>
     <string name="delete_model_confirm">X\u00F3a %s?</string>
     <string name="delete_model_message">Thao t\u00E1c n\u00E0y s\u1EBD x\u00F3a v\u0129nh vi\u1EC5n t\u1EC7p m\u00F4 h\u00ECnh.</string>
     <string name="downloaded_models">\u0110\u00E3 t\u1EA3i</string>
@@ -177,10 +176,6 @@
     <string name="expand_thinking">M\u1EDF r\u1ED9ng suy ngh\u0129</string>
     <string name="thoughts">Suy ngh\u0129</string>
     <string name="functionality_not_available">T\u00EDnh n\u0103ng kh\u00F4ng kh\u1EA3 d\u1EE5ng \uD83D\uDE48</string>
-    <string name="whats_new">C\u00F3 g\u00EC m\u1EDBi</string>
-    <string name="whats_new_item_1">M\u00F4 h\u00ECnh Gemma 4 m\u1EDBi (E2B, E4B)</string>
-    <string name="whats_new_item_2">Tham s\u1ED1 t\u1EA1o theo t\u1EEBng m\u00F4 h\u00ECnh</string>
-    <string name="whats_new_item_3">\u0110i\u1EC1u khi\u1EC3n ng\u00E2n s\u00E1ch suy ngh\u0129</string>
 
     <!-- System prompts -->
     <string name="system_prompts">L\u1EDDi nh\u1EAFc h\u1EC7 th\u1ED1ng</string>
@@ -221,9 +216,6 @@
     <string name="screenshot_vision_sub">m\u00F4 h\u00ECnh c\u1EE7a b\u1EA1n c\u0169ng nh\u00ECn th\u1EA5y ch\u00FAng</string>
     <string name="screenshot_vision_question">Con v\u1EADt trong b\u1EE9c \u1EA3nh n\u00E0y l\u00E0 g\u00EC?</string>
     <string name="screenshot_vision_response">M\u1ED9t con **c\u1EEBu** v\u1EDBi b\u1ED9 l\u00F4ng tr\u1EAFng ng\u00E0 d\u00E0y v\u00E0 xo\u0103n, \u0111ang c\u00FAi \u0111\u1EA7u g\u1EB7m c\u1ECF tr\u00EAn s\u01B0\u1EDDn \u0111\u1ED3i xanh m\u01B0\u1EDBt. B\u1EA7u tr\u1EDDi \u00E2m u v\u00E0 \u0111\u1ED3ng c\u1ECF nhi\u1EC1u \u0111\u00E1 g\u1EE3i l\u00EAn m\u1ED9t v\u00F9ng cao nguy\u00EAn m\u00E1t m\u1EBB.</string>
-    <string name="whats_new_vision">Th\u1ECB gi\u00E1c \u2014 g\u1EEDi m\u1ED9t b\u1EE9c \u1EA3nh v\u00E0 tr\u00F2 chuy\u1EC7n v\u1EC1 n\u00F3</string>
-    <string name="whats_new_vision_detail">Ch\u1ECDn \u1EA3nh t\u1EEB th\u01B0 vi\u1EC7n ho\u1EB7c ch\u1EE5p m\u1ED9t t\u1EA5m</string>
-    <string name="whats_new_vision_models">Ho\u1EA1t \u0111\u1ED9ng v\u1EDBi Gemma, Qwen &amp; Ministral</string>
 
     <!-- Model categories -->
     <string name="model_category_lightweight">M\u00F4 h\u00ECnh tr\u00F2 chuy\u1EC7n nh\u1EB9</string>
@@ -248,7 +240,6 @@
     <string name="screenshot_download_models_sub">v\u00E0o th\u01B0 m\u1EE5c b\u1EA1n ch\u1ECDn</string>
     <string name="supports_your_language">Hỗ trợ ngôn ngữ của bạn</string>
     <string name="other_models">Các mô hình khác</string>
-    <string name="language">Ngôn ngữ</string>
     <string name="language_system_default">Mặc định hệ thống</string>
 
     <!-- Inference engine service notification (foreground service while a
@@ -273,10 +264,6 @@
     <string name="cd_supports_tools">H\u1ED7 tr\u1EE3 c\u00F4ng c\u1EE5</string>
     <string name="folder_picker_unavailable">Kh\u00F4ng c\u00F3 \u1EE9ng d\u1EE5ng n\u00E0o \u0111\u1EC3 ch\u1ECDn th\u01B0 m\u1EE5c. H\u00E3y c\u00E0i \u0111\u1EB7t ho\u1EB7c b\u1EADt \u1EE9ng d\u1EE5ng T\u1EC7p / T\u00E0i li\u1EC7u c\u1EE7a h\u1EC7 th\u1ED1ng.</string>
     <string name="storage_fallback_used">Kh\u00F4ng c\u00F3 tr\u00ECnh ch\u1ECDn th\u01B0 m\u1EE5c \u2014 s\u1EBD d\u00F9ng b\u1ED9 nh\u1EDB c\u1EE7a \u1EE9ng d\u1EE5ng cho c\u00E1c m\u00F4 h\u00ECnh.</string>
-    <string name="haptic_on_generation_title">Ph\u1EA3n h\u1ED3i rung khi t\u1EA1o ph\u1EA3n h\u1ED3i</string>
-    <string name="haptic_on_generation_desc">M\u1ED9t nh\u1ECBp rung nh\u1EB9 khi t\u1EEBng ph\u1EA7n ph\u1EA3n h\u1ED3i \u0111\u01B0\u1EE3c truy\u1EC1n v\u1EC1.</string>
-    <string name="sound_and_haptic">\u00C2m thanh v\u00E0 Rung</string>
-    <string name="sound_and_haptic_subtitle">\u00C2m b\u00E1o ho\u00E0n t\u1EA5t v\u00E0 rung khi g\u00F5</string>
     <string name="sound_on_completion_title">Ph\u00E1t \u00E2m thanh khi t\u1EA1o xong</string>
     <string name="sound_on_completion_desc">Ph\u00E1t m\u1ED9t ti\u1EBFng chu\u00F4ng ng\u1EAFn khi m\u00F4 h\u00ECnh ho\u00E0n t\u1EA5t ph\u1EA3n h\u1ED3i trong khi \u1EE9ng d\u1EE5ng \u0111ang ch\u1EA1y n\u1EC1n.</string>
     <string name="response_copied">\u0110\u00E3 sao ch\u00E9p v\u00E0o b\u1ED9 nh\u1EDB t\u1EA1m</string>
@@ -284,7 +271,6 @@
     <string name="inference_notification_generating_title">\u0110ang t\u1EA1o ph\u1EA3n h\u1ED3i\u2026</string>
     <string name="inference_notification_ready_title">Ph\u1EA3n h\u1ED3i \u0111\u00E3 s\u1EB5n s\u00E0ng</string>
     <string name="inference_notification_tokens_line">%1$s \u00B7 %2$s</string>
-    <string name="set_up_tools">Thi\u1EBFt l\u1EADp c\u00F4ng c\u1EE5</string>
     <string name="tools">C\u00F4ng c\u1EE5</string>
     <string name="tools_subtitle">Cho m\u00F4 h\u00ECnh m\u1EA1nh th\u1EF1c hi\u1EC7n h\u00E0nh \u0111\u1ED9ng</string>
     <string name="tools_section_intro">C\u00F4ng c\u1EE5 cho ph\u00E9p c\u00E1c m\u00F4 h\u00ECnh \u0111\u1EE7 kh\u1EA3 n\u0103ng th\u1EF1c hi\u1EC7n h\u00E0nh \u0111\u1ED9ng trong khi tr\u1EA3 l\u1EDDi, nh\u01B0 t\u00ECm ki\u1EBFm web ho\u1EB7c th\u1EF1c hi\u1EC7n ph\u00E9p t\u00EDnh. M\u1ED7i c\u00F4ng c\u1EE5 m\u1EB7c \u0111\u1ECBnh \u0111\u1EC1u t\u1EAFt \u2014 ch\u1EC9 b\u1EADt nh\u1EEFng c\u00F4ng c\u1EE5 b\u1EA1n mu\u1ED1n. C\u00F4ng c\u1EE5 ch\u1EC9 ho\u1EA1t \u0111\u1ED9ng v\u1EDBi c\u00E1c m\u00F4 h\u00ECnh h\u1ED7 tr\u1EE3 ch\u00FAng (h\u00E3y t\u00ECm huy hi\u1EC7u h\u00ECnh b\u00FAa).</string>
@@ -301,8 +287,6 @@
     <string name="tool_run_javascript_title">Ch\u1EA1y JavaScript</string>
     <string name="tool_run_javascript_desc">Ch\u1EA1y JavaScript trong m\u00F4i tr\u01B0\u1EDDng th\u1EED nghi\u1EC7m an to\u00E0n \u0111\u1EC3 t\u00EDnh to\u00E1n, x\u1EED l\u00FD ng\u00E0y th\u00E1ng v\u00E0 v\u0103n b\u1EA3n. Kh\u00F4ng truy c\u1EADp internet ho\u1EB7c t\u1EC7p.</string>
     <string name="tool_run_javascript_example">\"What is (2 + 3) \u00D7 4, and what weekday is Jan 1 2027?\"</string>
-    <string name="whats_new_tools">T\u00ECm ki\u1EBFm web, t\u1EA3i trang v\u00E0 ch\u1EA1y JavaScript</string>
-    <string name="whats_new_cache">Ph\u1EA3n h\u1ED3i nhanh h\u01A1n v\u1EDBi l\u1EDDi nh\u1EAFc &amp; c\u00F4ng c\u1EE5 \u0111\u01B0\u1EE3c l\u01B0u trong b\u1ED9 nh\u1EDB \u0111\u1EC7m</string>
     <plurals name="inference_notification_tokens">
         <item quantity="other">%d token</item>
     </plurals>
@@ -344,12 +328,6 @@
     <string name="tools_unsupported">Mô hình này không hỗ trợ công cụ</string>
     <string name="vision_module_available">Thêm hỗ trợ hình ảnh · Tải xuống</string>
     <string name="vision_module_downloading">Đang tải hỗ trợ hình ảnh — sẵn sàng vào lần tải mô hình này tiếp theo</string>
-    <string name="whats_new_documents">Tài liệu — đặt câu hỏi về tệp của bạn</string>
-    <string name="whats_new_documents_detail">Đính kèm PDF, tệp Word, sách điện tử và hơn thế nữa</string>
-    <string name="whats_new_documents_search">Tìm kiếm trên thiết bị tìm đúng đoạn cần</string>
-    <string name="whats_new_voice">Giọng nói — chạm vào micrô và nói</string>
-    <string name="whats_new_voice_detail">Chữ hiện ra ngay khi bạn nói</string>
-    <string name="whats_new_voice_languages">Hoạt động ngoại tuyến với 35 ngôn ngữ</string>
     <string name="dictation_start">Bắt đầu đọc chính tả</string>
     <string name="dictation_stop">Dừng đọc chính tả</string>
     <string name="dictation_permission_denied">Cho phép truy cập micrô để đọc chính tả.</string>
@@ -365,4 +343,30 @@
     <string name="branch_title">%1$s (nhánh)</string>
     <string name="branch_title_numbered">%1$s (nhánh %2$d)</string>
     <string name="branch_created">Đang tiếp tục trong cuộc trò chuyện mới</string>
+
+    <!-- General settings -->
+    <string name="general">Chung</string>
+    <string name="general_subtitle">Giao diện, ngôn ngữ và phản hồi rung</string>
+    <string name="first_screen">Màn hình đầu tiên</string>
+    <string name="last_opened_chat">Cuộc trò chuyện mở gần nhất</string>
+    <string name="appearance">Giao diện</string>
+    <string name="appearance_system">Hệ thống</string>
+    <string name="appearance_light">Sáng</string>
+    <string name="appearance_dark">Tối</string>
+    <string name="app_language">Ngôn ngữ ứng dụng</string>
+    <string name="haptic_feedback">Phản hồi rung</string>
+    <string name="greeting_morning">Chào buổi sáng</string>
+    <string name="greeting_afternoon">Chào buổi chiều</string>
+    <string name="greeting_evening">Chào buổi tối</string>
+    <string name="greeting_mind_today">Hôm nay bạn đang nghĩ gì?</string>
+    <string name="greeting_mind_tonight">Tối nay bạn đang nghĩ gì?</string>
+    <string name="greeting_help">Tôi có thể giúp gì cho bạn?</string>
+    <string name="greeting_start">Chúng ta bắt đầu từ đâu?</string>
+    <string name="greeting_ask">Hỏi tôi bất cứ điều gì</string>
+    <string name="greeting_working">Bạn đang làm gì vậy?</string>
+    <string name="greeting_idea">Có ý tưởng nào muốn khám phá không?</string>
+    <string name="attach">Đính kèm</string>
+    <string name="remove_image">Xóa ảnh</string>
+    <string name="thinking_on">Bật suy nghĩ</string>
+    <string name="thinking_off">Tắt suy nghĩ</string>
 </resources>

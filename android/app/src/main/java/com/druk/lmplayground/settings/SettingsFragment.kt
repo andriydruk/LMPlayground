@@ -29,6 +29,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
@@ -54,7 +55,7 @@ class SettingsFragment : Fragment() {
     private val storageViewModel: StorageViewModel by viewModels()
     private val systemPromptsViewModel: SystemPromptsViewModel by viewModels()
     private val toolsViewModel: ToolsViewModel by viewModels()
-    private val soundHapticViewModel: SoundHapticViewModel by viewModels()
+    private val generalViewModel: GeneralSettingsViewModel by activityViewModels()
     private val advancedViewModel: AdvancedViewModel by viewModels()
 
     // Action deferred across the notification-permission request (a download
@@ -163,9 +164,6 @@ class SettingsFragment : Fragment() {
 
     companion object {
         private const val TAG = "SettingsFragment"
-        /** Optional nav argument: which detail to open on entry (e.g. "tools"). */
-        const val ARG_OPEN_DETAIL = "open_detail"
-        const val DETAIL_TOOLS = "tools"
     }
 
     override fun onCreateView(
@@ -194,30 +192,17 @@ class SettingsFragment : Fragment() {
                     320.dp
                 }
 
-                // Deep link from "What's New": on phone, forward straight to the
-                // Tools screen; on tablet, the Tools detail pane opens via
-                // initialDetailKey below. Consume the argument so returning to
-                // Settings doesn't re-trigger the jump.
-                val openDetail = arguments?.getString(ARG_OPEN_DETAIL)
-                LaunchedEffect(Unit) {
-                    if (openDetail == DETAIL_TOOLS) {
-                        arguments?.remove(ARG_OPEN_DETAIL)
-                        if (!twoPane) {
-                            findNavController().navigateFromSettings(R.id.action_settings_to_tools)
-                        }
-                    }
-                }
-
+                val general by generalViewModel.settings.collectAsStateWithLifecycle()
                 SettingsScreen(
-                    onBackClick = { findNavController().popBackStack() },
+                    onGeneralClick = {
+                        findNavController().navigateFromSettings(R.id.action_settings_to_general)
+                    },
+                    onBackClick = { requireActivity().finish() },
                     onModelsClick = {
                         findNavController().navigateFromSettings(R.id.action_settings_to_models)
                     },
                     onSystemPromptsClick = {
                         findNavController().navigateFromSettings(R.id.action_settings_to_system_prompts)
-                    },
-                    onLanguageClick = {
-                        findNavController().navigateFromSettings(R.id.action_settings_to_language)
                     },
                     onPrivacyPolicyClick = {
                         findNavController().navigateFromSettings(R.id.action_settings_to_privacy_policy)
@@ -227,9 +212,6 @@ class SettingsFragment : Fragment() {
                     },
                     onToolsClick = {
                         findNavController().navigateFromSettings(R.id.action_settings_to_tools)
-                    },
-                    onSoundHapticClick = {
-                        findNavController().navigateFromSettings(R.id.action_settings_to_sound_haptic)
                     },
                     onAdvancedClick = {
                         findNavController().navigateFromSettings(R.id.action_settings_to_advanced)
@@ -242,6 +224,15 @@ class SettingsFragment : Fragment() {
                         }
                         startActivity(intent)
                     },
+                    generalDetailContent = if (twoPane) {
+                        { onLanguageClick ->
+                            GeneralContent(
+                                settings = general,
+                                onChange = { generalViewModel.update(it) },
+                                onLanguageClick = onLanguageClick,
+                            )
+                        }
+                    } else null,
                     modelsDetailContent = if (twoPane) {
                         { ModelsDetailPane() }
                     } else null,
@@ -254,13 +245,9 @@ class SettingsFragment : Fragment() {
                     toolsDetailContent = if (twoPane) {
                         { ToolsDetailPane() }
                     } else null,
-                    soundHapticDetailContent = if (twoPane) {
-                        { SoundHapticDetailPane() }
-                    } else null,
                     advancedDetailContent = if (twoPane) {
                         { AdvancedDetailPane() }
                     } else null,
-                    initialDetailKey = openDetail,
                     masterWidth = masterWidth,
                     appVersion = BuildConfig.VERSION_NAME,
                     // Debug builds expose a button to crash the inference
@@ -275,7 +262,7 @@ class SettingsFragment : Fragment() {
     }
 
     /**
-     * Embedded Models pane — same observable surface that [ModelsFragment]
+     * Embedded Models pane — same observable surface that [ModelsActivity]
      * binds, just rendered without the Scaffold/topBar wrapper.
      */
     @androidx.compose.runtime.Composable
@@ -290,7 +277,7 @@ class SettingsFragment : Fragment() {
         val migrationProgress by storageViewModel.migrationProgress.observeAsState()
 
         // Refresh storage info when a download completes (mirrors the
-        // LaunchedEffect that lives in ModelsFragment).
+        // LaunchedEffect that lives in ModelsActivity).
         val prevDownloadCount = remember { mutableIntStateOf(downloadingProgress.size) }
         LaunchedEffect(downloadingProgress.size) {
             if (downloadingProgress.size < prevDownloadCount.intValue) {
@@ -299,7 +286,7 @@ class SettingsFragment : Fragment() {
             prevDownloadCount.intValue = downloadingProgress.size
         }
         // Settings doesn't call loadStorageInfo() at fragment-create time
-        // (unlike ModelsFragment) because we don't know if Models will be
+        // (unlike ModelsActivity) because we don't know if Models will be
         // opened. Trigger a fetch when this pane first composes.
         LaunchedEffect(Unit) {
             storageViewModel.loadStorageInfo()
@@ -366,23 +353,6 @@ class SettingsFragment : Fragment() {
             tools = toolsViewModel.tools,
             enabledStates = enabled,
             onToolEnabledChanged = { name, value -> toolsViewModel.setEnabled(name, value) },
-        )
-    }
-
-    /**
-     * Embedded Sound and Haptic pane — completion-sound + generation-haptic
-     * toggles, rendered without the Scaffold/topBar that [SoundHapticFragment]
-     * adds on phone.
-     */
-    @androidx.compose.runtime.Composable
-    private fun SoundHapticDetailPane() {
-        val soundEnabled by soundHapticViewModel.soundEnabled.collectAsStateWithLifecycle()
-        val hapticEnabled by soundHapticViewModel.hapticEnabled.collectAsStateWithLifecycle()
-        SoundHapticContent(
-            soundEnabled = soundEnabled,
-            hapticEnabled = hapticEnabled,
-            onSoundChanged = { soundHapticViewModel.setSoundEnabled(it) },
-            onHapticChanged = { soundHapticViewModel.setHapticEnabled(it) },
         )
     }
 

@@ -12,7 +12,7 @@
     <string name="menu_home">หน้าแรก</string>
     <string name="menu_gallery">คลังภาพ</string>
     <string name="menu_slideshow">สไลด์โชว์</string>
-    <string name="conversations">บทสนทนา</string>
+    <string name="conversations">แชท</string>
     <string name="profile">โปรไฟล์</string>
     <string name="jumpBottom">ไปที่ด้านล่าง</string>
     <string name="send">ส่ง</string>
@@ -47,6 +47,7 @@
     <string name="not_available_subtitle">หาอะไรดื่มแล้วกลับมาดูใหม่ภายหลัง!</string>
     <string name="attached_image">รูปภาพที่แนบ</string>
     <string name="search">ค้นหา</string>
+    <string name="no_results">ไม่พบผลลัพธ์</string>
     <string name="info">ข้อมูล</string>
     <string name="more_options">ตัวเลือกเพิ่มเติม</string>
     <string name="touch_and_hold_to_record">แตะค้างเพื่อบันทึก</string>
@@ -118,7 +119,7 @@
     <string name="faq_q13">เครื่องมือเว็บส่งข้อมูลของฉันออนไลน์หรือไม่?</string>
     <string name="faq_a13">เฉพาะเมื่อคุณเปิดใช้งานเท่านั้น ค้นหาเว็บจะส่งคำค้นหาของโมเดลไปยัง DuckDuckGo และดึงหน้าเว็บจะดาวน์โหลดหน้าที่โมเดลเลือกเปิด — คำขอเหล่านั้นจะไปยังเว็บไซต์โดยตรง ไม่ใช่ไปยังผู้พัฒนา รัน JavaScript ทำงานทั้งหมดบนอุปกรณ์ของคุณโดยไม่มีการเข้าถึงอินเทอร์เน็ต เมื่อปิดเครื่องมือทุกอย่าง (ค่าเริ่มต้น) จะไม่มีสิ่งใดออกจากอุปกรณ์ของคุณ ดูรายละเอียดได้ในนโยบายความเป็นส่วนตัว</string>
     <string name="faq_q14">แอปจะแจ้งเตือนฉันเมื่อคำตอบพร้อมหรือไม่?</string>
-    <string name="faq_a14">ใช่ ขณะที่แอปทำงานอยู่เบื้องหลัง การแจ้งเตือนจะติดตามสถานะของโมเดล — โหลดแล้ว กำลังสร้าง แล้วคำตอบพร้อม — และให้คุณคัดลอกหรือแชร์คำตอบได้ คุณยังสามารถเปิดเสียงสั้นๆ เมื่อเสร็จได้ใน การตั้งค่า → เสียงและการสั่น การดาวน์โหลดโมเดลจะแสดงการแจ้งเตือนความคืบหน้าของตัวเองพร้อมความเร็วและเวลาที่เหลือโดยประมาณ</string>
+    <string name="faq_a14">ใช่ ขณะที่แอปทำงานอยู่เบื้องหลัง การแจ้งเตือนจะติดตามสถานะของโมเดล — โหลดแล้ว กำลังสร้าง แล้วคำตอบพร้อม — และให้คุณคัดลอกหรือแชร์คำตอบได้ คุณยังสามารถเปิดเสียงสั้นๆ เมื่อเสร็จได้ใน การตั้งค่า → ทั่วไป → เล่นเสียงเมื่อสร้างเสร็จ การดาวน์โหลดโมเดลจะแสดงการแจ้งเตือนความคืบหน้าของตัวเองพร้อมความเร็วและเวลาที่เหลือโดยประมาณ</string>
     <string name="faq_q15">การพิมพ์ด้วยเสียงส่งเสียงของฉันไปที่ไหนหรือไม่</string>
     <string name="faq_a15">ไม่ แตะไมโครโฟนในช่องข้อความแล้วพูด — โมเดลรู้จำเสียงพูดจะแปลงคำพูดของคุณเป็นข้อความบนโทรศัพท์ขณะที่คุณพูด รองรับ 35 ภาษา เสียงจะไม่ถูกบันทึกหรือส่งไปที่ใดเลย การพิมพ์ด้วยเสียงจึงทำงานแบบออฟไลน์ได้ทั้งหมด โมเดล (718 MB) จะดาวน์โหลดเพียงครั้งเดียวเมื่อคุณใช้ไมโครโฟนครั้งแรก</string>
 
@@ -129,8 +130,6 @@
     <string name="download_model">ดาวน์โหลด</string>
     <string name="storage_used_models">โมเดล: %s</string>
     <string name="storage_available">เหลือ %s</string>
-    <string name="downloads_folder">โฟลเดอร์ดาวน์โหลด</string>
-    <string name="custom_folder">โฟลเดอร์ที่กำหนดเอง</string>
     <string name="delete_model_confirm">ลบ %s?</string>
     <string name="delete_model_message">การดำเนินการนี้จะลบไฟล์โมเดลอย่างถาวร</string>
     <string name="downloaded_models">ดาวน์โหลดแล้ว</string>
@@ -181,14 +180,14 @@
 
     <!-- General UI -->
     <string name="select_model">เลือกโมเดล</string>
-    <string name="new_conversation">บทสนทนาใหม่</string>
+    <string name="new_conversation">แชทใหม่</string>
     <string name="close">ปิด</string>
     <string name="pinned_label">ปักหมุดแล้ว</string>
     <string name="unpin">ยกเลิกปักหมุด</string>
     <string name="pin">ปักหมุด</string>
     <string name="rename">เปลี่ยนชื่อ</string>
     <string name="delete">ลบ</string>
-    <string name="rename_conversation">เปลี่ยนชื่อบทสนทนา</string>
+    <string name="rename_conversation">เปลี่ยนชื่อแชท</string>
     <string name="previously_used_model">ใช้ล่าสุด: %s</string>
 
     <!-- Storage -->
@@ -203,7 +202,7 @@
     <string name="generation_parameters">พารามิเตอร์การสร้าง</string>
     <string name="reset">รีเซ็ต</string>
     <string name="context_size">ขนาดคอนเท็กซ์</string>
-    <string name="will_reset_conversation">บทสนทนาจะถูกรีเซ็ต</string>
+    <string name="will_reset_conversation">แชทจะถูกรีเซ็ต</string>
     <string name="thinking_budget">งบประมาณการคิด</string>
     <string name="tokens_value">%d โทเค็น</string>
     <string name="temperature">Temperature</string>
@@ -275,17 +274,9 @@
     <string name="model_category_enterprise">โมเดลแชทสำหรับองค์กร</string>
 
     <!-- What\'s New -->
-    <string name="whats_new">มีอะไรใหม่</string>
-    <string name="whats_new_vision">วิทัศน์ — ส่งรูปภาพและแชทเกี่ยวกับมัน</string>
-    <string name="whats_new_vision_detail">เลือกรูปจากแกลเลอรีหรือถ่ายภาพ</string>
-    <string name="whats_new_vision_models">ใช้ได้กับ Gemma, Qwen และ Ministral</string>
-    <string name="whats_new_item_1">โมเดล Gemma 4 ใหม่ (E2B, E4B)</string>
-    <string name="whats_new_item_2">พารามิเตอร์การสร้างเฉพาะโมเดล</string>
-    <string name="whats_new_item_3">การควบคุมงบประมาณการคิด</string>
 
     <string name="supports_your_language">รองรับภาษาของคุณ</string>
     <string name="other_models">รุ่นอื่นๆ</string>
-    <string name="language">ภาษา</string>
     <string name="language_system_default">ค่าเริ่มต้นของระบบ</string>
 
     <!-- Inference engine service notification (foreground service while a
@@ -297,9 +288,9 @@
     <string name="inference_notification_loaded_title">โหลดโมเดลแล้ว</string>
     <string name="inference_engine_crashed">อุ๊ปส์ — เกิดข้อผิดพลาด\nโปรดโหลดโมเดลอีกครั้ง</string>
     <string name="message_too_large">ข้อความมีขนาด %1$d KB เกินขีดจำกัด %2$d KB ลองส่งข้อความที่สั้นกว่านี้</string>
-    <string name="replay_history_too_large">ประวัติการสนทนาใหญ่เกินกว่าจะโหลดเข้าโมเดลนี้ใหม่ เริ่มแชทใหม่เพื่อดำเนินการต่อ</string>
+    <string name="replay_history_too_large">ประวัติแชทใหญ่เกินกว่าจะโหลดเข้าโมเดลนี้ใหม่ เริ่มแชทใหม่เพื่อดำเนินการต่อ</string>
     <string name="system_prompt_too_large">พรอมต์ระบบมีขนาด %1$d KB เกินขีดจำกัด %2$d KB ลองพรอมต์ที่สั้นกว่านี้</string>
-    <string name="history_message_too_large">ข้อความที่บันทึกไว้ในการสนทนานี้ใหญ่เกินกว่าจะโหลดซ้ำได้ เริ่มแชทใหม่เพื่อดำเนินการต่อ</string>
+    <string name="history_message_too_large">ข้อความที่บันทึกไว้ในแชทนี้ใหญ่เกินกว่าจะโหลดซ้ำได้ เริ่มแชทใหม่เพื่อดำเนินการต่อ</string>
     <string name="model_load_failed_status">โหลดโมเดลไม่สำเร็จ</string>
     <string name="model_load_failed_title">โหลดโมเดลไม่สำเร็จ</string>
     <string name="model_load_failed_message">ไม่สามารถโหลด %1$s ได้ ไฟล์อาจเสียหาย หรือใช้สถาปัตยกรรมที่แอปเวอร์ชันนี้ยังไม่รองรับ ลองใช้โมเดลอื่น หรืออัปเดตแอป</string>
@@ -311,10 +302,6 @@
     <string name="cd_supports_tools">รองรับเครื่องมือ</string>
     <string name="folder_picker_unavailable">ไม่มีแอปสำหรับเลือกโฟลเดอร์ ติดตั้งหรือเปิดใช้งานแอปไฟล์ / เอกสารของระบบ</string>
     <string name="storage_fallback_used">ตัวเลือกโฟลเดอร์ไม่พร้อมใช้งาน — จะใช้พื้นที่เก็บข้อมูลของแอปสำหรับโมเดลแทน</string>
-    <string name="haptic_on_generation_title">การสั่นตอบสนองขณะสร้าง</string>
-    <string name="haptic_on_generation_desc">การสั่นเบาๆ ขณะที่แต่ละส่วนของคำตอบสตรีมเข้ามา</string>
-    <string name="sound_and_haptic">เสียงและการสั่น</string>
-    <string name="sound_and_haptic_subtitle">เสียงเมื่อเสร็จและการสั่นขณะพิมพ์</string>
     <string name="sound_on_completion_title">เล่นเสียงเมื่อสร้างเสร็จ</string>
     <string name="sound_on_completion_desc">เล่นเสียงสั้นๆ เมื่อโมเดลตอบเสร็จขณะที่แอปทำงานอยู่เบื้องหลัง</string>
     <string name="response_copied">คัดลอกไปยังคลิปบอร์ดแล้ว</string>
@@ -322,7 +309,6 @@
     <string name="inference_notification_generating_title">กำลังสร้างคำตอบ…</string>
     <string name="inference_notification_ready_title">คำตอบพร้อมแล้ว</string>
     <string name="inference_notification_tokens_line">%1$s · %2$s</string>
-    <string name="set_up_tools">ตั้งค่าเครื่องมือ</string>
     <string name="tools">เครื่องมือ</string>
     <string name="tools_subtitle">ให้โมเดลที่มีความสามารถลงมือทำ</string>
     <string name="tools_section_intro">เครื่องมือช่วยให้โมเดลที่มีความสามารถลงมือทำสิ่งต่างๆ ระหว่างการตอบ เช่น ค้นหาเว็บหรือคำนวณ เครื่องมือแต่ละอย่างปิดอยู่โดยค่าเริ่มต้น — เปิดเฉพาะที่คุณต้องการ เครื่องมือใช้ได้เฉพาะกับโมเดลที่รองรับเท่านั้น (มองหาตราค้อน)</string>
@@ -339,8 +325,6 @@
     <string name="tool_run_javascript_title">รัน JavaScript</string>
     <string name="tool_run_javascript_desc">รัน JavaScript ในแซนด์บ็อกซ์ที่ปลอดภัยสำหรับคณิตศาสตร์ วันที่ และการประมวลผลข้อความ ไม่มีการเข้าถึงอินเทอร์เน็ตหรือไฟล์</string>
     <string name="tool_run_javascript_example">\"What is (2 + 3) × 4, and what weekday is Jan 1 2027?\"</string>
-    <string name="whats_new_tools">ค้นหาเว็บ ดึงหน้าเว็บ และรัน JavaScript</string>
-    <string name="whats_new_cache">ตอบเร็วขึ้นด้วยพรอมต์ &amp; เครื่องมือที่แคชไว้</string>
     <plurals name="inference_notification_tokens">
         <item quantity="other">%d โทเค็น</item>
     </plurals>
@@ -382,12 +366,6 @@
     <string name="tools_unsupported">โมเดลนี้ไม่รองรับเครื่องมือ</string>
     <string name="vision_module_available">เพิ่มการรองรับรูปภาพ · ดาวน์โหลด</string>
     <string name="vision_module_downloading">กำลังดาวน์โหลดการรองรับรูปภาพ — พร้อมใช้ครั้งถัดไปที่โหลดโมเดลนี้</string>
-    <string name="whats_new_documents">เอกสาร — ถามคำถามเกี่ยวกับไฟล์ของคุณ</string>
-    <string name="whats_new_documents_detail">แนบ PDF, ไฟล์ Word, อีบุ๊กและอื่นๆ</string>
-    <string name="whats_new_documents_search">การค้นหาบนอุปกรณ์จะหาย่อหน้าที่ถูกต้อง</string>
-    <string name="whats_new_voice">เสียง — แตะไมค์แล้วพูด</string>
-    <string name="whats_new_voice_detail">คำพูดของคุณจะปรากฏขณะที่คุณพูด</string>
-    <string name="whats_new_voice_languages">ใช้งานแบบออฟไลน์ได้ 35 ภาษา</string>
     <string name="dictation_start">เริ่มพิมพ์ด้วยเสียง</string>
     <string name="dictation_stop">หยุดพิมพ์ด้วยเสียง</string>
     <string name="dictation_permission_denied">อนุญาตให้เข้าถึงไมโครโฟนเพื่อพิมพ์ด้วยเสียง</string>
@@ -403,4 +381,30 @@
     <string name="branch_title">%1$s (แขนง)</string>
     <string name="branch_title_numbered">%1$s (แขนง %2$d)</string>
     <string name="branch_created">กำลังทำต่อในแชทใหม่</string>
+
+    <!-- General settings -->
+    <string name="general">ทั่วไป</string>
+    <string name="general_subtitle">ลักษณะที่ปรากฏ ภาษา และการสั่น</string>
+    <string name="first_screen">หน้าจอแรก</string>
+    <string name="last_opened_chat">แชทที่เปิดล่าสุด</string>
+    <string name="appearance">ลักษณะที่ปรากฏ</string>
+    <string name="appearance_system">ระบบ</string>
+    <string name="appearance_light">สว่าง</string>
+    <string name="appearance_dark">มืด</string>
+    <string name="app_language">ภาษาของแอป</string>
+    <string name="haptic_feedback">การสั่นตอบสนอง</string>
+    <string name="greeting_morning">สวัสดีตอนเช้า</string>
+    <string name="greeting_afternoon">สวัสดีตอนบ่าย</string>
+    <string name="greeting_evening">สวัสดีตอนเย็น</string>
+    <string name="greeting_mind_today">วันนี้คุณกำลังคิดอะไรอยู่</string>
+    <string name="greeting_mind_tonight">คืนนี้คุณกำลังคิดอะไรอยู่</string>
+    <string name="greeting_help">มีอะไรให้ช่วยไหม</string>
+    <string name="greeting_start">เริ่มจากตรงไหนดี</string>
+    <string name="greeting_ask">ถามได้ทุกเรื่อง</string>
+    <string name="greeting_working">คุณกำลังทำอะไรอยู่</string>
+    <string name="greeting_idea">มีไอเดียที่อยากลองสำรวจไหม</string>
+    <string name="attach">แนบ</string>
+    <string name="remove_image">ลบรูปภาพ</string>
+    <string name="thinking_on">เปิดการคิด</string>
+    <string name="thinking_off">ปิดการคิด</string>
 </resources>

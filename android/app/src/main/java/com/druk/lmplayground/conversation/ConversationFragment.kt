@@ -6,15 +6,13 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
-import android.widget.Toast
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
+import android.widget.Toast
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.FileProvider
-import java.io.File
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,16 +27,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.PermanentNavigationDrawer
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.rememberDrawerState
 import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
 import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
@@ -51,12 +46,11 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.ComposeView
@@ -64,25 +58,27 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import androidx.core.os.bundleOf
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import com.druk.lmplayground.settings.SettingsFragment
 import com.druk.lmplayground.MainActivity
 import com.druk.lmplayground.R
+import com.druk.lmplayground.dictation.DictationState
 import com.druk.lmplayground.models.ModelInfoProvider
 import com.druk.lmplayground.models.SelectModelDialog
 import com.druk.lmplayground.storage.StorageViewModel
 import com.druk.lmplayground.theme.PlaygroundTheme
+import com.druk.lmplayground.theme.glassBackdrop
+import com.druk.lmplayground.theme.rememberGlassBackdrop
 import dev.chrisbanes.haze.HazeStyle
 import dev.chrisbanes.haze.HazeTint
-import dev.chrisbanes.haze.hazeEffect
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
-import androidx.core.content.ContextCompat
-import androidx.lifecycle.lifecycleScope
-import com.druk.lmplayground.dictation.DictationState
+import java.io.File
 import kotlinx.coroutines.launch
 
 class ConversationFragment : Fragment() {
@@ -242,13 +238,8 @@ class ConversationFragment : Fragment() {
         // death while it is foregrounded. Persist the pending capture destination
         // so the result callback can still map back to the temp file on return.
         pendingCaptureFile?.let { outState.putString(KEY_PENDING_CAPTURE_FILE, it.absolutePath) }
-    }
-
-    override fun onResume() {
-        super.onResume()
-        // After returning from the Tools screen (which marks the flag), hide the
-        // "Set up tools" button — re-checking here instead of on tap avoids the
-        // button visibly disappearing under the user's finger.
+        // A change of theme or language makes the screen again.
+        attachedImageUri.value?.let { outState.putString(KEY_ATTACHED_IMAGE, it.toString()) }
     }
 
     @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3WindowSizeClassApi::class)
@@ -260,6 +251,13 @@ class ConversationFragment : Fragment() {
         layoutParams = LayoutParams(MATCH_PARENT, MATCH_PARENT)
 
         // Recover a capture that was in flight when the process was killed.
+        savedInstanceState?.getString(KEY_ATTACHED_IMAGE)?.let(Uri::parse)?.let { uri ->
+            // The access to a picked image can end with the process.
+            val readable = runCatching {
+                requireContext().contentResolver.openInputStream(uri)?.use { } != null
+            }.getOrDefault(false)
+            if (readable) attachedImageUri.value = uri
+        }
         savedInstanceState?.getString(KEY_PENDING_CAPTURE_FILE)?.let { path ->
             val file = File(path)
             pendingCaptureFile = file
@@ -308,6 +306,10 @@ class ConversationFragment : Fragment() {
                 mutableStateOf<com.druk.lmplayground.data.RagDocumentEntity?>(null)
             }
             var showParamsSheet by remember { mutableStateOf(false) }
+            // The chat the top bar's menu is renaming.
+            var renamingChat by remember {
+                mutableStateOf<com.druk.lmplayground.data.ChatSessionEntity?>(null)
+            }
 
             val dictationState by viewModel.dictation.state.observeAsState(DictationState.Idle)
             val micOn by viewModel.dictation.micOn.observeAsState(false)
@@ -340,7 +342,10 @@ class ConversationFragment : Fragment() {
             }
 
             // The model may have been downloaded (or deleted) since last time.
-            LaunchedEffect(Unit) { viewModel.dictation.refreshModelAvailability() }
+            LifecycleResumeEffect(Unit) {
+                viewModel.dictation.refreshModelAvailability()
+                onPauseOrDispose { }
+            }
 
             // Storage configuration state
             val isStorageConfigured by storageViewModel.isStorageConfigured.observeAsState(true)
@@ -354,7 +359,7 @@ class ConversationFragment : Fragment() {
 
                 val scrollState = rememberLazyListState()
                 val scope = rememberCoroutineScope()
-                val drawerState = rememberDrawerState(DrawerValue.Closed)
+                val drawerState = rememberSaveable(saver = SidebarState.Saver) { SidebarState() }
 
                 // "Follow the latest" flag for the message list. Hoisted here so
                 // the jump-to-bottom button (rendered at the root, above all
@@ -362,7 +367,7 @@ class ConversationFragment : Fragment() {
                 var piningBottom by remember { mutableStateOf(false) }
                 LaunchedEffect(messages.size) { piningBottom = true }
                 val jumpEnabled by remember {
-                    derivedStateOf { scrollState.canScrollForward }
+                    derivedStateOf { messages.isNotEmpty() && scrollState.canScrollForward }
                 }
 
                 // Restore the pre-frost behavior: the top bar is flush (no
@@ -372,8 +377,11 @@ class ConversationFragment : Fragment() {
                 // container-color transition.
                 val isScrolled by remember {
                     derivedStateOf {
-                        scrollState.firstVisibleItemIndex > 0 ||
-                            scrollState.firstVisibleItemScrollOffset > 0
+                        // An empty chat has no list to update the position.
+                        messages.isNotEmpty() && (
+                            scrollState.firstVisibleItemIndex > 0 ||
+                                scrollState.firstVisibleItemScrollOffset > 0
+                            )
                     }
                 }
                 val topBarFrost by animateFloatAsState(
@@ -390,6 +398,8 @@ class ConversationFragment : Fragment() {
                 // fallbackTint scrim instead — kept near-opaque so the bars
                 // still read as solid chrome rather than washed-out content.
                 val hazeState = rememberHazeState()
+                // The same list, for the glass elements over it.
+                val backdrop = rememberGlassBackdrop()
                 val hazeStyle = HazeStyle(
                     // The color sitting behind the blurred content (the chat
                     // background painted on the root Box), so Haze composites the
@@ -430,7 +440,7 @@ class ConversationFragment : Fragment() {
                 // The bar paints no container of its own — the frosted blur
                 // behind it provides the separation, so both the resting and
                 // scrolled container colors are transparent.
-                val topBarColors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                val topBarColors = TopAppBarDefaults.topAppBarColors(
                     containerColor = Color.Transparent,
                     scrolledContainerColor = Color.Transparent
                 )
@@ -683,6 +693,35 @@ class ConversationFragment : Fragment() {
                     )
                 }
 
+                renamingChat?.let { chat ->
+                    var title by remember(chat.id) { mutableStateOf(chat.title) }
+                    AlertDialog(
+                        onDismissRequest = { renamingChat = null },
+                        title = { Text(stringResource(R.string.rename_conversation)) },
+                        text = {
+                            androidx.compose.material3.OutlinedTextField(
+                                value = title,
+                                onValueChange = { title = it },
+                                singleLine = true
+                            )
+                        },
+                        confirmButton = {
+                            TextButton(
+                                onClick = {
+                                    viewModel.renameSession(chat.id, title.trim())
+                                    renamingChat = null
+                                },
+                                enabled = title.isNotBlank()
+                            ) { Text(stringResource(R.string.rename)) }
+                        },
+                        dismissButton = {
+                            TextButton(onClick = { renamingChat = null }) {
+                                Text(stringResource(R.string.cancel))
+                            }
+                        }
+                    )
+                }
+
                 if (showParamsSheet) {
                     GenerationParamsSheet(
                         params = generationParams,
@@ -729,15 +768,16 @@ class ConversationFragment : Fragment() {
                         // ---- Background (haze source): full-bleed content the
                         // frosted bars blur. Content padding keeps the first and
                         // last messages clear of the floating chrome.
-                        if (modelInfo == null && messages.isEmpty()) {
+                        if (messages.isEmpty()) {
                             Box(
                                 modifier = Modifier
                                     .fillMaxSize()
                                     .hazeSource(hazeState)
+                                    .glassBackdrop(backdrop)
                                     .padding(top = topBarHeight, bottom = bottomBarHeight),
                                 contentAlignment = Alignment.Center
                             ) {
-                                WhatsNewText()
+                                GreetingText(lineIndex = viewModel.uiState.greetingLine)
                             }
                         } else {
                             Messages(
@@ -750,26 +790,10 @@ class ConversationFragment : Fragment() {
                                 ),
                                 bottomInset = bottomBarHeight,
                                 hazeState = hazeState,
-                                hazeStyle = hazeStyle,
+                                backdrop = backdrop,
                                 isGenerating = isGenerating == true,
                                 piningBottom = piningBottom,
                                 onPiningBottomChange = { piningBottom = it },
-                                sessionModelHint = sessionModelHint,
-                                onSessionModelHintClick = { filename ->
-                                    viewModel.loadModelByFilename(filename)
-                                },
-                                onSessionModelHintDismiss = {
-                                    viewModel.dismissSessionModelHint()
-                                },
-                                visionModuleHint = visionModuleHint?.name,
-                                onVisionModuleHintClick = {
-                                    viewModel.downloadVisionModule()
-                                    Toast.makeText(
-                                        requireContext(),
-                                        R.string.vision_module_downloading,
-                                        Toast.LENGTH_LONG,
-                                    ).show()
-                                },
                                 onTokenCountClicked = {
                                     modelReport = viewModel.getReport()
                                 },
@@ -796,41 +820,69 @@ class ConversationFragment : Fragment() {
                             )
                         }
 
-                        // ---- Frosted top bar, floating over the content ----
+                        ChatHintPills(
+                            sessionModelHint = sessionModelHint,
+                            onSessionModelHintClick = { filename ->
+                                viewModel.loadModelByFilename(filename)
+                            },
+                            onSessionModelHintDismiss = {
+                                viewModel.dismissSessionModelHint()
+                            },
+                            visionModuleHint = visionModuleHint != null,
+                            onVisionModuleHintClick = {
+                                viewModel.downloadVisionModule()
+                                Toast.makeText(
+                                    requireContext(),
+                                    R.string.vision_module_downloading,
+                                    Toast.LENGTH_LONG,
+                                ).show()
+                            },
+                            backdrop = backdrop,
+                            modifier = Modifier
+                                .align(Alignment.BottomCenter)
+                                .padding(bottom = bottomBarHeight),
+                        )
+
+                        // ---- Top buttons over a light progressive blur ----
+                        // The buttons float with no bar behind them, so this
+                        // only calms the chat down around them and keeps the
+                        // status bar readable. It shows once something has
+                        // scrolled up there.
+                        Box(
+                            modifier = Modifier
+                                .align(Alignment.TopCenter)
+                                .fillMaxWidth()
+                                .height(topBarHeight)
+                                .progressiveFrost(
+                                    hazeState = hazeState,
+                                    edge = FrostEdge.Top,
+                                    background = colorScheme.background,
+                                    alpha = topBarFrost,
+                                    blurRadius = 6.dp,
+                                    tint = Triple(0.85f, 0.45f, 0f),
+                                )
+                        )
+                        val currentChat = sessions.firstOrNull { it.id == currentSessionId }
                         ConversationBar(
-                            modelInfo = modelInfo,
-                            modelStatus = modelStatus,
                             showNavIcon = !showPermanent,
                             compact = showPermanent,
                             onNavIconPressed = {
                                 scope.launch { drawerState.open() }
                             },
                             colors = topBarColors,
-                            onModelNamePressed = {
-                                viewModel.loadModelList()
-                            },
+                            backdrop = backdrop,
                             onNewSessionPressed = {
                                 viewModel.newConversation()
                             },
+                            onGenerationParams = if (isModelReady) {
+                                { showParamsSheet = true }
+                            } else null,
+                            chatTitle = currentChat?.title,
+                            onRenameChat = { renamingChat = currentChat },
+                            onDeleteChat = { currentChat?.let { viewModel.deleteSession(it.id) } },
                             modifier = Modifier
                                 .align(Alignment.TopCenter)
                                 .onSizeChanged { topBarHeightPx = it.height }
-                                // Fade the frost in as content scrolls under the
-                                // bar; flush (no tint/elevation) at the top.
-                                .hazeEffect(hazeState, hazeStyle) { alpha = topBarFrost }
-                                .drawWithContent {
-                                    drawContent()
-                                    // Model-loading progress hairline along the
-                                    // bar's bottom edge.
-                                    val strokeWidth = 2.dp.toPx()
-                                    val y = size.height - strokeWidth / 2f
-                                    drawLine(
-                                        colorScheme.primary,
-                                        start = Offset(0f, y),
-                                        end = Offset(size.width * progress, y),
-                                        strokeWidth = strokeWidth
-                                    )
-                                }
                         )
 
                         // ---- Bottom dock (picker + frosted input) ----
@@ -874,7 +926,7 @@ class ConversationFragment : Fragment() {
                             UserInput(
                                 integrateWithSurface = showPermanent,
                                 hazeState = hazeState,
-                                hazeStyle = hazeStyle,
+                                backdrop = backdrop,
                                 modifier = Modifier
                                     .navigationBarsPadding()
                                     .imePadding(),
@@ -947,6 +999,11 @@ class ConversationFragment : Fragment() {
                                 onDictationAbandoned = { viewModel.dictation.abandon() },
                                 pendingTranscript = dictationTranscript,
                                 onTranscriptConsumed = { viewModel.dictation.consumeTranscript() },
+                                modelName = modelInfo?.name,
+                                // Its load progress; once ready, the name is enough.
+                                modelStatus = if (isModelReady) null else modelStatus,
+                                loadingProgress = progress,
+                                onModelClick = { viewModel.loadModelList() },
                                 onMessageSent = { content ->
                                     val imageUri = attachedImageUri.value
                                     attachedImageUri.value = null
@@ -989,23 +1046,21 @@ class ConversationFragment : Fragment() {
                                 piningBottom = true
                             },
                             modifier = Modifier
-                                .align(Alignment.BottomCenter)
+                                .align(Alignment.BottomEnd)
                                 .padding(bottom = bottomBarHeight),
-                            hazeState = hazeState,
-                            hazeStyle = hazeStyle
+                            backdrop = backdrop,
                         )
 
                         // Frosted model picker — kept inside the chat Box (and
                         // drawn last) so its glass blurs the message list behind
                         // it. A separate Dialog window couldn't be blurred by
-                        // Haze. The overlay already fills the chat pane, so no
-                        // chatPaneStartOffset is needed.
-                        if (models.isNotEmpty() && models.any { it.isDownloaded }) {
+                        // Haze.
+                        if (models.any { it.isDownloaded }) {
                             SelectModelDialog(
                                 models = models,
                                 isModelLoaded = modelInfo != null,
-                                hazeState = hazeState,
-                                hazeStyle = hazeStyle,
+                                selectedFilename = modelInfo?.filename,
+                                backdrop = backdrop,
                                 onLoadModel = { model ->
                                     viewModel.loadModel(model)
                                 },
@@ -1088,6 +1143,12 @@ class ConversationFragment : Fragment() {
                                 onPinSession = { sessionId, pinned ->
                                     viewModel.pinSession(sessionId, pinned)
                                 },
+                                onNewChat = { viewModel.newConversation() },
+                                onModelsClicked = {
+                                    if (findNavController().currentDestination?.id == R.id.nav_home) {
+                                        findNavController().navigate(R.id.action_home_to_models)
+                                    }
+                                },
                                 onSettingsClicked = {
                                     if (findNavController().currentDestination?.id == R.id.nav_home) {
                                         findNavController().navigate(R.id.action_home_to_settings)
@@ -1097,9 +1158,9 @@ class ConversationFragment : Fragment() {
                         }
                     ) { mainContent() }
                 } else {
-                    ModalNavigationDrawer(
-                        drawerState = drawerState,
-                        drawerContent = {
+                    SidebarOverlay(
+                        state = drawerState,
+                        sidebar = {
                             SessionListDrawer(
                                 sessions = sessions,
                                 currentSessionId = currentSessionId,
@@ -1116,12 +1177,20 @@ class ConversationFragment : Fragment() {
                                 onPinSession = { sessionId, pinned ->
                                     viewModel.pinSession(sessionId, pinned)
                                 },
+                                onNewChat = {
+                                    viewModel.newConversation()
+                                    scope.launch { drawerState.close() }
+                                },
+                                onModelsClicked = {
+                                    // The sidebar stays open under the opening screen, so
+                                    // only one thing moves, and back returns to it.
+                                    if (findNavController().currentDestination?.id == R.id.nav_home) {
+                                        findNavController().navigate(R.id.action_home_to_models)
+                                    }
+                                },
                                 onSettingsClicked = {
-                                    scope.launch {
-                                        drawerState.close()
-                                        if (findNavController().currentDestination?.id == R.id.nav_home) {
-                                            findNavController().navigate(R.id.action_home_to_settings)
-                                        }
+                                    if (findNavController().currentDestination?.id == R.id.nav_home) {
+                                        findNavController().navigate(R.id.action_home_to_settings)
                                     }
                                 }
                             )
@@ -1134,6 +1203,7 @@ class ConversationFragment : Fragment() {
     }
 
     companion object {
+        private const val KEY_ATTACHED_IMAGE = "attached_image"
         private const val KEY_PENDING_CAPTURE_FILE = "pending_capture_file"
     }
 }

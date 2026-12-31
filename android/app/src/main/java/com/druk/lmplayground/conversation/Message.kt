@@ -55,7 +55,8 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.druk.lmplayground.R
 
-private val UserBubbleShape = RoundedCornerShape(20.dp, 20.dp, 4.dp, 20.dp)
+/** A user message: a plain rounded bubble, no tail, in the composer's grey. */
+private val UserBubbleShape = RoundedCornerShape(20.dp)
 
 @Composable
 fun Message(
@@ -87,7 +88,7 @@ fun Message(
                 if (msg.imageUri != null) {
                     AsyncImage(
                         model = msg.imageUri,
-                        contentDescription = "Attached image",
+                        contentDescription = stringResource(R.string.attached_image),
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
                             .size(160.dp)
@@ -144,7 +145,7 @@ private fun UserBubble(content: String, menuEnabled: Boolean, onEdit: (() -> Uni
     val haptics = LocalHapticFeedback.current
     Box {
         Surface(
-            color = MaterialTheme.colorScheme.primary,
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
             shape = UserBubbleShape,
             modifier = Modifier
                 .clip(UserBubbleShape)
@@ -159,9 +160,9 @@ private fun UserBubble(content: String, menuEnabled: Boolean, onEdit: (() -> Uni
                     }
                 )
         ) {
-            CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onPrimary) {
+            CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
                 Text(
-                    text = messageFormatter(text = content, primary = true),
+                    text = messageFormatter(text = content, primary = false),
                     style = MaterialTheme.typography.bodyLarge,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
                 )

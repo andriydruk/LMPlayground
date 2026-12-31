@@ -12,7 +12,7 @@
     <string name="menu_home">Domů</string>
     <string name="menu_gallery">Galerie</string>
     <string name="menu_slideshow">Prezentace</string>
-    <string name="conversations">Konverzace</string>
+    <string name="conversations">Chaty</string>
     <string name="profile">Profil</string>
     <string name="jumpBottom">Přejít dolů</string>
     <string name="send">Odeslat</string>
@@ -47,6 +47,7 @@
     <string name="not_available_subtitle">Dejte si něco k pití a zkuste to znovu později!</string>
     <string name="attached_image">Přiložený obrázek</string>
     <string name="search">Hledat</string>
+    <string name="no_results">Žádné výsledky</string>
     <string name="info">Informace</string>
     <string name="more_options">Další možnosti</string>
     <string name="touch_and_hold_to_record">Stisknutím a přidržením nahrávejte</string>
@@ -119,7 +120,7 @@
     <string name="faq_q13">Odesílají webové nástroje moje data online?</string>
     <string name="faq_a13">Pouze když je zapnete. Vyhledávání na webu odešle dotaz modelu do DuckDuckGo a Načíst webovou stránku stáhne stránky, které se model rozhodne otevřít — tyto požadavky jdou na samotné weby, nikoli vývojáři. Spustit JavaScript zůstává zcela ve vašem zařízení bez přístupu k internetu. Když jsou všechny nástroje vypnuté (výchozí stav), nic neopustí vaše zařízení. Podrobnosti naleznete v zásadách ochrany osobních údajů.</string>
     <string name="faq_q14">Upozorní mě aplikace, až bude odpověď připravena?</string>
-    <string name="faq_a14">Ano. Když je aplikace na pozadí, oznámení sleduje stav modelu — načteno, generování, poté odpověď připravena — a umožňuje vám odpověď zkopírovat nebo sdílet. V Nastavení \u2192 Zvuk a haptika můžete také zapnout krátký tón dokončení. Stahování modelů zobrazuje vlastní oznámení o průběhu s rychlostí a odhadovaným časem.</string>
+    <string name="faq_a14">Ano. Když je aplikace na pozadí, oznámení sleduje stav modelu — načteno, generování, poté odpověď připravena — a umožňuje vám odpověď zkopírovat nebo sdílet. V Nastavení → Obecné → Přehrát zvuk po dokončení generování můžete také zapnout krátký tón dokončení. Stahování modelů zobrazuje vlastní oznámení o průběhu s rychlostí a odhadovaným časem.</string>
     <string name="faq_q15">Posílá hlasové diktování můj hlas někam?</string>
     <string name="faq_a15">Ne. Klepněte na mikrofon v poli zprávy a mluvte – model pro rozpoznávání řeči převádí vaše slova na text přímo v telefonu, zatímco mluvíte, ve 35 jazycích. Zvuk se nikdy neukládá ani nikam neodesílá, takže diktování funguje zcela offline. Model (718 MB) se stáhne jednou, když mikrofon použijete poprvé.</string>
 
@@ -130,8 +131,6 @@
     <string name="download_model">Stáhnout</string>
     <string name="storage_used_models">Modely: %s</string>
     <string name="storage_available">%s dostupné</string>
-    <string name="downloads_folder">Složka stažených souborů</string>
-    <string name="custom_folder">Vlastní složka</string>
     <string name="delete_model_confirm">Smazat %s?</string>
     <string name="delete_model_message">Tímto bude soubor modelu trvale odstraněn.</string>
     <string name="downloaded_models">Stažené</string>
@@ -182,14 +181,14 @@
 
     <!-- General UI -->
     <string name="select_model">Vybrat model</string>
-    <string name="new_conversation">Nová konverzace</string>
+    <string name="new_conversation">Nový chat</string>
     <string name="close">Zavřít</string>
     <string name="pinned_label">Připnuto</string>
     <string name="unpin">Odepnout</string>
     <string name="pin">Připnout</string>
     <string name="rename">Přejmenovat</string>
     <string name="delete">Smazat</string>
-    <string name="rename_conversation">Přejmenovat konverzaci</string>
+    <string name="rename_conversation">Přejmenovat chat</string>
     <string name="previously_used_model">Naposledy použito: %s</string>
 
     <!-- Storage -->
@@ -204,7 +203,7 @@
     <string name="generation_parameters">Parametry generování</string>
     <string name="reset">Resetovat</string>
     <string name="context_size">Velikost kontextu</string>
-    <string name="will_reset_conversation">Konverzace bude resetována</string>
+    <string name="will_reset_conversation">Chat bude resetován</string>
     <string name="thinking_budget">Rozpočet přemýšlení</string>
     <string name="tokens_value">%d tokenů</string>
     <string name="temperature">Teplota</string>
@@ -276,17 +275,9 @@
     <string name="model_category_enterprise">Podnikový chatovací model</string>
 
     <!-- What\'s New -->
-    <string name="whats_new">Co je nového</string>
-    <string name="whats_new_vision">Vision — pošlete fotku a chatujte o ní</string>
-    <string name="whats_new_vision_detail">Vyberte obrázek z galerie nebo pořiďte snímek</string>
-    <string name="whats_new_vision_models">Funguje s Gemma, Qwen &amp; Ministral</string>
-    <string name="whats_new_item_1">Nové modely Gemma 4 (E2B, E4B)</string>
-    <string name="whats_new_item_2">Parametry generování pro jednotlivé modely</string>
-    <string name="whats_new_item_3">Ovládání rozpočtu přemýšlení</string>
 
     <string name="supports_your_language">Podporuje váš jazyk</string>
     <string name="other_models">Ostatní modely</string>
-    <string name="language">Jazyk</string>
     <string name="language_system_default">Výchozí nastavení systému</string>
     <!-- Inference engine service notification (foreground service while a
          model is loaded so the OS does not evict the :llama process). -->
@@ -297,9 +288,9 @@
     <string name="inference_notification_loaded_title">Model načten</string>
     <string name="inference_engine_crashed">Jejda — něco se pokazilo.\nProsím načtěte model znovu.</string>
     <string name="message_too_large">Zpráva má %1$d KB, což překračuje limit %2$d KB. Zkuste poslat kratší zprávu.</string>
-    <string name="replay_history_too_large">Historie konverzace je příliš velká pro načtení do tohoto modelu. Pokračujte zahájením nového chatu.</string>
+    <string name="replay_history_too_large">Historie chatu je příliš velká pro načtení do tohoto modelu. Pokračujte zahájením nového chatu.</string>
     <string name="system_prompt_too_large">Systémový prompt má %1$d KB, což překračuje limit %2$d KB. Zkuste kratší prompt.</string>
-    <string name="history_message_too_large">Uložená zpráva v této konverzaci je příliš velká pro opětovné načtení. Pokračujte zahájením nového chatu.</string>
+    <string name="history_message_too_large">Uložená zpráva v tomto chatu je příliš velká pro opětovné načtení. Pokračujte zahájením nového chatu.</string>
     <string name="model_load_failed_status">Nepodařilo se načíst model</string>
     <string name="model_load_failed_title">Nepodařilo se načíst model</string>
     <string name="model_load_failed_message">Nepodařilo se načíst %1$s. Soubor může být poškozený nebo používá architekturu, kterou tato verze aplikace zatím nepodporuje. Zkuste jiný model nebo aktualizujte aplikaci.</string>
@@ -310,8 +301,6 @@
     <string name="cd_supports_tools">Podporuje nástroje</string>
     <string name="folder_picker_unavailable">Žádná aplikace pro výběr složky. Nainstalujte nebo povolte systémovou aplikaci Soubory / Dokumenty.</string>
     <string name="storage_fallback_used">Výběr složky není k dispozici — pro modely se místo toho použije úložiště aplikace.</string>
-    <string name="haptic_on_generation_desc">Jemné cuknutí při příchodu každé části odpovědi.</string>
-    <string name="haptic_on_generation_title">Haptická odezva při generování</string>
     <string name="inference_engine_unavailable">Inferenční engine není právě teď dostupný. Zkuste to za okamžik znovu.</string>
     <string name="inference_notification_generating_title">Generuji odpověď…</string>
     <string name="inference_notification_ready_title">Odpověď připravena</string>
@@ -323,9 +312,6 @@
     </plurals>
     <string name="inference_notification_tokens_line">%1$s · %2$s</string>
     <string name="response_copied">Zkopírováno do schránky</string>
-    <string name="set_up_tools">Nastavit nástroje</string>
-    <string name="sound_and_haptic">Zvuk a haptika</string>
-    <string name="sound_and_haptic_subtitle">Zvuk dokončení a haptika při psaní</string>
     <string name="sound_on_completion_desc">Přehraje krátký tón, když model dokončí odpověď a aplikace je na pozadí.</string>
     <string name="sound_on_completion_title">Přehrát zvuk po dokončení generování</string>
     <string name="tool_call_input">Vstup</string>
@@ -344,8 +330,6 @@
     <string name="tools_params_sheet_subtitle">Model je může během odpovědi vyvolat</string>
     <string name="tools_section_intro">Nástroje umožňují schopným modelům provádět akce během odpovědi, jako je vyhledávání na webu nebo provedení výpočtu. Každý nástroj je ve výchozím nastavení vypnutý — zapněte jen ty, které chcete. Nástroje fungují pouze s modely, které je podporují (hledejte odznak s kladivem).</string>
     <string name="tools_subtitle">Umožněte schopným modelům provádět akce</string>
-    <string name="whats_new_cache">Rychlejší odpovědi díky cache promptů &amp; nástrojů</string>
-    <string name="whats_new_tools">Vyhledávání na webu, načtení stránky a spuštění JavaScriptu</string>
     <string name="attach_document">Připojit dokument</string>
     <string name="attached_document">Připojený dokument</string>
     <string name="camera_unavailable">Není dostupný žádný fotoaparát</string>
@@ -384,12 +368,6 @@
     <string name="tools_unsupported">Tento model nepodporuje nástroje</string>
     <string name="vision_module_available">Přidat podporu obrázků · Stáhnout</string>
     <string name="vision_module_downloading">Stahování podpory obrázků – připraveno při příštím načtení tohoto modelu</string>
-    <string name="whats_new_documents">Dokumenty – ptejte se na své soubory</string>
-    <string name="whats_new_documents_detail">Připojte soubory PDF, Word, e-knihy a další</string>
-    <string name="whats_new_documents_search">Vyhledávání v zařízení najde ty správné pasáže</string>
-    <string name="whats_new_voice">Hlas – klepněte na mikrofon a mluvte</string>
-    <string name="whats_new_voice_detail">Slova se zobrazují, zatímco mluvíte</string>
-    <string name="whats_new_voice_languages">Funguje offline ve 35 jazycích</string>
     <string name="dictation_start">Spustit diktování</string>
     <string name="dictation_stop">Zastavit diktování</string>
     <string name="dictation_permission_denied">Pro diktování povolte přístup k mikrofonu.</string>
@@ -405,4 +383,30 @@
     <string name="branch_title">%1$s (větev)</string>
     <string name="branch_title_numbered">%1$s (větev %2$d)</string>
     <string name="branch_created">Pokračuje se v novém chatu</string>
+
+    <!-- General settings -->
+    <string name="general">Obecné</string>
+    <string name="general_subtitle">Vzhled, jazyk a haptika</string>
+    <string name="first_screen">Úvodní obrazovka</string>
+    <string name="last_opened_chat">Naposledy otevřený chat</string>
+    <string name="appearance">Vzhled</string>
+    <string name="appearance_system">Podle systému</string>
+    <string name="appearance_light">Světlý</string>
+    <string name="appearance_dark">Tmavý</string>
+    <string name="app_language">Jazyk aplikace</string>
+    <string name="haptic_feedback">Haptická odezva</string>
+    <string name="greeting_morning">Dobré ráno</string>
+    <string name="greeting_afternoon">Dobré odpoledne</string>
+    <string name="greeting_evening">Dobrý večer</string>
+    <string name="greeting_mind_today">Co máte dnes na mysli?</string>
+    <string name="greeting_mind_tonight">Co máte dnes večer na mysli?</string>
+    <string name="greeting_help">S čím vám mohu pomoci?</string>
+    <string name="greeting_start">Kde začneme?</string>
+    <string name="greeting_ask">Zeptejte se na cokoli</string>
+    <string name="greeting_working">Na čem pracujete?</string>
+    <string name="greeting_idea">Máte nápad, který chcete prozkoumat?</string>
+    <string name="attach">Připojit</string>
+    <string name="remove_image">Odstranit obrázek</string>
+    <string name="thinking_on">Přemýšlení zapnuto</string>
+    <string name="thinking_off">Přemýšlení vypnuto</string>
 </resources>

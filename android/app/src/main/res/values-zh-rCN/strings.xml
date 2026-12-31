@@ -37,6 +37,7 @@
     <string name="not_available_subtitle">请稍后再来查看！</string>
     <string name="attached_image">已附加的图片</string>
     <string name="search">搜索</string>
+    <string name="no_results">无结果</string>
     <string name="info">信息</string>
     <string name="more_options">更多选项</string>
     <string name="touch_and_hold_to_record">长按录音</string>
@@ -103,7 +104,7 @@
     <string name="faq_q13">网络工具会将我的数据发送到网上吗？</string>
     <string name="faq_a13">仅在您启用它们时才会。网络搜索会将模型的查询发送给 DuckDuckGo，抓取网页会下载模型选择打开的页面——这些请求会发送到网站本身，而不是开发者。运行 JavaScript 完全在您的设备上运行，无法访问网络。当所有工具均关闭时（默认状态），没有任何内容会离开您的设备。详情请参阅隐私政策。</string>
     <string name="faq_q14">回复就绪时应用会通知我吗？</string>
-    <string name="faq_a14">会的。当应用在后台运行时，通知会跟踪模型的状态——已加载、生成中、然后回复就绪——并让您复制或分享回复。您还可以在 设置 \u2192 声音与触感 中开启简短的完成提示音。模型下载会显示带有速度和预计剩余时间的专属进度通知。</string>
+    <string name="faq_a14">会的。当应用在后台运行时，通知会跟踪模型的状态——已加载、生成中、然后回复就绪——并让您复制或分享回复。您还可以在 设置 → 通用 → 生成完成时播放提示音 中开启简短的完成提示音。模型下载会显示带有速度和预计剩余时间的专属进度通知。</string>
     <string name="faq_q15">语音输入会把我的声音发送到别处吗？</string>
     <string name="faq_a15">不会。在聊天输入框中点按麦克风说话——语音识别模型会在你说话的同时，直接在手机上把你的话转成文字，支持 35 种语言。音频从不保存，也不会发送到任何地方，因此语音输入完全离线可用。模型（718 MB）只需下载一次，在你首次使用麦克风时下载。</string>
     <string name="models">模型</string>
@@ -112,8 +113,6 @@
     <string name="download_model">下载</string>
     <string name="storage_used_models">模型：%s</string>
     <string name="storage_available">可用空间 %s</string>
-    <string name="downloads_folder">下载文件夹</string>
-    <string name="custom_folder">自定义文件夹</string>
     <string name="delete_model_confirm">删除 %s？</string>
     <string name="delete_model_message">这将永久删除该模型文件。</string>
     <string name="downloaded_models">已下载</string>
@@ -177,13 +176,6 @@
     <string name="expand_thinking">展开思考过程</string>
     <string name="thoughts">思考过程</string>
     <string name="functionality_not_available">功能不可用 \uD83D\uDE48</string>
-    <string name="whats_new">新功能</string>
-    <string name="whats_new_vision">视觉 — 发送照片并就其聊天</string>
-    <string name="whats_new_vision_detail">从相册选择图片或拍摄一张</string>
-    <string name="whats_new_vision_models">支持 Gemma、Qwen &amp; Ministral</string>
-    <string name="whats_new_item_1">新增 Gemma 4 模型（E2B、E4B）</string>
-    <string name="whats_new_item_2">按模型设置生成参数</string>
-    <string name="whats_new_item_3">思考预算控制</string>
 
     <!-- System prompts -->
     <string name="system_prompts">系统提示词</string>
@@ -246,7 +238,6 @@
     <string name="screenshot_download_models_sub">到你选择的任意文件夹</string>
     <string name="supports_your_language">支持您的语言</string>
     <string name="other_models">其他模型</string>
-    <string name="language">语言</string>
     <string name="language_system_default">系统默认</string>
 
     <!-- Inference engine service notification (foreground service while a
@@ -266,18 +257,9 @@
     <string name="model_load_failed_message">无法加载 %1$s。文件可能已损坏，或者使用了此版本应用尚不支持的架构。请尝试其他模型，或更新应用。</string>
     <string name="model_load_failed_dismiss">OK</string>
 
-    <!-- What's New (1.7.0) -->
-    <string name="whats_new_tools">网络搜索、抓取网页和运行 JavaScript</string>
-    <string name="whats_new_cache">借助缓存的提示词和工具，回复更快 &amp; 更流畅</string>
-    <string name="set_up_tools">设置工具</string>
-
-    <!-- Sound and Haptic -->
-    <string name="sound_and_haptic">声音与触感</string>
-    <string name="sound_and_haptic_subtitle">完成提示音和输入触感反馈</string>
+    <!-- Completion sound -->
     <string name="sound_on_completion_title">生成完成时播放提示音</string>
     <string name="sound_on_completion_desc">当应用在后台运行时，模型完成回复后会播放一声短促的提示音。</string>
-    <string name="haptic_on_generation_title">生成时的触感反馈</string>
-    <string name="haptic_on_generation_desc">回复的每个部分流式输出时，伴随轻柔的振动。</string>
 
     <!-- Tools -->
     <string name="tools">工具</string>
@@ -348,12 +330,6 @@
     <string name="tools_unsupported">此模型不支持工具</string>
     <string name="vision_module_available">添加图像支持 · 下载</string>
     <string name="vision_module_downloading">正在下载图像支持——下次加载此模型时即可使用</string>
-    <string name="whats_new_documents">文档——针对你的文件提问</string>
-    <string name="whats_new_documents_detail">附加 PDF、Word 文件、电子书等</string>
-    <string name="whats_new_documents_search">设备端搜索找到正确的段落</string>
-    <string name="whats_new_voice">语音——点按麦克风说话</string>
-    <string name="whats_new_voice_detail">边说边出字</string>
-    <string name="whats_new_voice_languages">支持 35 种语言，离线可用</string>
     <string name="dictation_start">开始语音输入</string>
     <string name="dictation_stop">停止语音输入</string>
     <string name="dictation_permission_denied">请允许访问麦克风以使用语音输入。</string>
@@ -369,4 +345,30 @@
     <string name="branch_title">%1$s（分支）</string>
     <string name="branch_title_numbered">%1$s（分支 %2$d）</string>
     <string name="branch_created">已在新对话中继续</string>
+
+    <!-- General settings -->
+    <string name="general">通用</string>
+    <string name="general_subtitle">外观、语言与触感</string>
+    <string name="first_screen">首屏</string>
+    <string name="last_opened_chat">上次打开的对话</string>
+    <string name="appearance">外观</string>
+    <string name="appearance_system">跟随系统</string>
+    <string name="appearance_light">浅色</string>
+    <string name="appearance_dark">深色</string>
+    <string name="app_language">应用语言</string>
+    <string name="haptic_feedback">触感反馈</string>
+    <string name="greeting_morning">早上好</string>
+    <string name="greeting_afternoon">下午好</string>
+    <string name="greeting_evening">晚上好</string>
+    <string name="greeting_mind_today">今天在想些什么？</string>
+    <string name="greeting_mind_tonight">今晚在想些什么？</string>
+    <string name="greeting_help">有什么可以帮你的？</string>
+    <string name="greeting_start">从哪里开始呢？</string>
+    <string name="greeting_ask">有问题尽管问</string>
+    <string name="greeting_working">你正在忙什么？</string>
+    <string name="greeting_idea">有什么想探索的点子吗？</string>
+    <string name="attach">附加</string>
+    <string name="remove_image">移除图片</string>
+    <string name="thinking_on">思考已开启</string>
+    <string name="thinking_off">思考已关闭</string>
 </resources>

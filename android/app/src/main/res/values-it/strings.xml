@@ -7,7 +7,7 @@
     <string name="menu_home">Home</string>
     <string name="menu_gallery">Galleria</string>
     <string name="menu_slideshow">Presentazione</string>
-    <string name="conversations">Conversazioni</string>
+    <string name="conversations">Chat</string>
     <string name="profile">Profilo</string>
     <string name="jumpBottom">Vai in fondo</string>
     <string name="send">Invia</string>
@@ -37,6 +37,7 @@
     <string name="not_available_subtitle">Prendi qualcosa da bere e torna pi\u00F9 tardi!</string>
     <string name="attached_image">Immagine allegata</string>
     <string name="search">Cerca</string>
+    <string name="no_results">Nessun risultato</string>
     <string name="info">Informazioni</string>
     <string name="more_options">Altre opzioni</string>
     <string name="touch_and_hold_to_record">Tocca e tieni premuto per registrare</string>
@@ -103,7 +104,7 @@
     <string name="faq_q13">Gli strumenti web inviano i miei dati online?</string>
     <string name="faq_a13">Solo quando li attivi. La Ricerca web invia la query del modello a DuckDuckGo, e Carica pagina web scarica le pagine che il modello decide di aprire \u2014 queste richieste vanno ai siti web stessi, non allo sviluppatore. Esegui JavaScript rimane interamente sul tuo dispositivo, senza accesso a Internet. Con tutti gli strumenti disattivati (l\'impostazione predefinita), nulla lascia il tuo dispositivo. Consulta l\'Informativa sulla Privacy per i dettagli.</string>
     <string name="faq_q14">L\'app mi avviser\u00E0 quando una risposta \u00E8 pronta?</string>
-    <string name="faq_a14">S\u00EC. Mentre l\'app \u00E8 in background, una notifica tiene traccia dello stato del modello \u2014 caricato, in generazione e poi risposta pronta \u2014 e ti consente di copiare o condividere la risposta. Puoi anche attivare un breve suono di completamento in Impostazioni \u2192 Suono e vibrazione. I download dei modelli mostrano la propria notifica di avanzamento con velocit\u00E0 e tempo stimato.</string>
+    <string name="faq_a14">Sì. Mentre l\'app è in background, una notifica tiene traccia dello stato del modello — caricato, in generazione e poi risposta pronta — e ti consente di copiare o condividere la risposta. Puoi anche attivare un breve suono di completamento in Impostazioni → Generali → Riproduci un suono al termine della generazione. I download dei modelli mostrano la propria notifica di avanzamento con velocità e tempo stimato.</string>
     <string name="faq_q15">La dettatura vocale invia la mia voce da qualche parte?</string>
     <string name="faq_a15">No. Tocca il microfono nel campo del messaggio e parla: un modello di riconoscimento vocale trasforma le tue parole in testo sul telefono mentre parli, in 35 lingue. L\'audio non viene mai salvato né inviato da nessuna parte, quindi la dettatura funziona completamente offline. Il modello (718 MB) si scarica una sola volta, la prima volta che usi il microfono.</string>
     <string name="models">Modelli</string>
@@ -112,8 +113,6 @@
     <string name="download_model">Scarica</string>
     <string name="storage_used_models">Modelli: %s</string>
     <string name="storage_available">%s disponibile</string>
-    <string name="downloads_folder">Cartella download</string>
-    <string name="custom_folder">Cartella personalizzata</string>
     <string name="delete_model_confirm">Eliminare %s?</string>
     <string name="delete_model_message">Questo eliminer\u00E0 permanentemente il file del modello.</string>
     <string name="downloaded_models">Scaricati</string>
@@ -144,14 +143,14 @@
     <string name="migrating_models">Migrazione dei modelli</string>
     <string name="migration_progress">Copia di %1$d su %2$d</string>
     <string name="select_model">Seleziona modello</string>
-    <string name="new_conversation">Nuova conversazione</string>
+    <string name="new_conversation">Nuova chat</string>
     <string name="close">Chiudi</string>
     <string name="pinned_label">Fissati</string>
     <string name="unpin">Sblocca</string>
     <string name="pin">Fissa</string>
     <string name="rename">Rinomina</string>
     <string name="delete">Elimina</string>
-    <string name="rename_conversation">Rinomina conversazione</string>
+    <string name="rename_conversation">Rinomina chat</string>
     <string name="previously_used_model">Usato in precedenza: %s</string>
     <string name="choose_storage_folder">Scegli cartella di archiviazione</string>
     <string name="choose_storage_folder_message">Seleziona una cartella dove verranno salvati i modelli. Questo \u00E8 necessario per utilizzare l\'app.</string>
@@ -160,7 +159,7 @@
     <string name="generation_parameters">Parametri di generazione</string>
     <string name="reset">Reimposta</string>
     <string name="context_size">Dimensione del contesto</string>
-    <string name="will_reset_conversation">La conversazione verr\u00E0 reimpostata</string>
+    <string name="will_reset_conversation">La chat verrà reimpostata</string>
     <string name="thinking_budget">Budget di ragionamento</string>
     <string name="tokens_value">%d token</string>
     <string name="temperature">Temperatura</string>
@@ -177,13 +176,6 @@
     <string name="expand_thinking">Espandi ragionamento</string>
     <string name="thoughts">Pensieri</string>
     <string name="functionality_not_available">Funzionalit\u00E0 non disponibile \uD83D\uDE48</string>
-    <string name="whats_new">Novit\u00E0</string>
-    <string name="whats_new_item_1">Nuovi modelli Gemma 4 (E2B, E4B)</string>
-    <string name="whats_new_item_2">Parametri di generazione per modello</string>
-    <string name="whats_new_item_3">Controllo del budget di ragionamento</string>
-    <string name="whats_new_vision">Visione — invia una foto e parlane</string>
-    <string name="whats_new_vision_detail">Scegli un\'immagine dalla galleria o scattane una</string>
-    <string name="whats_new_vision_models">Funziona con Gemma, Qwen &amp; Ministral</string>
 
     <!-- System prompts -->
     <string name="system_prompts">Prompt di sistema</string>
@@ -246,7 +238,6 @@
     <string name="screenshot_fine_tune_sub">parametri di generazione</string>
     <string name="supports_your_language">Supporta la tua lingua</string>
     <string name="other_models">Altri modelli</string>
-    <string name="language">Lingua</string>
     <string name="language_system_default">Predefinito di sistema</string>
 
     <!-- Notifica del servizio del motore di inferenza (servizio in
@@ -259,9 +250,9 @@
     <string name="inference_notification_loaded_title">Modello caricato</string>
     <string name="inference_engine_crashed">Ops, qualcosa è andato storto.\nRicarica il modello.</string>
     <string name="message_too_large">Il messaggio è di %1$d KB e supera il limite di %2$d KB. Prova a inviare un messaggio più breve.</string>
-    <string name="replay_history_too_large">La cronologia della conversazione è troppo grande per essere ricaricata in questo modello. Avvia una nuova chat per continuare.</string>
+    <string name="replay_history_too_large">La cronologia della chat è troppo grande per essere ricaricata in questo modello. Avvia una nuova chat per continuare.</string>
     <string name="system_prompt_too_large">Il prompt di sistema è di %1$d KB e supera il limite di %2$d KB. Prova un prompt più breve.</string>
-    <string name="history_message_too_large">Un messaggio salvato in questa conversazione è troppo grande da ricaricare. Avvia una nuova chat per continuare.</string>
+    <string name="history_message_too_large">Un messaggio salvato in questa chat è troppo grande da ricaricare. Avvia una nuova chat per continuare.</string>
     <string name="model_load_failed_status">Impossibile caricare il modello</string>
     <string name="model_load_failed_title">Impossibile caricare il modello</string>
     <string name="model_load_failed_message">Impossibile caricare %1$s. Il file potrebbe essere danneggiato o utilizza un\'architettura non ancora supportata da questa versione dell\'app. Prova un altro modello o aggiorna l\'app.</string>
@@ -278,17 +269,12 @@
     <string name="inference_engine_unavailable">Il motore di inferenza non è disponibile al momento. Riprova tra poco.</string>
 
     <!-- Suono e vibrazione -->
-    <string name="sound_and_haptic">Suono e vibrazione</string>
-    <string name="sound_and_haptic_subtitle">Suono al completamento e vibrazione durante la digitazione</string>
     <string name="sound_on_completion_title">Riproduci un suono al termine della generazione</string>
     <string name="sound_on_completion_desc">Riproduce un breve suono quando il modello termina una risposta mentre l\'app è in background.</string>
-    <string name="haptic_on_generation_title">Vibrazione durante la generazione</string>
-    <string name="haptic_on_generation_desc">Una leggera vibrazione mentre ogni parte della risposta arriva.</string>
 
     <!-- Strumenti -->
     <string name="tools">Strumenti</string>
     <string name="tools_subtitle">Lascia che i modelli capaci compiano azioni</string>
-    <string name="set_up_tools">Configura gli strumenti</string>
     <string name="tools_section_intro">Gli strumenti permettono ai modelli capaci di compiere azioni durante una risposta, come cercare sul web o eseguire un calcolo. Ogni strumento è disattivato per impostazione predefinita: attiva solo quelli che vuoi. Gli strumenti funzionano solo con i modelli che li supportano (cerca il badge con l\'icona della chiave).</string>
     <string name="tools_params_sheet_subtitle">Il modello può usarli durante una risposta</string>
     <string name="tools_example_label">Esempio: %1$s</string>
@@ -310,8 +296,6 @@
     <string name="storage_fallback_used">Selettore di cartelle non disponibile — per i modelli verrà usata la memoria dell\'app.</string>
 
     <!-- Novità -->
-    <string name="whats_new_tools">Ricerca web, caricamento pagina ed esecuzione di JavaScript</string>
-    <string name="whats_new_cache">Risposte più veloci con prompt &amp; strumenti in cache</string>
     <string name="attach_document">Allega documento</string>
     <string name="attached_document">Documento allegato</string>
     <string name="camera_unavailable">Nessuna fotocamera disponibile</string>
@@ -350,12 +334,6 @@
     <string name="tools_unsupported">Questo modello non supporta gli strumenti</string>
     <string name="vision_module_available">Aggiungi supporto immagini · Scarica</string>
     <string name="vision_module_downloading">Download del supporto immagini — pronto al prossimo caricamento di questo modello</string>
-    <string name="whats_new_documents">Documenti — fai domande sui tuoi file</string>
-    <string name="whats_new_documents_detail">Allega PDF, file Word, ebook e altro</string>
-    <string name="whats_new_documents_search">La ricerca sul dispositivo trova i passaggi giusti</string>
-    <string name="whats_new_voice">Voce — tocca il microfono e parla</string>
-    <string name="whats_new_voice_detail">Le tue parole compaiono mentre parli</string>
-    <string name="whats_new_voice_languages">Funziona offline in 35 lingue</string>
     <string name="dictation_start">Avvia dettatura</string>
     <string name="dictation_stop">Interrompi dettatura</string>
     <string name="dictation_permission_denied">Consenti l\'accesso al microfono per dettare.</string>
@@ -371,4 +349,30 @@
     <string name="branch_title">%1$s (ramo)</string>
     <string name="branch_title_numbered">%1$s (ramo %2$d)</string>
     <string name="branch_created">Si continua in una nuova chat</string>
+
+    <!-- General settings -->
+    <string name="general">Generali</string>
+    <string name="general_subtitle">Aspetto, lingua e feedback aptico</string>
+    <string name="first_screen">Schermata iniziale</string>
+    <string name="last_opened_chat">Ultima chat aperta</string>
+    <string name="appearance">Aspetto</string>
+    <string name="appearance_system">Sistema</string>
+    <string name="appearance_light">Chiaro</string>
+    <string name="appearance_dark">Scuro</string>
+    <string name="app_language">Lingua dell\'app</string>
+    <string name="haptic_feedback">Feedback aptico</string>
+    <string name="greeting_morning">Buongiorno</string>
+    <string name="greeting_afternoon">Buon pomeriggio</string>
+    <string name="greeting_evening">Buonasera</string>
+    <string name="greeting_mind_today">A cosa stai pensando oggi?</string>
+    <string name="greeting_mind_tonight">A cosa stai pensando stasera?</string>
+    <string name="greeting_help">Come posso aiutarti?</string>
+    <string name="greeting_start">Da dove iniziamo?</string>
+    <string name="greeting_ask">Chiedimi qualsiasi cosa</string>
+    <string name="greeting_working">A cosa stai lavorando?</string>
+    <string name="greeting_idea">Hai un\'idea da esplorare?</string>
+    <string name="attach">Allega</string>
+    <string name="remove_image">Rimuovi immagine</string>
+    <string name="thinking_on">Ragionamento attivato</string>
+    <string name="thinking_off">Ragionamento disattivato</string>
 </resources>

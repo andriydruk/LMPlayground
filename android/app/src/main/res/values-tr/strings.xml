@@ -37,6 +37,7 @@
     <string name="not_available_subtitle">Bir i\u00E7ecek al\u0131n ve daha sonra tekrar kontrol edin!</string>
     <string name="attached_image">Ekli g\u00F6r\u00FCnt\u00FC</string>
     <string name="search">Ara</string>
+    <string name="no_results">Sonuç yok</string>
     <string name="info">Bilgi</string>
     <string name="more_options">Di\u011Fer se\u00E7enekler</string>
     <string name="touch_and_hold_to_record">Kaydetmek i\u00E7in dokunup bas\u0131l\u0131 tutun</string>
@@ -103,7 +104,7 @@
     <string name="faq_q13">Web ara\u00E7lar\u0131 verilerimi \u00E7evrimi\u00E7i g\u00F6nderir mi?</string>
     <string name="faq_a13">Yaln\u0131zca onlar\u0131 etkinle\u015Ftirdi\u011Finizde. Web aramas\u0131, modelin sorgusunu DuckDuckGo\'ya g\u00F6nderir ve Web sayfas\u0131 getir, modelin a\u00E7may\u0131 se\u00E7ti\u011Fi sayfalar\u0131 indirir \u2014 bu istekler geli\u015Ftiriciye de\u011Fil, web sitelerinin kendilerine gider. JavaScript \u00E7al\u0131\u015Ft\u0131r tamamen cihaz\u0131n\u0131zda kal\u0131r ve internet eri\u015Fimi yoktur. T\u00FCm ara\u00E7lar kapal\u0131yken (varsay\u0131lan), cihaz\u0131n\u0131zdan hi\u00E7bir \u015Fey \u00E7\u0131kmaz. Ayr\u0131nt\u0131lar i\u00E7in Gizlilik Politikas\u0131na bak\u0131n.</string>
     <string name="faq_q14">Yan\u0131t haz\u0131r oldu\u011Funda uygulama beni bilgilendirir mi?</string>
-    <string name="faq_a14">Evet. Uygulama arka plandayken bir bildirim, modelin durumunu \u2014 y\u00FCklendi, \u00FCretiyor, ard\u0131ndan yan\u0131t haz\u0131r \u2014 takip eder ve yan\u0131t\u0131 kopyalaman\u0131za veya payla\u015Fman\u0131za olanak tan\u0131r. Ayr\u0131ca Ayarlar \u2192 Ses ve Titre\u015Fim b\u00F6l\u00FCm\u00FCnden k\u0131sa bir tamamlanma sesini etkinle\u015Ftirebilirsiniz. Model indirmeleri ise h\u0131z ve tahmini s\u00FCreyle kendi ilerleme bildirimini g\u00F6sterir.</string>
+    <string name="faq_a14">Evet. Uygulama arka plandayken bir bildirim, modelin durumunu — yüklendi, üretiyor, ardından yanıt hazır — takip eder ve yanıtı kopyalamanıza veya paylaşmanıza olanak tanır. Ayrıca Ayarlar → Genel → Üretim bittiğinde ses çal bölümünden kısa bir tamamlanma sesini etkinleştirebilirsiniz. Model indirmeleri ise hız ve tahmini süreyle kendi ilerleme bildirimini gösterir.</string>
     <string name="faq_q15">Sesle dikte sesimi bir yere gönderir mi?</string>
     <string name="faq_a15">Hayır. Mesaj alanındaki mikrofona dokunup konuşun — bir konuşma tanıma modeli, siz konuşurken sözcüklerinizi telefonunuzda metne dönüştürür, 35 dilde. Ses asla kaydedilmez ve hiçbir yere gönderilmez; bu yüzden dikte tamamen çevrimdışı çalışır. Model (718 MB), mikrofonu ilk kez kullandığınızda bir kez indirilir.</string>
     <string name="models">Modeller</string>
@@ -112,8 +113,6 @@
     <string name="download_model">\u0130ndir</string>
     <string name="storage_used_models">Modeller: %s</string>
     <string name="storage_available">%s kullan\u0131labilir</string>
-    <string name="downloads_folder">\u0130ndirilenler klas\u00F6r\u00FC</string>
-    <string name="custom_folder">\u00D6zel klas\u00F6r</string>
     <string name="delete_model_confirm">%s silinsin mi?</string>
     <string name="delete_model_message">Bu i\u015Flem model dosyas\u0131n\u0131 kal\u0131c\u0131 olarak kald\u0131racakt\u0131r.</string>
     <string name="downloaded_models">\u0130ndirilenler</string>
@@ -143,15 +142,15 @@
     <string name="skip">Atla</string>
     <string name="migrating_models">Modeller Ta\u015F\u0131n\u0131yor</string>
     <string name="migration_progress">%1$d / %2$d kopyalan\u0131yor</string>
-    <string name="select_model">Model Se\u00E7</string>
-    <string name="new_conversation">Yeni Sohbet</string>
+    <string name="select_model">Model seç</string>
+    <string name="new_conversation">Yeni sohbet</string>
     <string name="close">Kapat</string>
     <string name="pinned_label">Sabitlenmi\u015F</string>
     <string name="unpin">Sabitlemeyi Kald\u0131r</string>
     <string name="pin">Sabitle</string>
     <string name="rename">Yeniden Adland\u0131r</string>
     <string name="delete">Sil</string>
-    <string name="rename_conversation">Sohbeti Yeniden Adland\u0131r</string>
+    <string name="rename_conversation">Sohbeti yeniden adlandır</string>
     <string name="previously_used_model">Daha \u00F6nce kullan\u0131lan: %s</string>
     <string name="choose_storage_folder">Depolama Klas\u00F6r\u00FC Se\u00E7in</string>
     <string name="choose_storage_folder_message">L\u00FCtfen modellerin depolanaca\u011F\u0131 bir klas\u00F6r se\u00E7in. Uygulamay\u0131 kullanmak i\u00E7in bu gereklidir.</string>
@@ -159,12 +158,12 @@
     <string name="session_info">Oturum Bilgisi</string>
     <string name="generation_parameters">\u00DCretim Parametreleri</string>
     <string name="reset">S\u0131f\u0131rla</string>
-    <string name="context_size">Ba\u011Flam Boyutu</string>
+    <string name="context_size">Bağlam boyutu</string>
     <string name="will_reset_conversation">Sohbeti s\u0131f\u0131rlayacak</string>
-    <string name="thinking_budget">D\u00FC\u015F\u00FCnme B\u00FCtcesi</string>
+    <string name="thinking_budget">Düşünme bütçesi</string>
     <string name="tokens_value">%d token</string>
     <string name="temperature">S\u0131cakl\u0131k</string>
-    <string name="repetition_penalty">Tekrar Cezas\u0131</string>
+    <string name="repetition_penalty">Tekrar cezası</string>
     <string name="advanced">Geli\u015Fmi\u015F</string>
     <string name="collapse">Daralt</string>
     <string name="expand">Geni\u015Flet</string>
@@ -177,13 +176,9 @@
     <string name="expand_thinking">D\u00FC\u015F\u00FCnceyi geni\u015Flet</string>
     <string name="thoughts">D\u00FC\u015F\u00FCnceler</string>
     <string name="functionality_not_available">\u00D6zellik kullan\u0131lam\u0131yor \uD83D\uDE48</string>
-    <string name="whats_new">Yenilikler</string>
-    <string name="whats_new_item_1">Yeni Gemma 4 modelleri (E2B, E4B)</string>
-    <string name="whats_new_item_2">Modele \u00F6zel \u00FCretim parametreleri</string>
-    <string name="whats_new_item_3">D\u00FC\u015F\u00FCnme b\u00FCtcesi kontrol\u00FC</string>
 
     <!-- System prompts -->
-    <string name="system_prompts">Sistem \u0130stemleri</string>
+    <string name="system_prompts">Sistem istemleri</string>
     <string name="system_prompts_subtitle">Herhangi bir model i\u00E7in yeniden kullan\u0131labilir talimatlar</string>
     <string name="system_prompts_empty">Hen\u00FCz sistem istemi yok. Eklemek i\u00E7in + simgesine dokunun.</string>
     <string name="system_prompt_new">Yeni sistem istemi</string>
@@ -221,9 +216,6 @@
     <string name="screenshot_vision_sub">modelin de onlar\u0131 g\u00F6rebilir</string>
     <string name="screenshot_vision_question">Bu foto\u011Fraftaki hayvan nedir?</string>
     <string name="screenshot_vision_response">Yemye\u015Fil bir yama\u00E7ta ba\u015F\u0131n\u0131 e\u011Fmi\u015F otlayan, kal\u0131n ve k\u0131v\u0131rc\u0131k krem beyaz\u0131 y\u00FCnl\u00FC bir **koyun**. Kapal\u0131 g\u00F6ky\u00FCz\u00FC ve kayal\u0131k otlak, serin bir yayla ortam\u0131na i\u015Faret ediyor.</string>
-    <string name="whats_new_vision">G\u00F6r\u00FC \u2014 bir foto\u011Fraf g\u00F6nder ve hakk\u0131nda sohbet et</string>
-    <string name="whats_new_vision_detail">Galerinden bir g\u00F6rsel se\u00E7 ya da \u00E7ek</string>
-    <string name="whats_new_vision_models">Gemma, Qwen &amp; Ministral ile \u00E7al\u0131\u015F\u0131r</string>
 
     <!-- Model categories -->
     <string name="model_category_lightweight">Hafif sohbet modeli</string>
@@ -248,7 +240,6 @@
     <string name="screenshot_download_models_sub">se\u00E7ti\u011Fin herhangi bir klas\u00F6re</string>
     <string name="supports_your_language">Dilinizi destekler</string>
     <string name="other_models">Diğer modeller</string>
-    <string name="language">Dil</string>
     <string name="language_system_default">Sistem varsayılanı</string>
 
     <!-- Inference engine service notification (foreground service while a
@@ -268,18 +259,9 @@
     <string name="model_load_failed_message">%1$s yüklenemedi. Dosya bozuk olabilir veya uygulamanın bu sürümünün henüz desteklemediği bir mimari kullanıyor olabilir. Farklı bir model deneyin ya da uygulamayı güncelleyin.</string>
     <string name="model_load_failed_dismiss">Tamam</string>
 
-    <!-- What's New (1.7.0) -->
-    <string name="whats_new_tools">Web aramas\u0131, sayfa getirme ve JavaScript \u00E7al\u0131\u015Ft\u0131rma</string>
-    <string name="whats_new_cache">\u00D6nbelle\u011Fe al\u0131nm\u0131\u015F istemler &amp; ara\u00E7larla daha h\u0131zl\u0131 yan\u0131tlar</string>
-    <string name="set_up_tools">Ara\u00E7lar\u0131 ayarla</string>
-
-    <!-- Sound and Haptic -->
-    <string name="sound_and_haptic">Ses ve Titre\u015Fim</string>
-    <string name="sound_and_haptic_subtitle">Tamamlanma sesi ve yazma titre\u015Fimleri</string>
+    <!-- Completion sound -->
     <string name="sound_on_completion_title">\u00DCretim bitti\u011Finde ses \u00E7al</string>
     <string name="sound_on_completion_desc">Uygulama arka plandayken model bir yan\u0131t\u0131 tamamlad\u0131\u011F\u0131nda k\u0131sa bir bildirim sesi \u00E7alar.</string>
-    <string name="haptic_on_generation_title">\u00DCretim s\u0131ras\u0131nda titre\u015Fim geri bildirimi</string>
-    <string name="haptic_on_generation_desc">Yan\u0131t\u0131n her par\u00E7as\u0131 ak\u0131\u015F halinde geldik\u00E7e hafif bir titre\u015Fim verir.</string>
 
     <!-- Tools -->
     <string name="tools">Ara\u00E7lar</string>
@@ -351,12 +333,6 @@
     <string name="tools_unsupported">Bu model araçları desteklemiyor</string>
     <string name="vision_module_available">Görüntü desteği ekle · İndir</string>
     <string name="vision_module_downloading">Görüntü desteği indiriliyor — bu modeli bir sonraki yüklemenizde hazır olacak</string>
-    <string name="whats_new_documents">Belgeler — dosyalarınız hakkında soru sorun</string>
-    <string name="whats_new_documents_detail">PDF, Word dosyaları, e-kitaplar ve daha fazlasını ekleyin</string>
-    <string name="whats_new_documents_search">Cihaz üzerinde arama doğru bölümleri bulur</string>
-    <string name="whats_new_voice">Ses — mikrofona dokunup konuşun</string>
-    <string name="whats_new_voice_detail">Siz konuşurken sözcükleriniz görünür</string>
-    <string name="whats_new_voice_languages">35 dilde çevrimdışı çalışır</string>
     <string name="dictation_start">Dikteyi başlat</string>
     <string name="dictation_stop">Dikteyi durdur</string>
     <string name="dictation_permission_denied">Dikte için mikrofon erişimine izin verin.</string>
@@ -372,4 +348,30 @@
     <string name="branch_title">%1$s (dal)</string>
     <string name="branch_title_numbered">%1$s (dal %2$d)</string>
     <string name="branch_created">Yeni bir sohbette devam ediliyor</string>
+
+    <!-- General settings -->
+    <string name="general">Genel</string>
+    <string name="general_subtitle">Görünüm, dil ve dokunsal geri bildirim</string>
+    <string name="first_screen">İlk ekran</string>
+    <string name="last_opened_chat">Son açılan sohbet</string>
+    <string name="appearance">Görünüm</string>
+    <string name="appearance_system">Sistem</string>
+    <string name="appearance_light">Açık</string>
+    <string name="appearance_dark">Koyu</string>
+    <string name="app_language">Uygulama dili</string>
+    <string name="haptic_feedback">Dokunsal geri bildirim</string>
+    <string name="greeting_morning">Günaydın</string>
+    <string name="greeting_afternoon">İyi günler</string>
+    <string name="greeting_evening">İyi akşamlar</string>
+    <string name="greeting_mind_today">Bugün aklınızda ne var?</string>
+    <string name="greeting_mind_tonight">Bu akşam aklınızda ne var?</string>
+    <string name="greeting_help">Size nasıl yardımcı olabilirim?</string>
+    <string name="greeting_start">Nereden başlayalım?</string>
+    <string name="greeting_ask">Bana istediğinizi sorun</string>
+    <string name="greeting_working">Ne üzerinde çalışıyorsunuz?</string>
+    <string name="greeting_idea">Keşfedecek bir fikriniz var mı?</string>
+    <string name="attach">Ekle</string>
+    <string name="remove_image">Görüntüyü kaldır</string>
+    <string name="thinking_on">Düşünme açık</string>
+    <string name="thinking_off">Düşünme kapalı</string>
 </resources>

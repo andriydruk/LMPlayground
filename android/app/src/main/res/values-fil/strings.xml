@@ -11,7 +11,7 @@
     <string name="menu_home">Home</string>
     <string name="menu_gallery">Gallery</string>
     <string name="menu_slideshow">Slideshow</string>
-    <string name="conversations">Mga usapan</string>
+    <string name="conversations">Mga chat</string>
     <string name="profile">Profile</string>
     <string name="jumpBottom">Bumaba sa ibaba</string>
     <string name="send">Ipadala</string>
@@ -46,6 +46,7 @@
     <string name="not_available_subtitle">Kumuha ng inumin at bumalik mamaya!</string>
     <string name="attached_image">Nakalakip na larawan</string>
     <string name="search">Maghanap</string>
+    <string name="no_results">Walang resulta</string>
     <string name="info">Impormasyon</string>
     <string name="more_options">Higit pang mga opsyon</string>
     <string name="touch_and_hold_to_record">Pindutin nang matagal upang mag-record</string>
@@ -117,7 +118,7 @@
     <string name="faq_q13">Nagpapadala ba ng aking data online ang mga web tool?</string>
     <string name="faq_a13">Kapag in-enable mo lang ang mga ito. Ipinapadala ng Web search ang query ng model sa DuckDuckGo, at dina-download ng Kunin ang web page ang mga page na pinili ng model na buksan \u2014 ang mga kahilingang iyon ay napupunta sa mismong mga website, hindi sa developer. Nananatiling buong-buo sa iyong device ang Patakbuhin ang JavaScript nang walang access sa internet. Kapag naka-off ang lahat ng tool (ang default), walang umaalis sa iyong device. Tingnan ang Patakaran sa Privacy para sa mga detalye.</string>
     <string name="faq_q14">Aabisuhan ba ako ng app kapag handa na ang isang tugon?</string>
-    <string name="faq_a14">Oo. Habang nasa background ang app, may notification na sumusubaybay sa status ng model \u2014 naka-load, gumagawa, pagkatapos ay handa na ang tugon \u2014 at hinahayaan kang kopyahin o ibahagi ang sagot. Maaari mo ring i-enable ang isang maikling chime kapag tapos sa Mga setting \u2192 Tunog at Haptic. Ang mga pag-download ng model ay nagpapakita ng sarili nilang progress notification na may bilis at ETA.</string>
+    <string name="faq_a14">Oo. Habang nasa background ang app, may notification na sumusubaybay sa status ng model — naka-load, gumagawa, pagkatapos ay handa na ang tugon — at hinahayaan kang kopyahin o ibahagi ang sagot. Maaari mo ring i-enable ang isang maikling chime kapag tapos sa Mga setting → Pangkalahatan → Mag-play ng tunog kapag tapos ang generation. Ang mga pag-download ng model ay nagpapakita ng sarili nilang progress notification na may bilis at ETA.</string>
     <string name="faq_q15">Ipinapadala ba ng voice dictation ang boses ko kahit saan?</string>
     <string name="faq_a15">Hindi. I-tap ang mikropono sa message field at magsalita — isang speech-recognition model ang gagawing text ang mga salita mo sa phone mo habang nagsasalita ka, sa 35 wika. Hindi kailanman sine-save o ipinapadala kahit saan ang audio, kaya gumagana ang dictation nang ganap na offline. Isang beses lang ida-download ang model (718 MB), sa unang beses na gamitin mo ang mikropono.</string>
 
@@ -128,12 +129,10 @@
     <string name="download_model">I-download</string>
     <string name="storage_used_models">Mga Modelo: %s</string>
     <string name="storage_available">%s available</string>
-    <string name="downloads_folder">Downloads folder</string>
-    <string name="custom_folder">Custom folder</string>
     <string name="delete_model_confirm">Tanggalin ang %s?</string>
     <string name="delete_model_message">Permanenteng aalisin nito ang file ng modelo.</string>
     <string name="downloaded_models">Na-download</string>
-    <string name="available_models">Available sa Pag-download</string>
+    <string name="available_models">Available sa pag-download</string>
     <string name="no_downloaded_models">Walang na-download na modelo pa</string>
     <string name="browse_more_models">Mag-browse ng Mga Modelo</string>
     <string name="cancel">Kanselahin</string>
@@ -165,7 +164,7 @@
     <string name="migration_progress">Kinokopya ang %1$d sa %2$d</string>
 
     <!-- System prompts -->
-    <string name="system_prompts">Mga System Prompt</string>
+    <string name="system_prompts">Mga system prompt</string>
     <string name="system_prompts_subtitle">Magagamit muli na mga tagubilin para sa anumang modelo</string>
     <string name="system_prompts_empty">Wala pang system prompt. I-tap ang + para magdagdag.</string>
     <string name="system_prompt_new">Bagong system prompt</string>
@@ -179,15 +178,15 @@
     <string name="clear">I-clear</string>
 
     <!-- General UI -->
-    <string name="select_model">Pumili ng Modelo</string>
-    <string name="new_conversation">Bagong Usapan</string>
+    <string name="select_model">Pumili ng modelo</string>
+    <string name="new_conversation">Bagong chat</string>
     <string name="close">Isara</string>
     <string name="pinned_label">Naka-pin</string>
     <string name="unpin">Alisin ang pin</string>
     <string name="pin">I-pin</string>
     <string name="rename">Palitan ang pangalan</string>
     <string name="delete">Tanggalin</string>
-    <string name="rename_conversation">Palitan ang Pangalan ng Usapan</string>
+    <string name="rename_conversation">Palitan ang pangalan ng chat</string>
     <string name="previously_used_model">Dati nang ginamit: %s</string>
 
     <!-- Storage -->
@@ -201,15 +200,15 @@
     <!-- Generation Parameters -->
     <string name="generation_parameters">Mga Parameter ng Paglikha</string>
     <string name="reset">I-reset</string>
-    <string name="context_size">Laki ng Konteksto</string>
-    <string name="will_reset_conversation">Ire-reset ang usapan</string>
-    <string name="thinking_budget">Badyet sa Pag-iisip</string>
+    <string name="context_size">Laki ng konteksto</string>
+    <string name="will_reset_conversation">Ire-reset ang chat</string>
+    <string name="thinking_budget">Badyet sa pag-iisip</string>
     <string name="tokens_value">%d mga token</string>
     <string name="temperature">Temperatura</string>
     <string name="top_p" translatable="false">Top-P</string>
     <string name="top_k" translatable="false">Top-K</string>
     <string name="min_p" translatable="false">Min-P</string>
-    <string name="repetition_penalty">Parusa sa Pag-uulit</string>
+    <string name="repetition_penalty">Parusa sa pag-uulit</string>
     <string name="advanced">Advanced</string>
     <string name="collapse">I-collapse</string>
     <string name="expand">Palawakin</string>
@@ -264,9 +263,6 @@
     <string name="screenshot_vision_sub">nakikita rin ito ng iyong modelo</string>
     <string name="screenshot_vision_question">Anong hayop ang nasa larawang ito?</string>
     <string name="screenshot_vision_response">Isang **tupa** na may makapal at kulot na cream-white na balahibo, nakayukong nanginginain sa isang luntiang gilid ng burol. Ang makulimlim na langit at mabatong pastulan ay nagpapahiwatig ng malamig na kapaligiran sa kabundukan.</string>
-    <string name="whats_new_vision">Vision \u2014 magpadala ng larawan at pag-usapan ito</string>
-    <string name="whats_new_vision_detail">Pumili ng larawan mula sa iyong gallery o kumuha ng isa</string>
-    <string name="whats_new_vision_models">Gumagana sa Gemma, Qwen &amp; Ministral</string>
 
     <!-- Model categories -->
     <string name="model_category_lightweight">Magaan na chat model</string>
@@ -279,14 +275,9 @@
     <string name="model_category_enterprise">Enterprise chat model</string>
 
     <!-- What\'s New -->
-    <string name="whats_new">Ano ang Bago</string>
-    <string name="whats_new_item_1">Bagong mga Gemma 4 model (E2B, E4B)</string>
-    <string name="whats_new_item_2">Mga parameter ng paglikha bawat modelo</string>
-    <string name="whats_new_item_3">Pagkontrol sa badyet ng pag-iisip</string>
 
     <string name="supports_your_language">Sinusuportahan ang wika mo</string>
     <string name="other_models">Iba pang modelo</string>
-    <string name="language">Wika</string>
     <string name="language_system_default">Default ng system</string>
 
     <!-- Inference engine service notification (foreground service while a
@@ -298,9 +289,9 @@
     <string name="inference_notification_loaded_title">Naka-load ang modelo</string>
     <string name="inference_engine_crashed">Naku — may nangyaring mali.\nMangyaring i-reload ang modelo.</string>
     <string name="message_too_large">Ang mensahe ay %1$d KB, lumampas sa limitasyong %2$d KB. Subukang magpadala ng mas maikling mensahe.</string>
-    <string name="replay_history_too_large">Masyadong malaki ang kasaysayan ng pag-uusap upang i-load muli sa modelong ito. Magsimula ng bagong chat upang magpatuloy.</string>
+    <string name="replay_history_too_large">Masyadong malaki ang kasaysayan ng chat upang i-load muli sa modelong ito. Magsimula ng bagong chat upang magpatuloy.</string>
     <string name="system_prompt_too_large">Ang system prompt ay %1$d KB, lumampas sa limitasyong %2$d KB. Subukan ang mas maikling prompt.</string>
-    <string name="history_message_too_large">May naka-save na mensahe sa pag-uusap na ito na masyadong malaki upang i-load muli. Magsimula ng bagong chat upang magpatuloy.</string>
+    <string name="history_message_too_large">May naka-save na mensahe sa chat na ito na masyadong malaki upang i-load muli. Magsimula ng bagong chat upang magpatuloy.</string>
     <string name="model_load_failed_status">Hindi ma-load ang modelo</string>
     <string name="model_load_failed_title">Hindi ma-load ang modelo</string>
     <string name="model_load_failed_message">Hindi ma-load ang %1$s. Maaaring sira ang file, o gumagamit ito ng arkitekturang hindi pa sinusuportahan ng bersyong ito ng app. Subukan ang ibang modelo, o i-update ang app.</string>
@@ -312,10 +303,6 @@
     <string name="cd_supports_tools">Sumusuporta sa mga tool</string>
     <string name="folder_picker_unavailable">Walang app na available para pumili ng folder. I-install o i-enable ang Files / Documents app ng system.</string>
     <string name="storage_fallback_used">Hindi available ang folder picker — gagamitin na lang ang app storage para sa mga model.</string>
-    <string name="haptic_on_generation_title">Haptic feedback sa generation</string>
-    <string name="haptic_on_generation_desc">Banayad na tick habang dumarating ang bawat bahagi ng tugon.</string>
-    <string name="sound_and_haptic">Tunog at Haptic</string>
-    <string name="sound_and_haptic_subtitle">Tunog kapag tapos at haptic sa pag-type</string>
     <string name="sound_on_completion_title">Mag-play ng tunog kapag tapos ang generation</string>
     <string name="sound_on_completion_desc">Nagpapatugtog ng maikling chime kapag natapos ng model ang tugon habang nasa background ang app.</string>
     <string name="response_copied">Kinopya sa clipboard</string>
@@ -323,7 +310,6 @@
     <string name="inference_notification_generating_title">Gumagawa ng tugon…</string>
     <string name="inference_notification_ready_title">Handa na ang tugon</string>
     <string name="inference_notification_tokens_line">%1$s · %2$s</string>
-    <string name="set_up_tools">I-set up ang mga tool</string>
     <string name="tools">Mga Tool</string>
     <string name="tools_subtitle">Hayaang magsagawa ng aksyon ang mga magagaling na model</string>
     <string name="tools_section_intro">Pinapayagan ng mga tool ang magagaling na model na magsagawa ng mga aksyon habang tumutugon, tulad ng paghahanap sa web o pagkukwenta. Naka-off bilang default ang bawat tool — i-on lang ang mga gusto mo. Gumagana lang ang mga tool sa mga model na sumusuporta sa mga ito (hanapin ang hammer badge).</string>
@@ -340,8 +326,6 @@
     <string name="tool_run_javascript_title">Patakbuhin ang JavaScript</string>
     <string name="tool_run_javascript_desc">Nagpapatakbo ng JavaScript sa isang secure na sandbox para sa math, mga petsa, at pagproseso ng teksto. Walang access sa internet o file.</string>
     <string name="tool_run_javascript_example">\"What is (2 + 3) × 4, and what weekday is Jan 1 2027?\"</string>
-    <string name="whats_new_tools">Web search, fetch page, at run JavaScript</string>
-    <string name="whats_new_cache">Mas mabilis na tugon gamit ang naka-cache na mga prompt &amp; tool</string>
     <plurals name="inference_notification_tokens">
         <item quantity="one">%d token</item>
         <item quantity="other">%d na token</item>
@@ -384,12 +368,6 @@
     <string name="tools_unsupported">Hindi sinusuportahan ng modelong ito ang mga tool</string>
     <string name="vision_module_available">Magdagdag ng suporta sa larawan · I-download</string>
     <string name="vision_module_downloading">Dina-download ang suporta sa larawan — handa na sa susunod mong pag-load ng modelong ito</string>
-    <string name="whats_new_documents">Mga Dokumento — magtanong tungkol sa iyong mga file</string>
-    <string name="whats_new_documents_detail">Maglakip ng mga PDF, Word file, ebook at higit pa</string>
-    <string name="whats_new_documents_search">Nahahanap ng paghahanap sa device ang tamang mga bahagi</string>
-    <string name="whats_new_voice">Boses — i-tap ang mikropono at magsalita</string>
-    <string name="whats_new_voice_detail">Lumalabas ang mga salita mo habang nagsasalita ka</string>
-    <string name="whats_new_voice_languages">Gumagana offline sa 35 wika</string>
     <string name="dictation_start">Simulan ang dictation</string>
     <string name="dictation_stop">Ihinto ang dictation</string>
     <string name="dictation_permission_denied">Payagan ang access sa mikropono para mag-dictate.</string>
@@ -405,4 +383,30 @@
     <string name="branch_title">%1$s (branch)</string>
     <string name="branch_title_numbered">%1$s (branch %2$d)</string>
     <string name="branch_created">Itinutuloy sa bagong chat</string>
+
+    <!-- General settings -->
+    <string name="general">Pangkalahatan</string>
+    <string name="general_subtitle">Hitsura, wika at haptic</string>
+    <string name="first_screen">Unang screen</string>
+    <string name="last_opened_chat">Huling binuksang chat</string>
+    <string name="appearance">Hitsura</string>
+    <string name="appearance_system">System</string>
+    <string name="appearance_light">Maliwanag</string>
+    <string name="appearance_dark">Madilim</string>
+    <string name="app_language">Wika ng app</string>
+    <string name="haptic_feedback">Haptic feedback</string>
+    <string name="greeting_morning">Magandang umaga</string>
+    <string name="greeting_afternoon">Magandang hapon</string>
+    <string name="greeting_evening">Magandang gabi</string>
+    <string name="greeting_mind_today">Ano ang nasa isip mo ngayon?</string>
+    <string name="greeting_mind_tonight">Ano ang nasa isip mo ngayong gabi?</string>
+    <string name="greeting_help">Ano ang maitutulong ko sa iyo?</string>
+    <string name="greeting_start">Saan tayo magsisimula?</string>
+    <string name="greeting_ask">Magtanong ng kahit ano</string>
+    <string name="greeting_working">Ano ang ginagawa mo ngayon?</string>
+    <string name="greeting_idea">May ideya ka bang gustong tuklasin?</string>
+    <string name="attach">Ilakip</string>
+    <string name="remove_image">Alisin ang larawan</string>
+    <string name="thinking_on">Naka-on ang pag-iisip</string>
+    <string name="thinking_off">Naka-off ang pag-iisip</string>
 </resources>
