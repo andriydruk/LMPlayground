@@ -939,7 +939,7 @@
   }
 
   // ---- Publisher marquee (logo + name) ----
-  var PUBS = [['qwen.png','Qwen'],['google.png','Gemma'],['meta.png','Llama'],['openai.svg','GPT‑OSS'],['nvidia.png','Nemotron'],['microsoft.png','Phi'],['ibm.png','Granite'],['mistral.png','Ministral'],['deepseek.png','DeepSeek'],['liquid.png','LFM'],['huggingface.png','SmolLM'],['openbmb.png','MiniCPM'],['xhtoken.png','Spark‑X']];
+  var PUBS = [['qwen.png','Qwen'],['google.png','Gemma'],['meta.png','Llama'],['openai.svg','GPT‑OSS'],['nvidia.png','Nemotron'],['microsoft.png','Phi'],['ibm.png','Granite'],['mistral.png','Ministral'],['deepseek.png','DeepSeek'],['liquid.png','LFM'],['huggingface.png','SmolLM'],['openbmb.png','MiniCPM'],['xhtoken.png','Spark‑X'],['prismml.png','Bonsai']];
   var one = PUBS.map(function (p) { return '<span><span class="ltile"><img src="assets/logos/' + p[0] + '" alt=""></span>' + p[1] + '</span>'; }).join('');
   var track = document.getElementById('publishers');
   track.innerHTML = one + one.replace(/<span>/g, '<span aria-hidden="true">');

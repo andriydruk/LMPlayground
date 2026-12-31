@@ -79,6 +79,11 @@ class ModelInfoProviderLanguageTest {
     }
 
     @Test
+    fun bonsai2KeepsTheLanguagesOfQwen35() {
+        assertEquals(byName("Qwen 3.5 4B").supportedLanguages, byName("Bonsai 2 4B").supportedLanguages)
+    }
+
+    @Test
     fun lfm3OmniAddsEuropeanLanguagesToLfm3() {
         val text = byName("LFM3 1.7B").supportedLanguages.toSet()
         val omni = byName("LFM3 Omni 2B").supportedLanguages.toSet()
