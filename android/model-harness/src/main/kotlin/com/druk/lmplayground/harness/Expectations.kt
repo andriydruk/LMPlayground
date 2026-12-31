@@ -67,6 +67,13 @@ object Expectations {
             caps(tools = R, thinking = R, noThinking = R, vision = R, toolsWithThinking = R, toolsWithVision = O),
             strictEmission = true, maxTokens = 2048),
 
+        // ── PrismML: Bonsai 2 (vision, thinking, tools) ──────────────────
+        ModelExpectation("Ternary-Bonsai-2-4B-Q2_0.gguf",
+            caps(tools = R, thinking = R, noThinking = R, vision = R, toolsWithThinking = R, toolsWithVision = O),
+            strictEmission = true, maxTokens = 2048,
+            notes = "ternary Qwen 3.5 4B. Needs llama.cpp b11556 or later: older builds " +
+                "load it but answer with garbage"),
+
         // ── Google: Gemma 4 QAT (vision, thinking, tools) ────────────────
         ModelExpectation("gemma-4-E2B_q4_0-it.gguf",
             caps(tools = R, thinking = R, noThinking = R, vision = R, toolsWithThinking = R, toolsWithVision = O),
