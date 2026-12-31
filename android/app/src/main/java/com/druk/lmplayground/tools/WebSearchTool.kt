@@ -43,48 +43,58 @@ class WebSearchTool(private val linkStore: WebLinkStore? = null) : Tool {
                 .get()
                 .build()
 
-            val response = client.newCall(request).execute()
-            val html = response.body?.string() ?: return errorJson("Empty response")
-
-            val doc = Jsoup.parse(html)
-            val results = JSONArray()
-
-            for (element in doc.select(".result.results_links")) {
-                if (results.length() >= maxResults) break
-                val titleEl = element.selectFirst(".result__title a") ?: continue
-                val snippetEl = element.selectFirst(".result__snippet")
-                val title = titleEl.text().trim()
-                val href = titleEl.attr("href")
-                val snippet = snippetEl?.text()?.trim() ?: ""
-
-                // DuckDuckGo wraps URLs in a redirect — extract the actual URL
-                val actualUrl = extractDdgUrl(href)
-                if (title.isEmpty() || actualUrl.isEmpty()) continue
-
-                val obj = JSONObject()
-                obj.put("title", title)
-                if (linkStore != null) {
-                    // Hand the model a compact reference instead of the full
-                    // URL to save context tokens; web_fetch resolves it back.
-                    obj.put("ref", linkStore.reference(actualUrl))
-                } else {
-                    obj.put("url", actualUrl)
-                }
-                obj.put("snippet", snippet)
-                results.put(obj)
-            }
-
-            if (results.length() == 0) {
-                """{"results":[],"query":"$query","message":"No results found"}"""
-            } else {
-                val wrapper = JSONObject()
-                wrapper.put("results", results)
-                wrapper.put("query", query)
-                wrapper.toString()
+            client.newCall(request).execute().use { response ->
+                parseResponse(response.code, response.body.string(), query, maxResults)
             }
         } catch (e: Exception) {
             errorJson(e.message ?: "Search failed")
         }
+    }
+
+    /** Turns DuckDuckGo's reply into the JSON handed to the model. */
+    internal fun parseResponse(code: Int, html: String, query: String, maxResults: Int): String {
+        val doc = Jsoup.parse(html)
+        val results = JSONArray()
+
+        for (element in doc.select(".result.results_links")) {
+            if (results.length() >= maxResults) break
+            val titleEl = element.selectFirst(".result__title a") ?: continue
+            val snippetEl = element.selectFirst(".result__snippet")
+            val title = titleEl.text().trim()
+            val href = titleEl.attr("href")
+            val snippet = snippetEl?.text()?.trim() ?: ""
+
+            // DuckDuckGo wraps URLs in a redirect — extract the actual URL
+            val actualUrl = extractDdgUrl(href)
+            if (title.isEmpty() || actualUrl.isEmpty()) continue
+
+            val obj = JSONObject()
+            obj.put("title", title)
+            if (linkStore != null) {
+                // Hand the model a compact reference instead of the full
+                // URL to save context tokens; web_fetch resolves it back.
+                obj.put("ref", linkStore.reference(actualUrl))
+            } else {
+                obj.put("url", actualUrl)
+            }
+            obj.put("snippet", snippet)
+            results.put(obj)
+        }
+
+        if (results.length() == 0) {
+            // An empty list would tell the model that nothing exists on the
+            // topic, so say when the search did not run at all.
+            if (code == HTTP_CHALLENGE || doc.selectFirst("#challenge-form") != null) {
+                return errorJson(BLOCKED_MESSAGE)
+            }
+            if (code !in 200..299) return errorJson("Search failed: HTTP $code")
+        }
+
+        val wrapper = JSONObject()
+        wrapper.put("results", results)
+        wrapper.put("query", query)
+        if (results.length() == 0) wrapper.put("message", "No results found")
+        return wrapper.toString()
     }
 
     private fun extractDdgUrl(href: String): String {
@@ -104,6 +114,13 @@ class WebSearchTool(private val linkStore: WebLinkStore? = null) : Tool {
     }
 
     companion object {
+        /** DuckDuckGo answers 202 when it wants a human to solve a challenge. */
+        private const val HTTP_CHALLENGE = 202
+
+        internal const val BLOCKED_MESSAGE =
+            "The search engine blocked this search as automated traffic, so it did not run. " +
+                "This does not mean there are no results. Web search may work again later."
+
         private const val USER_AGENT = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
     }
 }
