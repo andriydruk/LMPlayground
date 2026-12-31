@@ -90,7 +90,7 @@ final class ChatScrollUITests: XCTestCase {
 
     private func toggleLowestThinking(in app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
         let top = app.navigationBars.firstMatch.frame.maxY
-        let bottom = app.buttons["messageField"].frame.minY
+        let bottom = input(in: app).frame.minY
         // The headers are all alike, and more rows load as one opens: go by
         // where the header is.
         let query = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Thought for'"))
@@ -116,6 +116,12 @@ final class ChatScrollUITests: XCTestCase {
         XCTAssertNotNil(header(), "closing moved the chat: \(place) → \(found)", file: file, line: line)
     }
 
+    /// The resting input: it offers the models until one is loaded.
+    private func input(in app: XCUIApplication) -> XCUIElement {
+        let field = app.buttons["messageField"]
+        return field.exists ? field : app.buttons["modelPickerButton"]
+    }
+
     private var step = 0
 
     /// Saves the screen when SCREENSHOT_DIR is set (TEST_RUNNER_SCREENSHOT_DIR
@@ -134,7 +140,7 @@ final class ChatScrollUITests: XCTestCase {
         // By its middle: on iOS 26 XCUITest sometimes can't find the row's
         // activation point although it's on screen.
         row.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
-        // The drawer closes: the button over the pushed-aside chat goes.
+        // The drawer closes: the button over the blurred chat goes.
         let closed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"),
                                                object: app.buttons["Close"])
         XCTAssertEqual(XCTWaiter().wait(for: [closed], timeout: 5), .completed, "the drawer stayed open")
@@ -148,7 +154,7 @@ final class ChatScrollUITests: XCTestCase {
         // Between the navigation bar and the input (isHittable is false for
         // the text of a reply).
         let top = app.navigationBars.firstMatch.frame.maxY
-        let bottom = app.buttons["messageField"].frame.minY
+        let bottom = input(in: app).frame.minY
         // Just above the input, with only the reply's actions in between.
         func shown() -> Bool {
             end.frame.minY >= top && end.frame.maxY <= bottom && bottom - end.frame.maxY < 120

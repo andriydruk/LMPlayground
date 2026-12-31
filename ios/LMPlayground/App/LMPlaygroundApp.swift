@@ -68,6 +68,7 @@ final class AppServices {
         conversation = ConversationModel(store: chatStore, runtime: runtime, models: store,
                                          downloads: downloads, rag: rag)
         dictation = DictationController(downloads: downloads)
+        if AppSettings.firstScreen == .lastChat { conversation.openLastSession() }
         downloads.onFinished = { [store] _ in store.refresh() }
         // Speech recognition and embedding models live in RAM (or close to
         // it): give them back under pressure.

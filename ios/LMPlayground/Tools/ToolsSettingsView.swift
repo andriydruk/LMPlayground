@@ -5,7 +5,7 @@ enum ToolInfo {
     static func title(_ name: String) -> LocalizedStringKey {
         switch name {
         case "web_search": "Web search"
-        case "web_fetch": "Read web pages"
+        case "web_fetch": "Fetch web page"
         case "run_javascript": "Run JavaScript"
         default: LocalizedStringKey(name)
         }
