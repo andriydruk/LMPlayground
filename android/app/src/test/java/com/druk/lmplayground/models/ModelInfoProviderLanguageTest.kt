@@ -71,6 +71,13 @@ class ModelInfoProviderLanguageTest {
     }
 
     @Test
+    fun miniTranslatorAddsUkrainianRussianAndRomanianToMiniCpm5() {
+        val langs = byName("MiniTranslator 2B").supportedLanguages.toSet()
+        assertEquals(22, langs.size)
+        assertTrue(langs.containsAll(setOf("en", "zh", "uk", "ru", "ro")))
+    }
+
+    @Test
     fun lfm25Vl3bSharesTheLargeTextModelsLanguages() {
         assertEquals(
             byName("LFM2.5 2.6B").supportedLanguages.toSet(),
