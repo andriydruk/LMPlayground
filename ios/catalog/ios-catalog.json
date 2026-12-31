@@ -325,6 +325,14 @@
         "tokensPerSecond": 14.5,
         "device": "iPhone 16 Pro"
       }
+    },
+    "Ternary-Bonsai-2-4B-Q2_0.gguf": {
+      "status": "verified",
+      "measured": {
+        "footprintMB": 765,
+        "tokensPerSecond": 31.0,
+        "device": "iPhone 16 Pro"
+      }
     }
   }
 }

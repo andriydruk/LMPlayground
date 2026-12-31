@@ -136,6 +136,19 @@ object ModelInfoProvider {
             mmprojFilename = "mmproj-Qwen_Qwen3.5-4B-f16.gguf",
             mmprojUri = Uri.parse("https://huggingface.co/bartowski/Qwen_Qwen3.5-4B-GGUF/resolve/main/mmproj-Qwen_Qwen3.5-4B-f16.gguf")
         ),
+        // Qwen 3.5 4B with ternary weights. Q2_0 is the only packing upstream
+        // llama.cpp runs (b11556+); PQ2_0 and PTQ1_0 need PrismML's fork.
+        ModelInfo(
+            name = "Bonsai 2 4B",
+            filename = "Ternary-Bonsai-2-4B-Q2_0.gguf",
+            remoteUri = Uri.parse("https://huggingface.co/prism-ml/Ternary-Bonsai-2-4B-gguf/resolve/main/Ternary-Bonsai-2-4B-Q2_0.gguf"),
+            releaseDate = LocalDate.parse("2026-10-15"),
+            description = "PrismML \u00B7 Compact vision model \u00B7 1.21Gb + 367Mb mmproj",
+            logoRes = R.drawable.logo_prismml,
+            supportedLanguages = MULTILINGUAL_BROAD,
+            mmprojFilename = "Ternary-Bonsai-2-4B-mmproj-Q8_0.gguf",
+            mmprojUri = Uri.parse("https://huggingface.co/prism-ml/Ternary-Bonsai-2-4B-gguf/resolve/main/Ternary-Bonsai-2-4B-mmproj-Q8_0.gguf")
+        ),
         ModelInfo(
             name = "Gemma 3 1B",
             filename = "gemma-3-1b-it-Q4_K_M.gguf",
@@ -628,6 +641,7 @@ object ModelInfoProvider {
         "Qwen_Qwen3.5-0.8B-IQ4_XS.gguf",
         "Qwen_Qwen3.5-2B-IQ4_XS.gguf",
         "Qwen_Qwen3.5-4B-IQ4_XS.gguf",
+        "Ternary-Bonsai-2-4B-Q2_0.gguf",
         "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
         "LFM2.5-350M-Q4_K_M.gguf",
         "LFM2.5-1.2B-Instruct-Q4_K_M.gguf",
@@ -672,6 +686,7 @@ object ModelInfoProvider {
         "Qwen_Qwen3.5-0.8B-IQ4_XS.gguf",
         "Qwen_Qwen3.5-2B-IQ4_XS.gguf",
         "Qwen_Qwen3.5-4B-IQ4_XS.gguf",
+        "Ternary-Bonsai-2-4B-Q2_0.gguf",
         "DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf",
         "DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf",
         "LFM2.5-350M-Q4_K_M.gguf",
@@ -728,6 +743,7 @@ object ModelInfoProvider {
         "Qwen_Qwen3.5-0.8B-IQ4_XS.gguf" to ThinkingMode.OPTIONAL,
         "Qwen_Qwen3.5-2B-IQ4_XS.gguf" to ThinkingMode.OPTIONAL,
         "Qwen_Qwen3.5-4B-IQ4_XS.gguf" to ThinkingMode.OPTIONAL,
+        "Ternary-Bonsai-2-4B-Q2_0.gguf" to ThinkingMode.OPTIONAL,
         "gemma-4-E2B_q4_0-it.gguf" to ThinkingMode.OPTIONAL,
         "gemma-4-E4B_q4_0-it.gguf" to ThinkingMode.OPTIONAL,
         "HuggingFaceTB_SmolLM3-3B-Q4_K_M.gguf" to ThinkingMode.OPTIONAL,

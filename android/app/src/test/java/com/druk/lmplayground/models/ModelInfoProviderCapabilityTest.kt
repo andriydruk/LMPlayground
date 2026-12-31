@@ -105,6 +105,14 @@ class ModelInfoProviderCapabilityTest {
     }
 
     @Test
+    fun bonsai2IsAVisionModelWithToolsAndAThinkingToggle() {
+        val model = byName("Bonsai 2 4B")
+        assertTrue(model.isVision)
+        assertTrue(model.supportsTools)
+        assertEquals(ThinkingMode.OPTIONAL, model.thinkingMode)
+    }
+
+    @Test
     fun hybridReasoningModelsHonourTheThinkingToggle() {
         listOf("Spark-X2.6 4B", "LFM3 1.7B").forEach { name ->
             assertEquals(name, ThinkingMode.OPTIONAL, byName(name).thinkingMode)

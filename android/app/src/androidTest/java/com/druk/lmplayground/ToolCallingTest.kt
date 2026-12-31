@@ -873,6 +873,10 @@ class ToolCallingTest {
         val result = tool.execute("""{"query":"OpenAI"}""")
         Log.d(TAG, "WebSearch result: ${result.take(500)}")
         val json = org.json.JSONObject(result)
+        assumeTrue(
+            "DuckDuckGo blocked this machine",
+            json.optString("error") != WebSearchTool.BLOCKED_MESSAGE,
+        )
         assertFalse("Should not have error", json.has("error"))
         val results = json.getJSONArray("results")
         assertTrue("Should have at least 1 result", results.length() > 0)
