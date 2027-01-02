@@ -39,6 +39,7 @@ struct RootView: View {
                 }
             }
         }
+        .cellularDownloadPrompt()
         .sheet(isPresented: $showSettings) {
             SettingsView()
         }

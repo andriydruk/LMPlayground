@@ -99,6 +99,7 @@ struct ModelLibraryView: View {
             }
         }
         .navigationTitle("Models")
+        .cellularDownloadPrompt()
         .scrollDismissesKeyboard(.immediately)
         .safeAreaBar(edge: .bottom) { ModelSearchBar(query: $query, filters: $filters) }
         .refreshable { store.refresh() }
@@ -254,15 +255,42 @@ struct DownloadProgressView: View {
                 ProgressView(value: progress.fraction)
                     .animation(.linear(duration: 1), value: progress.fraction)
                     .padding(.vertical, 4)
-                HStack {
-                    Text(progress.sizeText)
-                    Spacer(minLength: 8)
-                    Text(progress.paceText)
+                if let wait = downloads.networkWait {
+                    networkWaitStatus(wait).font(.caption)
+                } else {
+                    HStack {
+                        Text(progress.sizeText)
+                        Spacer(minLength: 8)
+                        Text(progress.paceText)
+                    }
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
                 }
-                .font(.caption.monospacedDigit())
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
             }
+        }
+    }
+
+    /// A list gives a Label's icon a wide column, so lay it out here.
+    private func waitLabel(_ text: LocalizedStringKey, icon: String) -> some View {
+        HStack(spacing: 4) {
+            Image(systemName: icon).accessibilityHidden(true)
+            Text(text)
+        }
+        .foregroundStyle(.secondary)
+    }
+
+    @ViewBuilder
+    private func networkWaitStatus(_ wait: DownloadManager.NetworkWait) -> some View {
+        switch wait {
+        case .wifi:
+            VStack(alignment: .leading, spacing: 2) {
+                waitLabel("Waiting for Wi‑Fi", icon: "wifi")
+                Button("Use Cellular Data") { downloads.allowsCellular = true }
+                    .buttonStyle(.borderless)
+            }
+        case .connection:
+            waitLabel("Waiting for a network connection", icon: "wifi.slash")
         }
     }
 }
@@ -459,5 +487,32 @@ struct StorageCard: View {
         if let url = URL(string: "shareddocuments://\(path)") {
             UIApplication.shared.open(url)
         }
+    }
+}
+
+extension View {
+    /// Offers cellular data when a download starts away from Wi‑Fi, instead
+    /// of leaving it to wait silently.
+    func cellularDownloadPrompt() -> some View {
+        modifier(CellularDownloadPrompt())
+    }
+}
+
+private struct CellularDownloadPrompt: ViewModifier {
+    @Environment(DownloadManager.self) private var downloads
+    @State private var id = UUID()
+
+    func body(content: Content) -> some View {
+        content
+            .onAppear { downloads.promptHosts.append(id) }
+            .onDisappear { downloads.promptHosts.removeAll { $0 == id } }
+            .alert("Download over cellular?", isPresented: Binding(
+                get: { downloads.cellularPrompt && downloads.promptHosts.last == id },
+                set: { if !$0 { downloads.cellularPrompt = false } })) {
+                Button("Use Cellular Data") { downloads.allowsCellular = true }
+                Button("Wait for Wi‑Fi", role: .cancel) {}
+            } message: {
+                Text("You're not on Wi‑Fi. Models are several gigabytes, so downloads wait for Wi‑Fi unless you allow cellular data.")
+            }
     }
 }
