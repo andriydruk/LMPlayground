@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The sidebar of the iPhone, and of the iPhone Duo folded and upright: behind
+/// The sidebar of the iPhone, and of the folded iPhone Duo: behind
 /// the menu button, over a chat that stays where it is (Android:
 /// SidebarOverlay). Opening, the chat blurs heavily and goes
 /// dark under a tint, quickly, and the sidebar's rows fade in with a short

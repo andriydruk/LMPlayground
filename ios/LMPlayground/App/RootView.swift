@@ -1,10 +1,9 @@
 import SwiftUI
 
 /// Sessions sidebar and the conversation. On the iPhone, and on the iPhone Duo
-/// folded and upright, the sidebar is a drawer behind the menu button; on the
-/// iPad both show. So they do on the iPhone Duo wherever it is wide enough:
-/// bent like a book, the two split at the fold, half and half; otherwise the
-/// sidebar is narrower than the chat.
+/// folded, the sidebar is a drawer behind the menu button; on the iPad and the
+/// open iPhone Duo both show. Bent like a book, the two split at the fold,
+/// half and half; otherwise the sidebar is narrower than the chat.
 struct RootView: View {
     @Environment(ModelRuntime.self) private var runtime
     @State private var showCrash = false
@@ -101,13 +100,13 @@ extension RootView {
                height: splitFrame.size.height + splitFrame.insets.top + splitFrame.insets.bottom)
     }
 
-    /// The sidebar's width beside the chat on the iPhone Duo. Open on its side
+    /// The sidebar's width beside the chat on the open iPhone Duo. On its side
     /// and bent, it is half the window, less the safe area on its leading
     /// side, so the sidebar ends where the screen folds; otherwise up to a
-    /// phone's width, and less where the chat needs the room. Nil where the
-    /// window is a phone's width (folded and upright), and without a hinge.
+    /// phone's width, and less where the chat needs the room. Nil folded, in
+    /// a window of a phone's width, and without a hinge.
     private var duoSidebarWidth: CGFloat? {
-        guard hinge != .none, windowSize.width >= 600 else { return nil }
+        guard hinge == .partiallyOpen || hinge == .fullyOpen, windowSize.width >= 600 else { return nil }
         if hinge == .partiallyOpen, windowSize.width > windowSize.height {
             return (windowSize.width / 2 - splitFrame.insets.leading).rounded()
         }
@@ -115,7 +114,7 @@ extension RootView {
     }
 }
 
-/// The chats beside the chat on the iPhone Duo, split at the fold while the
+/// The chats beside the chat on the open iPhone Duo, split at the fold while the
 /// hinge is bent and narrowing as it opens flat, in one movement. The sidebar
 /// split view won't keep a half-width sidebar beside the chat, nor animate its
 /// width, so this lays them out itself. The sidebar's top trailing button
