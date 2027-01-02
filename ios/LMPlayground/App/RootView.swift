@@ -1,7 +1,9 @@
 import SwiftUI
 
-/// Sessions sidebar and the conversation. On iPhone the sidebar is a drawer
-/// behind the menu button; on iPad both show.
+/// Sessions sidebar and the conversation. On the iPhone, and on the iPhone Duo
+/// folded, the sidebar is a drawer behind the menu button; on the iPad and the
+/// open iPhone Duo both show. Bent like a book, the two split at the fold,
+/// half and half; otherwise the sidebar is narrower than the chat.
 struct RootView: View {
     @Environment(ModelRuntime.self) private var runtime
     @State private var showCrash = false
@@ -10,6 +12,15 @@ struct RootView: View {
     @State private var drawerOpen = false
     @State private var debugScreen: DebugScreen?
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @State private var hinge = HingePosture.none
+    @State private var splitFrame = SplitFrame()
+
+    /// The chat area's size and the safe area around it, which together span
+    /// the window.
+    private struct SplitFrame: Equatable {
+        var size: CGSize = .zero
+        var insets = EdgeInsets()
+    }
 
     /// Launched for an automated Engine Lab run (`-labAutorun` / `-labDownload`).
     private static let labLaunch = UserDefaults.standard.bool(forKey: "labAutorun")
@@ -22,21 +33,35 @@ struct RootView: View {
             } else if Self.labLaunch {
                 NavigationStack { EngineLabView() }
             } else {
-                if sizeClass == .compact {
-                    SideDrawer(isOpen: $drawerOpen) {
-                        SessionsView(style: .drawer, showSettings: $showSettings, onModels: { showLibrary = true },
-                                     onOpen: { withAnimation(.snappy(duration: 0.3)) { drawerOpen = false } })
-                    } content: {
-                        ChatScreen(isCovered: drawerOpen || showSettings || showLibrary)
-                            .environment(\.openSidebar, OpenSidebarAction { withAnimation(.snappy(duration: 0.3)) { drawerOpen = true } })
-                    }
-                } else {
-                    NavigationSplitView {
-                        SessionsView(showSettings: $showSettings, onModels: { showLibrary = true })
-                    } detail: {
-                        ChatScreen(isCovered: showSettings || showLibrary)
+                ZStack {
+                    if let width = duoSidebarWidth {
+                        FoldSplit(sidebarWidth: width) {
+                            SessionsView(showSettings: $showSettings, onModels: { showLibrary = true })
+                        } content: {
+                            ChatScreen(isCovered: showSettings || showLibrary)
+                        }
+                    } else if sizeClass == .compact {
+                        SideDrawer(isOpen: $drawerOpen) {
+                            SessionsView(style: .drawer, showSettings: $showSettings, onModels: { showLibrary = true },
+                                         onOpen: { withAnimation(.snappy(duration: 0.3)) { drawerOpen = false } })
+                        } content: {
+                            ChatScreen(isCovered: drawerOpen || showSettings || showLibrary)
+                                .environment(\.openSidebar, OpenSidebarAction { withAnimation(.snappy(duration: 0.3)) { drawerOpen = true } })
+                        }
+                    } else {
+                        NavigationSplitView {
+                            SessionsView(showSettings: $showSettings, onModels: { showLibrary = true })
+                                // About a phone's width: the rest goes to the chat.
+                                .navigationSplitViewColumnWidth(min: 280, ideal: 320, max: 400)
+                        } detail: {
+                            ChatScreen(isCovered: showSettings || showLibrary)
+                        }
                     }
                 }
+                .onGeometryChange(for: SplitFrame.self) { proxy in
+                    SplitFrame(size: proxy.size, insets: proxy.safeAreaInsets)
+                } action: { splitFrame = $0 }
+                .background(HingeReader(posture: $hinge))
             }
         }
         .cellularDownloadPrompt()
@@ -66,6 +91,68 @@ struct RootView: View {
                 Text("\(crash.filename) stopped the app while loading (\(crash.step)). It won't be loaded automatically.")
             }
         }
+    }
+}
+
+extension RootView {
+    /// The window: the chat area and the safe area around it.
+    private var windowSize: CGSize {
+        CGSize(width: splitFrame.size.width + splitFrame.insets.leading + splitFrame.insets.trailing,
+               height: splitFrame.size.height + splitFrame.insets.top + splitFrame.insets.bottom)
+    }
+
+    /// The sidebar's width beside the chat on the open iPhone Duo. On its side
+    /// and bent, it is half the window, less the safe area on its leading
+    /// side, so the sidebar ends where the screen folds; otherwise up to a
+    /// phone's width, and less where the chat needs the room. Nil folded, in
+    /// a window of a phone's width, and without a hinge.
+    private var duoSidebarWidth: CGFloat? {
+        guard hinge == .partiallyOpen || hinge == .fullyOpen, windowSize.width >= 600 else { return nil }
+        if hinge == .partiallyOpen, windowSize.width > windowSize.height {
+            return (windowSize.width / 2 - splitFrame.insets.leading).rounded()
+        }
+        return min((splitFrame.size.width * 0.42).rounded(), 320)
+    }
+}
+
+/// The chats beside the chat on the open iPhone Duo, split at the fold while the
+/// hinge is bent and narrowing as it opens flat, in one movement. The sidebar
+/// split view won't keep a half-width sidebar beside the chat, nor animate its
+/// width, so this lays them out itself. The sidebar's top trailing button
+/// hides it and a button in the chat's bar brings it back, as in the split
+/// view.
+private struct FoldSplit<Sidebar: View, Content: View>: View {
+    let sidebarWidth: CGFloat
+    @ViewBuilder var sidebar: Sidebar
+    @ViewBuilder var content: Content
+    @State private var sidebarShown = true
+
+    var body: some View {
+        HStack(spacing: 0) {
+            if sidebarShown {
+                NavigationStack {
+                    sidebar
+                        .navigationBarTitleDisplayMode(.inline)
+                        .toolbar {
+                            ToolbarItem(placement: .topBarTrailing) {
+                                Button("Close", systemImage: "sidebar.leading") { setShown(false) }
+                            }
+                        }
+                }
+                .frame(width: sidebarWidth)
+                .transition(.move(edge: .leading))
+                Divider()
+                    .ignoresSafeArea()
+            }
+            content
+                .environment(\.openSidebar, sidebarShown ? nil
+                    : OpenSidebarAction(systemImage: "sidebar.leading") { setShown(true) })
+        }
+        .animation(.snappy(duration: 0.35), value: sidebarWidth)
+    }
+
+    private func setShown(_ shown: Bool) {
+        withAnimation(.snappy(duration: 0.3)) { sidebarShown = shown }
     }
 }
 

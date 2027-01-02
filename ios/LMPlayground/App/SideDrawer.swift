@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// The iPhone sidebar, behind the menu button, over a chat that stays where
-/// it is (Android: SidebarOverlay). Opening, the chat blurs heavily and goes
+/// The sidebar of the iPhone, and of the folded iPhone Duo: behind
+/// the menu button, over a chat that stays where it is (Android:
+/// SidebarOverlay). Opening, the chat blurs heavily and goes
 /// dark under a tint, quickly, and the sidebar's rows fade in with a short
 /// slide from the leading edge. Closing, the rows fade out first and the chat
 /// then comes back into focus. It follows the finger from the leading edge,
@@ -38,11 +39,14 @@ struct SideDrawer<Sidebar: View, Content: View>: View {
                     .overlay {
                         if veil > 0 || isOpen {
                             Veil()
+                                // Before the padding, which the frame after it
+                                // leaves out: the folded iPhone Duo's bar
+                                // buttons are there and would take the taps.
+                                .contentShape(.rect)
                                 // Out to the screen's edges on a phone on its side.
                                 .padding(.leading, -geometry.safeAreaInsets.leading)
                                 .padding(.trailing, -geometry.safeAreaInsets.trailing)
                                 .opacity(veil)
-                                .contentShape(.rect)
                                 .onTapGesture { isOpen = false }
                                 .accessibilityLabel("Close")
                                 .accessibilityAddTraits(.isButton)
@@ -142,9 +146,11 @@ private struct Veil: View {
     }
 }
 
-/// Opens the drawer from inside the chat; nil where the sidebar is always
-/// shown (iPad).
+/// Opens the sidebar from inside the chat; nil where it is already shown, or
+/// where the split view has a button of its own (iPad).
 struct OpenSidebarAction {
+    /// The button's symbol; nil for the drawer's menu icon.
+    var systemImage: String?
     let action: () -> Void
     func callAsFunction() { action() }
 }

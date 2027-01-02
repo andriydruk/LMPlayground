@@ -21,10 +21,13 @@ struct SessionsView: View {
     @State private var newTitle = ""
     /// The floating buttons', which grows with the text size.
     @State private var buttonsHeight: CGFloat = 60
+    /// The safe area at the drawer's trailing side.
+    @State private var trailingInset: CGFloat = 0
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     var body: some View {
         VStack(spacing: 0) {
-            actions
+            if style == .drawer { actions }
             list
         }
         // In the drawer the rows stop short of the trailing edge: the chat
@@ -32,6 +35,18 @@ struct SessionsView: View {
         .frame(maxWidth: style == .drawer ? 340 : .infinity)
         .padding(.trailing, style == .drawer ? 64 : 0)
         .frame(maxWidth: .infinity, alignment: .leading)
+        .toolbar {
+            // Beside the chat, on the line of the button that hides the
+            // sidebar.
+            if style == .sidebar {
+                ToolbarItem(placement: .topBarLeading) {
+                    // In a stack: the bar shows the icon alone for a bare button.
+                    HStack(spacing: 0) { modelsButton }
+                        .fixedSize()
+                }
+                .sharedBackgroundVisibility(.hidden)
+            }
+        }
         // Floating over the end of the list, which scrolls under them.
         .overlay(alignment: .bottom) { bottomButtons }
         .alert("Rename chat", isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } })) {
@@ -49,12 +64,16 @@ struct SessionsView: View {
         }
     }
 
-    /// The model library, above the chats.
+    /// The model library, above the chats in the drawer.
     private var actions: some View {
+        modelsButton
+            .padding(.horizontal, 10)
+            .padding(.top, 16)
+    }
+
+    private var modelsButton: some View {
         SidebarAction(title: "Models", systemImage: "square.grid.2x2", action: onModels)
             .accessibilityIdentifier("sidebarModels")
-            .padding(.horizontal, 10)
-        .padding(.top, style == .drawer ? 16 : 4)
     }
 
     private var list: some View {
@@ -136,7 +155,8 @@ struct SessionsView: View {
         }
     }
 
-    /// New chat, in the accent colour, and Settings, floating at the bottom.
+    /// New chat, in the accent colour, and Settings, floating at the bottom:
+    /// as tall as the message field beside them and on its line (see InputBar).
     private var bottomButtons: some View {
         HStack {
             Button {
@@ -146,7 +166,7 @@ struct SessionsView: View {
                 Label("New chat", systemImage: "square.and.pencil")
                     .font(.headline)
                     .padding(.horizontal, 4)
-                    .frame(minHeight: 34)
+                    .frame(minHeight: 38)
             }
             .buttonStyle(.glassProminent)
             .tint(Color(red: 0.1, green: 0.55, blue: 1))
@@ -157,17 +177,28 @@ struct SessionsView: View {
             } label: {
                 Image(systemName: "gearshape")
                     .font(.title3)
-                    .frame(minWidth: 36, minHeight: 36)
+                    .frame(minWidth: 38, minHeight: 38)
             }
             .buttonStyle(.glass)
             .buttonBorderShape(.circle)
             .keyboardShortcut(",", modifiers: .command)
             .accessibilityLabel("Settings")
             .accessibilityIdentifier("settingsButton")
+            .offset(x: settingsOffset)
         }
-        .padding(.horizontal, 14)
-        .padding(.bottom, 10)
+        .padding(.horizontal, 12)
+        .padding(.bottom, 8)
         .onGeometryChange(for: CGFloat.self, of: \.size.height) { buttonsHeight = $0 }
+        .onGeometryChange(for: CGFloat.self, of: \.safeAreaInsets.trailing) { trailingInset = $0 }
+    }
+
+    /// Moves Settings into the folded iPhone Duo's side column, in line with
+    /// the system's buttons there, whose middle is 48 points from the edge.
+    /// Not with the phone on its side: the camera can be at the bottom there.
+    private var settingsOffset: CGFloat {
+        guard style == .drawer, verticalSizeClass == .regular, trailingInset > 0 else { return 0 }
+        // From the 12 points of padding and half the button's 52.
+        return trailingInset + 12 + 26 - 48
     }
 
     private func delete(_ chat: ChatSession) {

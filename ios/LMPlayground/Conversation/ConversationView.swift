@@ -49,6 +49,11 @@ struct ChatScreen: View {
 }
 
 struct ConversationView: View {
+    /// The widest the messages and the input get: on a wide screen (the
+    /// open iPhone Duo, an iPad) they stay a centered column, so lines
+    /// don't run the whole width.
+    static let readableWidth: CGFloat = 768
+
     @Environment(ConversationModel.self) private var model
     @Environment(DictationController.self) private var dictation
     @Environment(ModelRuntime.self) private var runtime
@@ -95,6 +100,7 @@ struct ConversationView: View {
                 InputBar(showParams: $showParams, onPickModel: openPicker,
                          opensOnLoad: !isCovered && !renaming && editing == nil)
             }
+            .frame(maxWidth: Self.readableWidth)
         }
         .navigationTitle(model.session?.title ?? String(localized: "New chat"))
         .navigationBarTitleDisplayMode(.inline)
@@ -104,7 +110,11 @@ struct ConversationView: View {
             if let openSidebar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button { openSidebar() } label: {
-                        Image(uiImage: MenuIcon.image)
+                        if let symbol = openSidebar.systemImage {
+                            Image(systemName: symbol)
+                        } else {
+                            Image(uiImage: MenuIcon.image)
+                        }
                     }
                     .accessibilityLabel("Open navigation drawer")
                     .accessibilityIdentifier("menuButton")
@@ -311,6 +321,7 @@ private struct MessageList<Row: View>: View {
         var fromEnd: CGFloat
         var contentHeight: CGFloat
         var visibleHeight: CGFloat
+        var visibleWidth: CGFloat
     }
 
     var body: some View {
@@ -326,6 +337,8 @@ private struct MessageList<Row: View>: View {
             }
             .scrollTargetLayout()
             .padding()
+            .frame(maxWidth: ConversationView.readableWidth)
+            .frame(maxWidth: .infinity)
             // At the end, the chat keeps the last message in place, so a
             // section opening in it would push the text above it up.
             .environment(\.holdScroll, HoldScrollAction { [tracking] in
@@ -396,7 +409,8 @@ private struct MessageList<Row: View>: View {
         let top = geometry.contentOffset.y + geometry.contentInsets.top
         let visibleEnd = top + geometry.containerSize.height
         return Extent(top: top, fromEnd: geometry.contentSize.height - visibleEnd,
-                      contentHeight: geometry.contentSize.height, visibleHeight: geometry.containerSize.height)
+                      contentHeight: geometry.contentSize.height, visibleHeight: geometry.containerSize.height,
+                      visibleWidth: geometry.containerSize.width)
     }
 
     private func scrolled(from old: Extent, to new: Extent) {
@@ -405,9 +419,12 @@ private struct MessageList<Row: View>: View {
             tracking.following = new.fromEnd <= Self.endSlack
             if new.top < Self.pageMargin && shown < model.messages.count { shown += Self.page }
         }
-        // At the end, it stays there as the reply streams in and as the
-        // keyboard or a taller input takes room.
+        // At the end, it stays there as the reply streams in, as the
+        // keyboard or a taller input takes room, and as the chat gets wider
+        // or narrower (the sidebar shown or hidden, the Duo folded or
+        // opened), which rewraps every message.
         let resized = new.visibleHeight != old.visibleHeight
+            || new.visibleWidth != old.visibleWidth
             || (model.isGenerating && new.contentHeight != old.contentHeight)
         if resized && tracking.following && !touching, let last = model.messages.last?.id {
             position.scrollTo(id: last, anchor: .bottom)
