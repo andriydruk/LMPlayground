@@ -21,6 +21,9 @@ struct SessionsView: View {
     @State private var newTitle = ""
     /// The floating buttons', which grows with the text size.
     @State private var buttonsHeight: CGFloat = 60
+    /// The safe area at the drawer's trailing side.
+    @State private var trailingInset: CGFloat = 0
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     var body: some View {
         VStack(spacing: 0) {
@@ -181,10 +184,21 @@ struct SessionsView: View {
             .keyboardShortcut(",", modifiers: .command)
             .accessibilityLabel("Settings")
             .accessibilityIdentifier("settingsButton")
+            .offset(x: settingsOffset)
         }
         .padding(.horizontal, 12)
         .padding(.bottom, 8)
         .onGeometryChange(for: CGFloat.self, of: \.size.height) { buttonsHeight = $0 }
+        .onGeometryChange(for: CGFloat.self, of: \.safeAreaInsets.trailing) { trailingInset = $0 }
+    }
+
+    /// Moves Settings into the folded iPhone Duo's side column, in line with
+    /// the system's buttons there, whose middle is 48 points from the edge.
+    /// Not with the phone on its side: the camera can be at the bottom there.
+    private var settingsOffset: CGFloat {
+        guard style == .drawer, verticalSizeClass == .regular, trailingInset > 0 else { return 0 }
+        // From the 12 points of padding and half the button's 52.
+        return trailingInset + 12 + 26 - 48
     }
 
     private func delete(_ chat: ChatSession) {
