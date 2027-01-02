@@ -181,11 +181,11 @@ class ModelRuntime(
         withContext(Dispatchers.Default) {
             listener.onLoadProgress(0f)
             listener.onModelResolved(model)
-            listener.onLoadStatus("Loading...")
+            listener.onLoadStatus("0%")
 
             val fileHandle = storageRepository.openModelFile(model.filename)
             if (fileHandle == null) {
-                listener.onLoadStatus("Cannot open file")
+                listener.onLoadStatus(app.getString(R.string.model_load_failed_status))
                 return@withContext
             }
 
@@ -245,7 +245,6 @@ class ModelRuntime(
                 // real filesystem path, so we copy the mmproj GGUF to a
                 // temp file in app-private storage before handing it off.
                 if (model.mmprojFilename != null) {
-                    listener.onLoadStatus("Loading vision...")
                     val mmprojTempFile = File(app.cacheDir, "mmproj_temp.gguf")
                     val copied = storageRepository.copyModelToFile(
                         model.mmprojFilename, mmprojTempFile
@@ -296,7 +295,8 @@ class ModelRuntime(
                 listener.onSystemPromptReset()
                 val llamaSession = createSessionWithParams(llamaModel, params, "")
                 if (llamaSession == null) {
-                    listener.onLoadStatus("Failed to create session")
+                    listener.onLoadProgress(0f)
+                    listener.onLoadStatus(app.getString(R.string.model_load_failed_status))
                     llamaModel.unloadModel()
                     return@withContext
                 }

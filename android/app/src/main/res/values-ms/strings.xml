@@ -11,7 +11,7 @@
     <string name="menu_home">Utama</string>
     <string name="menu_gallery">Galeri</string>
     <string name="menu_slideshow">Tayangan slaid</string>
-    <string name="conversations">Perbualan</string>
+    <string name="conversations">Sembang</string>
     <string name="profile">Profil</string>
     <string name="jumpBottom">Lompat ke bawah</string>
     <string name="send">Hantar</string>
@@ -46,6 +46,7 @@
     <string name="not_available_subtitle">Ambil minuman dan semak semula kemudian!</string>
     <string name="attached_image">Imej yang dilampirkan</string>
     <string name="search">Cari</string>
+    <string name="no_results">Tiada hasil</string>
     <string name="info">Maklumat</string>
     <string name="more_options">Lagi pilihan</string>
     <string name="touch_and_hold_to_record">Sentuh dan tahan untuk merakam</string>
@@ -117,7 +118,7 @@
     <string name="faq_q13">Adakah alat web menghantar data saya dalam talian?</string>
     <string name="faq_a13">Hanya apabila anda mendayakannya. Carian web menghantar pertanyaan model ke DuckDuckGo, dan Ambil halaman web memuat turun halaman yang model pilih untuk dibuka \u2014 permintaan tersebut pergi ke tapak web itu sendiri, bukan kepada pembangun. Jalankan JavaScript kekal sepenuhnya pada peranti anda tanpa akses internet. Dengan setiap alat dimatikan (lalai), tiada apa-apa meninggalkan peranti anda. Lihat Dasar Privasi untuk butiran.</string>
     <string name="faq_q14">Adakah aplikasi akan memberitahu saya apabila respons sedia?</string>
-    <string name="faq_a14">Ya. Semasa aplikasi berada di latar belakang, satu pemberitahuan menjejaki status model \u2014 dimuatkan, menjana, kemudian respons sedia \u2014 dan membenarkan anda menyalin atau berkongsi balasan. Anda juga boleh mendayakan bunyi siap yang pendek di Tetapan \u2192 Bunyi dan Haptik. Muat turun model memaparkan pemberitahuan kemajuannya sendiri dengan kelajuan dan anggaran masa.</string>
+    <string name="faq_a14">Ya. Semasa aplikasi berada di latar belakang, satu pemberitahuan menjejaki status model — dimuatkan, menjana, kemudian respons sedia — dan membenarkan anda menyalin atau berkongsi balasan. Anda juga boleh mendayakan bunyi siap yang pendek di Tetapan → Umum → Mainkan bunyi apabila penjanaan selesai. Muat turun model memaparkan pemberitahuan kemajuannya sendiri dengan kelajuan dan anggaran masa.</string>
     <string name="faq_q15">Adakah imlak suara menghantar suara saya ke mana-mana?</string>
     <string name="faq_a15">Tidak. Ketik mikrofon dalam ruang mesej dan bercakap — model pengecaman pertuturan menukar perkataan anda kepada teks pada telefon semasa anda bercakap, dalam 35 bahasa. Audio tidak pernah disimpan atau dihantar ke mana-mana, jadi imlak berfungsi sepenuhnya di luar talian. Model (718 MB) dimuat turun sekali, kali pertama anda menggunakan mikrofon.</string>
 
@@ -128,12 +129,10 @@
     <string name="download_model">Muat Turun</string>
     <string name="storage_used_models">Model: %s</string>
     <string name="storage_available">%s tersedia</string>
-    <string name="downloads_folder">Folder muat turun</string>
-    <string name="custom_folder">Folder tersuai</string>
     <string name="delete_model_confirm">Padam %s?</string>
     <string name="delete_model_message">Ini akan mengalih keluar fail model secara kekal.</string>
     <string name="downloaded_models">Dimuat turun</string>
-    <string name="available_models">Tersedia untuk Dimuat Turun</string>
+    <string name="available_models">Tersedia untuk dimuat turun</string>
     <string name="no_downloaded_models">Tiada model dimuat turun lagi</string>
     <string name="browse_more_models">Layari Model</string>
     <string name="cancel">Batal</string>
@@ -165,7 +164,7 @@
     <string name="migration_progress">Menyalin %1$d daripada %2$d</string>
 
     <!-- System prompts -->
-    <string name="system_prompts">Gesaan Sistem</string>
+    <string name="system_prompts">Gesaan sistem</string>
     <string name="system_prompts_subtitle">Arahan boleh guna semula untuk mana-mana model</string>
     <string name="system_prompts_empty">Belum ada gesaan sistem. Ketik + untuk menambah.</string>
     <string name="system_prompt_new">Gesaan sistem baharu</string>
@@ -179,15 +178,15 @@
     <string name="clear">Kosongkan</string>
 
     <!-- General UI -->
-    <string name="select_model">Pilih Model</string>
-    <string name="new_conversation">Perbualan Baharu</string>
+    <string name="select_model">Pilih model</string>
+    <string name="new_conversation">Sembang baharu</string>
     <string name="close">Tutup</string>
     <string name="pinned_label">Disematkan</string>
     <string name="unpin">Nyahsemat</string>
     <string name="pin">Sematkan</string>
     <string name="rename">Namakan semula</string>
     <string name="delete">Padam</string>
-    <string name="rename_conversation">Namakan Semula Perbualan</string>
+    <string name="rename_conversation">Namakan semula sembang</string>
     <string name="previously_used_model">Sebelum ini digunakan: %s</string>
 
     <!-- Storage -->
@@ -201,15 +200,15 @@
     <!-- Generation Parameters -->
     <string name="generation_parameters">Parameter Penjanaan</string>
     <string name="reset">Tetap semula</string>
-    <string name="context_size">Saiz Konteks</string>
-    <string name="will_reset_conversation">Akan menetapkan semula perbualan</string>
-    <string name="thinking_budget">Bajet Pemikiran</string>
+    <string name="context_size">Saiz konteks</string>
+    <string name="will_reset_conversation">Akan menetapkan semula sembang</string>
+    <string name="thinking_budget">Bajet pemikiran</string>
     <string name="tokens_value">%d token</string>
     <string name="temperature">Suhu</string>
     <string name="top_p" translatable="false">Top-P</string>
     <string name="top_k" translatable="false">Top-K</string>
     <string name="min_p" translatable="false">Min-P</string>
-    <string name="repetition_penalty">Penalti Pengulangan</string>
+    <string name="repetition_penalty">Penalti pengulangan</string>
     <string name="advanced">Lanjutan</string>
     <string name="collapse">Runtuhkan</string>
     <string name="expand">Kembangkan</string>
@@ -264,9 +263,6 @@
     <string name="screenshot_vision_sub">model anda juga boleh melihatnya</string>
     <string name="screenshot_vision_question">Haiwan apakah dalam foto ini?</string>
     <string name="screenshot_vision_response">Seekor **bebiri** dengan bulu putih krim yang tebal dan kerinting, sedang menunduk meragut di lereng bukit yang hijau subur. Langit mendung dan padang ragut berbatu menggambarkan suasana tanah tinggi yang nyaman.</string>
-    <string name="whats_new_vision">Penglihatan \u2014 hantar foto dan bersembang mengenainya</string>
-    <string name="whats_new_vision_detail">Pilih imej daripada galeri anda atau tangkap satu</string>
-    <string name="whats_new_vision_models">Berfungsi dengan Gemma, Qwen &amp; Ministral</string>
 
     <!-- Model categories -->
     <string name="model_category_lightweight">Model sembang ringan</string>
@@ -279,14 +275,9 @@
     <string name="model_category_enterprise">Model sembang perusahaan</string>
 
     <!-- What\'s New -->
-    <string name="whats_new">Apa yang Baharu</string>
-    <string name="whats_new_item_1">Model Gemma 4 baharu (E2B, E4B)</string>
-    <string name="whats_new_item_2">Parameter penjanaan setiap model</string>
-    <string name="whats_new_item_3">Kawalan bajet pemikiran</string>
 
     <string name="supports_your_language">Menyokong bahasa anda</string>
     <string name="other_models">Model lain</string>
-    <string name="language">Bahasa</string>
     <string name="language_system_default">Lalai sistem</string>
 
     <!-- Inference engine service notification (foreground service while a
@@ -298,9 +289,9 @@
     <string name="inference_notification_loaded_title">Model dimuatkan</string>
     <string name="inference_engine_crashed">Alamak — sesuatu telah berlaku.\nSila muatkan semula model.</string>
     <string name="message_too_large">Mesej bersaiz %1$d KB, melebihi had %2$d KB. Cuba hantar mesej yang lebih pendek.</string>
-    <string name="replay_history_too_large">Sejarah perbualan terlalu besar untuk dimuatkan semula ke dalam model ini. Mulakan sembang baharu untuk meneruskan.</string>
+    <string name="replay_history_too_large">Sejarah sembang terlalu besar untuk dimuatkan semula ke dalam model ini. Mulakan sembang baharu untuk meneruskan.</string>
     <string name="system_prompt_too_large">Prom sistem bersaiz %1$d KB, melebihi had %2$d KB. Cuba prom yang lebih pendek.</string>
-    <string name="history_message_too_large">Mesej tersimpan dalam perbualan ini terlalu besar untuk dimuatkan semula. Mulakan sembang baharu untuk meneruskan.</string>
+    <string name="history_message_too_large">Mesej tersimpan dalam sembang ini terlalu besar untuk dimuatkan semula. Mulakan sembang baharu untuk meneruskan.</string>
     <string name="model_load_failed_status">Tidak dapat memuatkan model</string>
     <string name="model_load_failed_title">Tidak dapat memuatkan model</string>
     <string name="model_load_failed_message">Tidak dapat memuatkan %1$s. Fail mungkin rosak, atau ia menggunakan seni bina yang belum disokong oleh versi aplikasi ini. Cuba model lain, atau kemas kini aplikasi.</string>
@@ -312,10 +303,6 @@
     <string name="cd_supports_tools">Menyokong alat</string>
     <string name="folder_picker_unavailable">Tiada aplikasi tersedia untuk memilih folder. Pasang atau dayakan aplikasi Fail / Dokumen sistem.</string>
     <string name="storage_fallback_used">Pemilih folder tidak tersedia — storan aplikasi akan digunakan untuk model.</string>
-    <string name="haptic_on_generation_title">Maklum balas haptik semasa penjanaan</string>
-    <string name="haptic_on_generation_desc">Getaran halus apabila setiap bahagian respons dialirkan masuk.</string>
-    <string name="sound_and_haptic">Bunyi dan Haptik</string>
-    <string name="sound_and_haptic_subtitle">Bunyi siap dan haptik menaip</string>
     <string name="sound_on_completion_title">Mainkan bunyi apabila penjanaan selesai</string>
     <string name="sound_on_completion_desc">Memainkan bunyi pendek apabila model selesai memberi respons semasa aplikasi berada di latar belakang.</string>
     <string name="response_copied">Disalin ke papan keratan</string>
@@ -323,7 +310,6 @@
     <string name="inference_notification_generating_title">Menjana respons…</string>
     <string name="inference_notification_ready_title">Respons sedia</string>
     <string name="inference_notification_tokens_line">%1$s · %2$s</string>
-    <string name="set_up_tools">Sediakan alat</string>
     <string name="tools">Alat</string>
     <string name="tools_subtitle">Biar model yang berkemampuan mengambil tindakan</string>
     <string name="tools_section_intro">Alat membolehkan model yang berkemampuan mengambil tindakan semasa membalas, seperti mencari di web atau melakukan pengiraan. Setiap alat dimatikan secara lalai — hidupkan hanya yang anda mahu. Alat hanya berfungsi dengan model yang menyokongnya (cari lencana tukul).</string>
@@ -340,8 +326,6 @@
     <string name="tool_run_javascript_title">Jalankan JavaScript</string>
     <string name="tool_run_javascript_desc">Menjalankan JavaScript dalam kotak pasir selamat untuk matematik, tarikh dan pemprosesan teks. Tiada akses internet atau fail.</string>
     <string name="tool_run_javascript_example">\"What is (2 + 3) × 4, and what weekday is Jan 1 2027?\"</string>
-    <string name="whats_new_tools">Carian web, ambil halaman dan jalankan JavaScript</string>
-    <string name="whats_new_cache">Balasan lebih pantas dengan gesaan &amp; alat yang dicache</string>
     <plurals name="inference_notification_tokens">
         <item quantity="other">%d token</item>
     </plurals>
@@ -383,12 +367,6 @@
     <string name="tools_unsupported">Model ini tidak menyokong alat</string>
     <string name="vision_module_available">Tambah sokongan imej · Muat turun</string>
     <string name="vision_module_downloading">Memuat turun sokongan imej — sedia pada kali seterusnya anda memuatkan model ini</string>
-    <string name="whats_new_documents">Dokumen — tanya soalan tentang fail anda</string>
-    <string name="whats_new_documents_detail">Lampirkan PDF, fail Word, e-buku dan banyak lagi</string>
-    <string name="whats_new_documents_search">Carian pada peranti menemui petikan yang betul</string>
-    <string name="whats_new_voice">Suara — ketik mikrofon dan bercakap</string>
-    <string name="whats_new_voice_detail">Perkataan anda muncul semasa anda bercakap</string>
-    <string name="whats_new_voice_languages">Berfungsi di luar talian dalam 35 bahasa</string>
     <string name="dictation_start">Mulakan imlak</string>
     <string name="dictation_stop">Hentikan imlak</string>
     <string name="dictation_permission_denied">Benarkan akses mikrofon untuk mengimlak.</string>
@@ -404,4 +382,30 @@
     <string name="branch_title">%1$s (cabang)</string>
     <string name="branch_title_numbered">%1$s (cabang %2$d)</string>
     <string name="branch_created">Meneruskan dalam sembang baharu</string>
+
+    <!-- General settings -->
+    <string name="general">Umum</string>
+    <string name="general_subtitle">Penampilan, bahasa dan haptik</string>
+    <string name="first_screen">Skrin pertama</string>
+    <string name="last_opened_chat">Sembang terakhir dibuka</string>
+    <string name="appearance">Penampilan</string>
+    <string name="appearance_system">Sistem</string>
+    <string name="appearance_light">Cerah</string>
+    <string name="appearance_dark">Gelap</string>
+    <string name="app_language">Bahasa apl</string>
+    <string name="haptic_feedback">Maklum balas haptik</string>
+    <string name="greeting_morning">Selamat pagi</string>
+    <string name="greeting_afternoon">Selamat petang</string>
+    <string name="greeting_evening">Selamat malam</string>
+    <string name="greeting_mind_today">Apa yang anda fikirkan hari ini?</string>
+    <string name="greeting_mind_tonight">Apa yang anda fikirkan malam ini?</string>
+    <string name="greeting_help">Apa yang boleh saya bantu?</string>
+    <string name="greeting_start">Kita mula dari mana?</string>
+    <string name="greeting_ask">Tanya saya apa sahaja</string>
+    <string name="greeting_working">Apa yang sedang anda usahakan?</string>
+    <string name="greeting_idea">Ada idea untuk diterokai?</string>
+    <string name="attach">Lampirkan</string>
+    <string name="remove_image">Alih keluar imej</string>
+    <string name="thinking_on">Pemikiran dihidupkan</string>
+    <string name="thinking_off">Pemikiran dimatikan</string>
 </resources>

@@ -54,10 +54,10 @@ struct GenerationParamsSheet: View {
                 }
 
                 Section {
-                    Button("Reset to defaults") { params = GenerationParams() }
+                    Button("Reset") { params = GenerationParams() }
                 }
             }
-            .navigationTitle("Chat settings")
+            .navigationTitle("Generation Parameters")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }

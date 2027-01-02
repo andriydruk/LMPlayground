@@ -4,6 +4,45 @@ import SwiftUI
 enum AppSettings {
     static let hapticsKey = "hapticsOnGeneration"
     static let gpuKey = "useGPU"
+    static let firstScreenKey = "firstScreen"
+    static let lastSessionKey = "lastSessionId"
+    static let appearanceKey = "appearance"
+
+    /// What the app opens on.
+    enum FirstScreen: String {
+        case newChat, lastChat
+    }
+
+    enum Appearance: String {
+        case system, light, dark
+
+        var style: UIUserInterfaceStyle {
+            switch self {
+            case .system: .unspecified
+            case .light: .light
+            case .dark: .dark
+            }
+        }
+    }
+
+    static var firstScreen: FirstScreen {
+        UserDefaults.standard.string(forKey: firstScreenKey).flatMap(FirstScreen.init) ?? .newChat
+    }
+
+    /// The chat that was open last, for `FirstScreen.lastChat`.
+    static var lastSessionId: String? {
+        get { UserDefaults.standard.string(forKey: lastSessionKey) }
+        set { UserDefaults.standard.set(newValue, forKey: lastSessionKey) }
+    }
+
+    /// Set on the windows rather than with `preferredColorScheme`, so open
+    /// sheets follow and "System" takes effect at once.
+    @MainActor static func applyAppearance() {
+        let appearance = UserDefaults.standard.string(forKey: appearanceKey).flatMap(Appearance.init) ?? .system
+        for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+            for window in scene.windows { window.overrideUserInterfaceStyle = appearance.style }
+        }
+    }
 
     /// A light tick as the reply streams in. On by default, as on Android.
     static var hapticsOnGeneration: Bool {
@@ -20,12 +59,19 @@ enum AppSettings {
 /// Settings (Android: SettingsScreen).
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.openURL) private var openURL
-    @AppStorage(AppSettings.hapticsKey) private var haptics = true
 
     var body: some View {
         NavigationStack {
             List {
+                Section {
+                    NavigationLink {
+                        GeneralSettingsView()
+                    } label: {
+                        SettingsRow(title: "General", subtitle: Text("Appearance, language and haptics"),
+                                    systemImage: "gearshape")
+                    }
+                }
+
                 Section {
                     NavigationLink {
                         ModelLibraryView()
@@ -45,26 +91,12 @@ struct SettingsView: View {
                         SettingsRow(title: "Tools", subtitle: Text("Let capable models take actions"),
                                     systemImage: "wrench.and.screwdriver")
                     }
-                }
-
-                Section {
-                    Toggle(isOn: $haptics) {
-                        SettingsRow(title: "Haptic feedback on generation",
-                                    subtitle: Text("A gentle tick as each part of the response streams in."),
-                                    systemImage: "iphone.radiowaves.left.and.right")
-                    }
                     NavigationLink {
                         AdvancedSettingsView()
                     } label: {
                         SettingsRow(title: "Advanced", subtitle: Text("Memory and performance options"),
                                     systemImage: "slider.horizontal.3")
                     }
-                    Button {
-                        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
-                    } label: {
-                        SettingsRow(title: "Language", subtitle: Text(verbatim: currentLanguage), systemImage: "globe")
-                    }
-                    .foregroundStyle(.primary)
                 }
 
                 Section {
@@ -100,13 +132,6 @@ struct SettingsView: View {
         }
     }
 
-    /// The app's language, chosen per app in iOS Settings.
-    private var currentLanguage: String {
-        let code = Bundle.main.preferredLocalizations.first ?? "en"
-        let locale = Locale(identifier: code)
-        return locale.localizedString(forIdentifier: code)?.localizedCapitalized ?? code
-    }
-
     static var version: String {
         let info = Bundle.main.infoDictionary
         let short = info?["CFBundleShortVersionString"] as? String ?? "?"
@@ -128,7 +153,69 @@ private struct SettingsRow: View {
             }
         } icon: {
             Image(systemName: systemImage)
+                // Said outright: a row that is a button would colour it as text.
+                .foregroundStyle(.tint)
         }
+    }
+}
+
+/// Settings → General (Android: GeneralScreen).
+struct GeneralSettingsView: View {
+    @Environment(\.openURL) private var openURL
+    @AppStorage(AppSettings.hapticsKey) private var haptics = true
+    @AppStorage(AppSettings.firstScreenKey) private var firstScreen = AppSettings.FirstScreen.newChat
+    @AppStorage(AppSettings.appearanceKey) private var appearance = AppSettings.Appearance.system
+
+    var body: some View {
+        Form {
+            Section("First screen") {
+                Picker("First screen", selection: $firstScreen) {
+                    SettingsRow(title: "New chat", subtitle: nil, systemImage: "square.and.pencil")
+                        .tag(AppSettings.FirstScreen.newChat)
+                    SettingsRow(title: "Last opened chat", subtitle: nil, systemImage: "clock.arrow.circlepath")
+                        .tag(AppSettings.FirstScreen.lastChat)
+                }
+                .pickerStyle(.inline)
+                .labelsHidden()
+            }
+            Section("Appearance") {
+                Picker("Appearance", selection: $appearance) {
+                    SettingsRow(title: "System", subtitle: nil, systemImage: "circle.lefthalf.filled")
+                        .tag(AppSettings.Appearance.system)
+                    SettingsRow(title: "Light", subtitle: nil, systemImage: "sun.max")
+                        .tag(AppSettings.Appearance.light)
+                    SettingsRow(title: "Dark", subtitle: nil, systemImage: "moon")
+                        .tag(AppSettings.Appearance.dark)
+                }
+                .pickerStyle(.inline)
+                .labelsHidden()
+            }
+            Section {
+                Button {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                } label: {
+                    LabeledContent {
+                        Text(verbatim: currentLanguage).foregroundStyle(Color.secondary)
+                    } label: {
+                        SettingsRow(title: "App language", subtitle: nil, systemImage: "globe")
+                    }
+                }
+                .foregroundStyle(.primary)
+                Toggle(isOn: $haptics) {
+                    SettingsRow(title: "Haptic feedback", subtitle: nil,
+                                systemImage: "iphone.radiowaves.left.and.right")
+                }
+            }
+        }
+        .navigationTitle("General")
+        .onChange(of: appearance) { AppSettings.applyAppearance() }
+    }
+
+    /// The app's language, chosen per app in iOS Settings.
+    private var currentLanguage: String {
+        let code = Bundle.main.preferredLocalizations.first ?? "en"
+        let locale = Locale(identifier: code)
+        return locale.localizedString(forIdentifier: code)?.localizedCapitalized ?? code
     }
 }
 
@@ -223,7 +310,7 @@ struct FAQView: View {
         ("Does voice dictation send my voice anywhere?",
          "No. Tap the microphone in the chat input and speak — a speech-recognition model turns your words into text on your device as you talk, in 35 languages. The audio is never saved or sent anywhere, so dictation works fully offline. The model (718 MB) downloads once, the first time you use the microphone."),
         ("Can I ask questions about a document?",
-         "Yes. Tap + in the chat input and choose Document to attach a PDF, Word, EPUB, HTML, Markdown or text file. The app indexes it on your device with a small embedding model (downloaded once) and gives the model the most relevant passages with each question."),
+         "Yes. Tap + in the chat input and choose “Attach document” to add a PDF, Word, EPUB, HTML, Markdown or text file. The app indexes it on your device with a small embedding model (downloaded once) and gives the model the most relevant passages with each question."),
     ]
 
     var body: some View {

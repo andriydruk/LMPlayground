@@ -55,7 +55,7 @@ private struct PromptEditor: View {
         NavigationStack {
             TextEditor(text: $text)
                 .padding()
-                .navigationTitle(initial.isEmpty ? "New prompt" : "Edit prompt")
+                .navigationTitle(initial.isEmpty ? "New system prompt" : "Edit system prompt")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }

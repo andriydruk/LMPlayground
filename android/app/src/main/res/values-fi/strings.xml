@@ -46,6 +46,7 @@
     <string name="not_available_subtitle">Ota juoma ja palaa myöhemmin!</string>
     <string name="attached_image">Liitetty kuva</string>
     <string name="search">Haku</string>
+    <string name="no_results">Ei tuloksia</string>
     <string name="info">Tiedot</string>
     <string name="more_options">Lisää vaihtoehtoja</string>
     <string name="touch_and_hold_to_record">Paina pitkään nauhoittaaksesi</string>
@@ -118,7 +119,7 @@
     <string name="faq_q13">Lähettävätkö verkkotyökalut tietojani verkkoon?</string>
     <string name="faq_a13">Vain kun otat ne käyttöön. Verkkohaku lähettää mallin kyselyn DuckDuckGoon, ja Nouda verkkosivu lataa sivut, jotka malli päättää avata – nämä pyynnöt menevät verkkosivustoille itselleen, ei kehittäjälle. Suorita JavaScript pysyy kokonaan laitteellasi ilman internetyhteyttä. Kun kaikki työkalut ovat pois päältä (oletus), mitään ei lähde laitteeltasi. Katso lisätietoja tietosuojakäytännöstä.</string>
     <string name="faq_q14">Ilmoittaako sovellus minulle, kun vastaus on valmis?</string>
-    <string name="faq_a14">Kyllä. Kun sovellus on taustalla, ilmoitus seuraa mallin tilaa – ladattu, generoi, sitten vastaus valmis – ja antaa sinun kopioida tai jakaa vastauksen. Voit myös ottaa käyttöön lyhyen valmistumisäänen kohdassa Asetukset → Ääni ja värinä. Mallien lataukset näyttävät oman edistymisilmoituksensa nopeuden ja arvioidun jäljellä olevan ajan kanssa.</string>
+    <string name="faq_a14">Kyllä. Kun sovellus on taustalla, ilmoitus seuraa mallin tilaa – ladattu, generoi, sitten vastaus valmis – ja antaa sinun kopioida tai jakaa vastauksen. Voit myös ottaa käyttöön lyhyen valmistumisäänen kohdassa Asetukset → Yleiset → Soita ääni, kun generointi valmistuu. Mallien lataukset näyttävät oman edistymisilmoituksensa nopeuden ja arvioidun jäljellä olevan ajan kanssa.</string>
     <string name="faq_q15">Lähettääkö puhesanelu ääneni jonnekin?</string>
     <string name="faq_a15">Ei. Napauta viestikentän mikrofonia ja puhu – puheentunnistusmalli muuttaa sanasi tekstiksi puhelimessasi puhuessasi, 35 kielellä. Ääntä ei koskaan tallenneta eikä lähetetä minnekään, joten sanelu toimii täysin offline-tilassa. Malli (718 Mt) ladataan kerran, kun käytät mikrofonia ensimmäisen kerran.</string>
 
@@ -129,8 +130,6 @@
     <string name="download_model">Lataa</string>
     <string name="storage_used_models">Mallit: %s</string>
     <string name="storage_available">%s saatavilla</string>
-    <string name="downloads_folder">Latauskansio</string>
-    <string name="custom_folder">Mukautettu kansio</string>
     <string name="delete_model_confirm">Poista %s?</string>
     <string name="delete_model_message">Tämä poistaa mallitiedoston pysyvästi.</string>
     <string name="downloaded_models">Ladattu</string>
@@ -275,17 +274,9 @@
     <string name="model_category_enterprise">Yrityksen chat-malli</string>
 
     <!-- What\'s New -->
-    <string name="whats_new">Uutta</string>
-    <string name="whats_new_vision">Näkö — lähetä valokuva ja keskustele siitä</string>
-    <string name="whats_new_vision_detail">Valitse kuva galleriasta tai ota uusi</string>
-    <string name="whats_new_vision_models">Toimii Gemma, Qwen &amp; Ministral -mallien kanssa</string>
-    <string name="whats_new_item_1">Uudet Gemma 4 -mallit (E2B, E4B)</string>
-    <string name="whats_new_item_2">Mallikohtaiset generointiparametrit</string>
-    <string name="whats_new_item_3">Ajattelubudjetin hallinta</string>
 
     <string name="supports_your_language">Tukee kieltäsi</string>
     <string name="other_models">Muut mallit</string>
-    <string name="language">Kieli</string>
     <string name="language_system_default">Järjestelmän oletus</string>
     <!-- Inference engine service notification (foreground service while a
          model is loaded so the OS does not evict the :llama process). -->
@@ -309,8 +300,6 @@
     <string name="cd_supports_tools">Tukee työkaluja</string>
     <string name="folder_picker_unavailable">Ei sovellusta kansion valitsemiseen. Asenna tai ota käyttöön järjestelmän Tiedostot / Dokumentit -sovellus.</string>
     <string name="storage_fallback_used">Kansion valitsin ei ole käytettävissä — malleille käytetään sovelluksen tallennustilaa.</string>
-    <string name="haptic_on_generation_desc">Kevyt naps, kun jokainen vastauksen osa saapuu.</string>
-    <string name="haptic_on_generation_title">Värinäpalaute generoinnin aikana</string>
     <string name="inference_engine_unavailable">Päättelymoottori ei ole juuri nyt käytettävissä. Yritä hetken kuluttua uudelleen.</string>
     <string name="inference_notification_generating_title">Luodaan vastausta…</string>
     <string name="inference_notification_ready_title">Vastaus valmis</string>
@@ -320,9 +309,6 @@
     </plurals>
     <string name="inference_notification_tokens_line">%1$s · %2$s</string>
     <string name="response_copied">Kopioitu leikepöydälle</string>
-    <string name="set_up_tools">Määritä työkalut</string>
-    <string name="sound_and_haptic">Ääni ja värinä</string>
-    <string name="sound_and_haptic_subtitle">Valmistumisääni ja kirjoitusvärinä</string>
     <string name="sound_on_completion_desc">Soittaa lyhyen merkkiäänen, kun malli saa vastauksen valmiiksi sovelluksen ollessa taustalla.</string>
     <string name="sound_on_completion_title">Soita ääni, kun generointi valmistuu</string>
     <string name="tool_call_input">Syöte</string>
@@ -341,8 +327,6 @@
     <string name="tools_params_sheet_subtitle">Malli voi kutsua näitä vastauksen aikana</string>
     <string name="tools_section_intro">Työkalujen avulla kyvykkäät mallit voivat tehdä toimintoja vastauksen aikana, kuten hakea verkosta tai suorittaa laskutoimituksen. Jokainen työkalu on oletuksena pois päältä — ota käyttöön vain haluamasi. Työkalut toimivat vain niitä tukevien mallien kanssa (etsi vasaramerkkiä).</string>
     <string name="tools_subtitle">Anna kyvykkäiden mallien tehdä toimintoja</string>
-    <string name="whats_new_cache">Nopeammat vastaukset välimuistiin tallennetuilla kehotteilla &amp; työkaluilla</string>
-    <string name="whats_new_tools">Verkkohaku, sivun nouto ja JavaScriptin suoritus</string>
     <string name="attach_document">Liitä asiakirja</string>
     <string name="attached_document">Liitetty asiakirja</string>
     <string name="camera_unavailable">Kameraa ei ole käytettävissä</string>
@@ -381,12 +365,6 @@
     <string name="tools_unsupported">Tämä malli ei tue työkaluja</string>
     <string name="vision_module_available">Lisää kuvatuki · Lataa</string>
     <string name="vision_module_downloading">Ladataan kuvatukea – valmis, kun lataat tämän mallin seuraavan kerran</string>
-    <string name="whats_new_documents">Asiakirjat – kysy kysymyksiä tiedostoistasi</string>
-    <string name="whats_new_documents_detail">Liitä PDF-tiedostoja, Word-tiedostoja, e-kirjoja ja muuta</string>
-    <string name="whats_new_documents_search">Laitteella tehtävä haku löytää oikeat kohdat</string>
-    <string name="whats_new_voice">Puhe – napauta mikrofonia ja puhu</string>
-    <string name="whats_new_voice_detail">Sanasi ilmestyvät puhuessasi</string>
-    <string name="whats_new_voice_languages">Toimii offline-tilassa 35 kielellä</string>
     <string name="dictation_start">Aloita sanelu</string>
     <string name="dictation_stop">Lopeta sanelu</string>
     <string name="dictation_permission_denied">Salli mikrofonin käyttö sanelua varten.</string>
@@ -402,4 +380,30 @@
     <string name="branch_title">%1$s (haara)</string>
     <string name="branch_title_numbered">%1$s (haara %2$d)</string>
     <string name="branch_created">Jatketaan uudessa keskustelussa</string>
+
+    <!-- General settings -->
+    <string name="general">Yleiset</string>
+    <string name="general_subtitle">Ulkoasu, kieli ja värinä</string>
+    <string name="first_screen">Aloitusnäyttö</string>
+    <string name="last_opened_chat">Viimeksi avattu keskustelu</string>
+    <string name="appearance">Ulkoasu</string>
+    <string name="appearance_system">Järjestelmä</string>
+    <string name="appearance_light">Vaalea</string>
+    <string name="appearance_dark">Tumma</string>
+    <string name="app_language">Sovelluksen kieli</string>
+    <string name="haptic_feedback">Värinäpalaute</string>
+    <string name="greeting_morning">Hyvää huomenta</string>
+    <string name="greeting_afternoon">Hyvää iltapäivää</string>
+    <string name="greeting_evening">Hyvää iltaa</string>
+    <string name="greeting_mind_today">Mitä sinulla on mielessä tänään?</string>
+    <string name="greeting_mind_tonight">Mitä sinulla on mielessä tänä iltana?</string>
+    <string name="greeting_help">Miten voin auttaa?</string>
+    <string name="greeting_start">Mistä aloitetaan?</string>
+    <string name="greeting_ask">Kysy mitä vain</string>
+    <string name="greeting_working">Minkä parissa työskentelet?</string>
+    <string name="greeting_idea">Onko sinulla idea tutkittavaksi?</string>
+    <string name="attach">Liitä</string>
+    <string name="remove_image">Poista kuva</string>
+    <string name="thinking_on">Ajattelu päällä</string>
+    <string name="thinking_off">Ajattelu pois</string>
 </resources>

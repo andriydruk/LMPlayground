@@ -11,7 +11,7 @@
     <string name="menu_home">Home</string>
     <string name="menu_gallery">Gallery</string>
     <string name="menu_slideshow">Slideshow</string>
-    <string name="conversations">Conversations</string>
+    <string name="conversations">Chats</string>
     <string name="profile">Profile</string>
     <string name="jumpBottom">Jump to bottom</string>
     <string name="send">Send</string>
@@ -49,6 +49,7 @@
     <string name="not_available_subtitle">Grab a beverage and check back later!</string>
     <string name="attached_image">Attached image</string>
     <string name="search">Search</string>
+    <string name="no_results">No results</string>
     <string name="info">Information</string>
     <string name="more_options">More options</string>
     <string name="touch_and_hold_to_record">Touch and hold to record</string>
@@ -121,7 +122,7 @@
     <string name="faq_q13">Do the web tools send my data online?</string>
     <string name="faq_a13">Only when you enable them. Web search sends the model\'s query to DuckDuckGo, and Fetch web page downloads the pages the model chooses to open \u2014 those requests go to the websites themselves, not to the developer. Run JavaScript stays entirely on your device with no internet access. With every tool off (the default), nothing leaves your device. See the Privacy Policy for details.</string>
     <string name="faq_q14">Will the app notify me when a response is ready?</string>
-    <string name="faq_a14">Yes. While the app is in the background, a notification tracks the model\'s status \u2014 loaded, generating, then response ready \u2014 and lets you copy or share the reply. You can also enable a short completion chime in Settings \u2192 Sound and Haptic. Model downloads show their own progress notification with speed and ETA.</string>
+    <string name="faq_a14">Yes. While the app is in the background, a notification tracks the model\'s status — loaded, generating, then response ready — and lets you copy or share the reply. You can also enable a short completion chime in Settings → General → Play sound when generation finishes. Model downloads show their own progress notification with speed and ETA.</string>
     <string name="faq_q15">Does voice dictation send my voice anywhere?</string>
     <string name="faq_a15">No. Tap the microphone in the chat input and speak \u2014 a speech-recognition model turns your words into text on your phone as you talk, in 35 languages. The audio is never saved or sent anywhere, so dictation works fully offline. The model (718 MB) downloads once, the first time you use the microphone.</string>
 
@@ -132,15 +133,12 @@
     <string name="download_model">Download</string>
     <string name="storage_used_models">Models: %s</string>
     <string name="storage_available">%s available</string>
-    <string name="downloads_folder">Downloads folder</string>
-    <string name="custom_folder">Custom folder</string>
     <string name="delete_model_confirm">Delete %s?</string>
     <string name="delete_model_message">This will permanently remove the model file.</string>
     <string name="downloaded_models">Downloaded</string>
-    <string name="available_models">Available to Download</string>
+    <string name="available_models">Available to download</string>
     <string name="supports_your_language">Supports your language</string>
     <string name="other_models">Other models</string>
-    <string name="language">Language</string>
     <string name="language_system_default">System default</string>
     <string name="no_downloaded_models">No models downloaded yet</string>
     <string name="browse_more_models">Browse Models</string>
@@ -170,7 +168,7 @@
     <string name="migration_progress">Copying %1$d of %2$d</string>
 
     <!-- System prompts -->
-    <string name="system_prompts">System Prompts</string>
+    <string name="system_prompts">System prompts</string>
     <string name="system_prompts_subtitle">Reusable instructions for any model</string>
     <string name="system_prompts_empty">No system prompts yet. Tap + to add one.</string>
     <string name="system_prompt_new">New system prompt</string>
@@ -185,15 +183,15 @@
     <string name="clear">Clear</string>
 
     <!-- General UI -->
-    <string name="select_model">Select Model</string>
-    <string name="new_conversation">New Conversation</string>
+    <string name="select_model">Choose a model</string>
+    <string name="new_conversation">New chat</string>
     <string name="close">Close</string>
     <string name="pinned_label">Pinned</string>
     <string name="unpin">Unpin</string>
     <string name="pin">Pin</string>
     <string name="rename">Rename</string>
     <string name="delete">Delete</string>
-    <string name="rename_conversation">Rename Conversation</string>
+    <string name="rename_conversation">Rename chat</string>
     <string name="previously_used_model">Previously used: %s</string>
 
     <!-- Storage -->
@@ -211,15 +209,15 @@
     <string name="tab_params">Params</string>
     <string name="tab_prompt">Prompt</string>
     <string name="reset">Reset</string>
-    <string name="context_size">Context Size</string>
-    <string name="will_reset_conversation">Will reset conversation</string>
-    <string name="thinking_budget">Thinking Budget</string>
+    <string name="context_size">Context size</string>
+    <string name="will_reset_conversation">Will reset the chat</string>
+    <string name="thinking_budget">Thinking budget</string>
     <string name="tokens_value">%d tokens</string>
     <string name="temperature">Temperature</string>
     <string name="top_p" translatable="false">Top-P</string>
     <string name="top_k" translatable="false">Top-K</string>
     <string name="min_p" translatable="false">Min-P</string>
-    <string name="repetition_penalty">Repetition Penalty</string>
+    <string name="repetition_penalty">Repetition penalty</string>
     <string name="advanced">Advanced</string>
     <string name="collapse">Collapse</string>
     <string name="expand">Expand</string>
@@ -289,31 +287,11 @@
     <string name="model_category_enterprise">Enterprise chat model</string>
 
     <!-- What\'s New -->
-    <string name="whats_new">What\'s New</string>
-    <string name="whats_new_voice">Voice — tap the mic and speak</string>
-    <string name="whats_new_voice_detail">Your words appear as you talk</string>
-    <string name="whats_new_voice_languages">Works offline in 35 languages</string>
-    <string name="whats_new_documents">Documents — ask questions about your files</string>
-    <string name="whats_new_documents_detail">Attach PDFs, Word files, ebooks and more</string>
-    <string name="whats_new_documents_search">On-device search finds the right passages</string>
-    <string name="whats_new_vision">Vision — send a photo and chat about it</string>
-    <string name="whats_new_vision_detail">Pick an image from your gallery or snap one</string>
-    <string name="whats_new_vision_models">Works with Gemma, Qwen &amp; Ministral</string>
     <!-- Superseded What\'s New items (kept as translation base; not shown in UI) -->
-    <string name="whats_new_item_1">Tools — capable models can now use:</string>
-    <string name="whats_new_tools">Web search, fetch page, and run JavaScript</string>
-    <string name="whats_new_cache">Faster replies with cached prompts &amp; tools</string>
-    <string name="whats_new_item_2">Now available in 28 languages</string>
-    <string name="whats_new_item_3">Performance improvements</string>
-    <string name="set_up_tools">Set up tools</string>
 
-    <!-- Sound and Haptic -->
-    <string name="sound_and_haptic">Sound and Haptic</string>
-    <string name="sound_and_haptic_subtitle">Completion sound and typing haptics</string>
+    <!-- Completion sound -->
     <string name="sound_on_completion_title">Play sound when generation finishes</string>
     <string name="sound_on_completion_desc">Plays a short chime when the model finishes a response while the app is in the background.</string>
-    <string name="haptic_on_generation_title">Haptic feedback on generation</string>
-    <string name="haptic_on_generation_desc">A gentle tick as each part of the response streams in.</string>
     <string name="advanced_subtitle">Memory and performance options</string>
     <string name="enable_repack_title">Enable repack</string>
     <string name="enable_repack_desc">Repacks model weights into RAM for faster responses. Uses much more memory than loading them memory-mapped. Turn off if a large model runs out of memory while loading.</string>
@@ -378,9 +356,9 @@
     <string name="response_copied">Copied to clipboard</string>
     <string name="inference_engine_crashed">Whoops — something went wrong.\nPlease reload the model.</string>
     <string name="message_too_large">Message is %1$d KB, exceeds the %2$d KB limit. Try sending a shorter message.</string>
-    <string name="replay_history_too_large">Conversation history is too large to reload into this model. Start a new chat to continue.</string>
+    <string name="replay_history_too_large">Chat history is too large to reload into this model. Start a new chat to continue.</string>
     <string name="system_prompt_too_large">System prompt is %1$d KB, exceeds the %2$d KB limit. Try a shorter prompt.</string>
-    <string name="history_message_too_large">A saved message in this conversation is too large to reload. Start a new chat to continue.</string>
+    <string name="history_message_too_large">A saved message in this chat is too large to reload. Start a new chat to continue.</string>
     <string name="inference_engine_unavailable">Inference engine is not available right now. Try again in a moment.</string>
     <string name="model_load_failed_status">Couldn\'t load model</string>
     <string name="model_load_failed_title">Couldn\'t load model</string>
@@ -431,4 +409,31 @@
     <string name="branch_title">%1$s (branch)</string>
     <string name="branch_title_numbered">%1$s (branch %2$d)</string>
     <string name="branch_created">Continuing in a new chat</string>
+
+    <!-- General settings -->
+    <string name="general">General</string>
+    <string name="general_subtitle">Appearance, language and haptics</string>
+    <string name="first_screen">First screen</string>
+    <string name="last_opened_chat">Last opened chat</string>
+    <string name="appearance">Appearance</string>
+    <string name="appearance_system">System</string>
+    <string name="appearance_light">Light</string>
+    <string name="appearance_dark">Dark</string>
+    <string name="app_language">App language</string>
+    <string name="haptic_feedback">Haptic feedback</string>
+    <!-- An empty chat: a greeting by the time of day, and one of these lines under it -->
+    <string name="greeting_morning">Good morning</string>
+    <string name="greeting_afternoon">Good afternoon</string>
+    <string name="greeting_evening">Good evening</string>
+    <string name="greeting_mind_today">What\'s on your mind today?</string>
+    <string name="greeting_mind_tonight">What\'s on your mind tonight?</string>
+    <string name="greeting_help">What can I help you with?</string>
+    <string name="greeting_start">Where should we start?</string>
+    <string name="greeting_ask">Ask me anything</string>
+    <string name="greeting_working">What are you working on?</string>
+    <string name="greeting_idea">Got an idea to explore?</string>
+    <string name="attach">Attach</string>
+    <string name="remove_image">Remove image</string>
+    <string name="thinking_on">Thinking on</string>
+    <string name="thinking_off">Thinking off</string>
 </resources>

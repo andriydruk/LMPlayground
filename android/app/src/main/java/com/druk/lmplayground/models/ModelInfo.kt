@@ -3,6 +3,7 @@ package com.druk.lmplayground.models
 import android.net.Uri
 import androidx.annotation.DrawableRes
 import com.druk.lmplayground.storage.StoragePreferences
+import java.text.Normalizer
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -95,3 +96,21 @@ data class ModelWithStatus(
 private val RELEASE_DATE_FORMATTER = DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.US)
 
 fun ModelInfo.releaseDateLabel(): String = releaseDate?.format(RELEASE_DATE_FORMATTER) ?: ""
+
+/**
+ * Whether a search of the model list finds this model: every word typed has
+ * to appear in its name, description or file name, in any order, ignoring
+ * case and accents. A blank query finds everything.
+ */
+fun ModelInfo.matchesQuery(query: String): Boolean {
+    val fields = listOf(name, description, filename).map(::foldForSearch)
+    return foldForSearch(query).split(WHITESPACE)
+        .filter { it.isNotEmpty() }
+        .all { word -> fields.any { word in it } }
+}
+
+private val WHITESPACE = Regex("\\s+")
+private val COMBINING_MARKS = Regex("\\p{Mn}+")
+
+private fun foldForSearch(text: String): String =
+    Normalizer.normalize(text, Normalizer.Form.NFD).replace(COMBINING_MARKS, "").lowercase(Locale.ROOT)

@@ -41,7 +41,7 @@ class DownloadWorker(
 
         const val TAG_MODEL_DOWNLOAD = "model_download"
 
-        private const val PROGRESS_UPDATE_INTERVAL_MS = 500L
+        private const val PROGRESS_UPDATE_INTERVAL_MS = 1000L
         private const val SPEED_WINDOW_MS = 3000L
         private const val BUFFER_SIZE = 64 * 1024
         // openOutputStream on a local SAF folder hands back a real file
@@ -274,7 +274,7 @@ class DownloadWorker(
                     reportStatus(modelName, progress, "Downloading…", bytesDownloaded, totalBytes, speed, eta)
 
                     // Update the pinned FGS notification directly. Calling
-                    // setForeground() every 500ms re-routes through
+                    // setForeground() every second re-routes through
                     // SystemForegroundService and reopens the overlap window
                     // tracked in WorkManager bug b/432069314 (fixed in 2.10.5
                     // but the cheaper notify() path is the right pattern

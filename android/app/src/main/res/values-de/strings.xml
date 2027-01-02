@@ -7,7 +7,7 @@
     <string name="menu_home">Startseite</string>
     <string name="menu_gallery">Galerie</string>
     <string name="menu_slideshow">Diashow</string>
-    <string name="conversations">Unterhaltungen</string>
+    <string name="conversations">Chats</string>
     <string name="profile">Profil</string>
     <string name="jumpBottom">Nach unten springen</string>
     <string name="send">Senden</string>
@@ -37,6 +37,7 @@
     <string name="not_available_subtitle">Hol dir ein Getränk und schau später wieder vorbei!</string>
     <string name="attached_image">Angehängtes Bild</string>
     <string name="search">Suche</string>
+    <string name="no_results">Keine Ergebnisse</string>
     <string name="info">Informationen</string>
     <string name="more_options">Weitere Optionen</string>
     <string name="touch_and_hold_to_record">Zum Aufnehmen gedrückt halten</string>
@@ -103,7 +104,7 @@
     <string name="faq_q13">Senden die Web-Tools meine Daten ins Internet?</string>
     <string name="faq_a13">Nur wenn Sie sie aktivieren. Die Websuche sendet die Anfrage des Modells an DuckDuckGo, und Webseite abrufen lädt die Seiten herunter, die das Modell öffnen möchte — diese Anfragen gehen an die Websites selbst, nicht an den Entwickler. JavaScript ausführen bleibt vollständig auf Ihrem Gerät ohne Internetzugang. Wenn alle Tools deaktiviert sind (Standard), verlässt nichts Ihr Gerät. Weitere Informationen finden Sie in der Datenschutzrichtlinie.</string>
     <string name="faq_q14">Benachrichtigt mich die App, wenn eine Antwort fertig ist?</string>
-    <string name="faq_a14">Ja. Während die App im Hintergrund läuft, verfolgt eine Benachrichtigung den Status des Modells — geladen, generiert, dann Antwort bereit — und lässt Sie die Antwort kopieren oder teilen. Sie können unter Einstellungen → Ton und Haptik auch einen kurzen Abschlusston aktivieren. Modell-Downloads zeigen eine eigene Fortschrittsbenachrichtigung mit Geschwindigkeit und voraussichtlicher Restzeit an.</string>
+    <string name="faq_a14">Ja. Während die App im Hintergrund läuft, verfolgt eine Benachrichtigung den Status des Modells — geladen, generiert, dann Antwort bereit — und lässt Sie die Antwort kopieren oder teilen. Sie können unter Einstellungen → Allgemein → Ton abspielen, wenn die Generierung abgeschlossen ist auch einen kurzen Abschlusston aktivieren. Modell-Downloads zeigen eine eigene Fortschrittsbenachrichtigung mit Geschwindigkeit und voraussichtlicher Restzeit an.</string>
     <string name="faq_q15">Sendet das Sprachdiktat meine Stimme irgendwohin?</string>
     <string name="faq_a15">Nein. Tippe auf das Mikrofon im Eingabefeld und sprich – ein Spracherkennungsmodell wandelt deine Worte direkt auf deinem Handy in Text um, während du sprichst, in 35 Sprachen. Die Aufnahme wird nie gespeichert oder irgendwohin gesendet, daher funktioniert das Diktat komplett offline. Das Modell (718 MB) wird einmal heruntergeladen, wenn du das Mikrofon zum ersten Mal verwendest.</string>
     <string name="models">Modelle</string>
@@ -112,8 +113,6 @@
     <string name="download_model">Herunterladen</string>
     <string name="storage_used_models">Modelle: %s</string>
     <string name="storage_available">%s verfügbar</string>
-    <string name="downloads_folder">Downloads-Ordner</string>
-    <string name="custom_folder">Benutzerdefinierter Ordner</string>
     <string name="delete_model_confirm">%s löschen?</string>
     <string name="delete_model_message">Die Modelldatei wird dauerhaft entfernt.</string>
     <string name="downloaded_models">Heruntergeladen</string>
@@ -144,14 +143,14 @@
     <string name="migrating_models">Modelle werden migriert</string>
     <string name="migration_progress">Kopiere %1$d von %2$d</string>
     <string name="select_model">Modell auswählen</string>
-    <string name="new_conversation">Neue Unterhaltung</string>
+    <string name="new_conversation">Neuer Chat</string>
     <string name="close">Schließen</string>
     <string name="pinned_label">Angepinnt</string>
     <string name="unpin">Lösen</string>
     <string name="pin">Anheften</string>
     <string name="rename">Umbenennen</string>
     <string name="delete">Löschen</string>
-    <string name="rename_conversation">Unterhaltung umbenennen</string>
+    <string name="rename_conversation">Chat umbenennen</string>
     <string name="previously_used_model">Zuvor verwendet: %s</string>
     <string name="choose_storage_folder">Speicherordner auswählen</string>
     <string name="choose_storage_folder_message">Bitte wählen Sie einen Ordner, in dem Modelle gespeichert werden. Dies ist erforderlich, um die App zu nutzen.</string>
@@ -160,7 +159,7 @@
     <string name="generation_parameters">Generierungsparameter</string>
     <string name="reset">Zurücksetzen</string>
     <string name="context_size">Kontextgröße</string>
-    <string name="will_reset_conversation">Unterhaltung wird zurückgesetzt</string>
+    <string name="will_reset_conversation">Chat wird zurückgesetzt</string>
     <string name="thinking_budget">Denkbudget</string>
     <string name="tokens_value">%d Token</string>
     <string name="temperature">Temperatur</string>
@@ -177,13 +176,6 @@
     <string name="expand_thinking">Denkprozess ausklappen</string>
     <string name="thoughts">Gedanken</string>
     <string name="functionality_not_available">Funktion nicht verfügbar \uD83D\uDE48</string>
-    <string name="whats_new">Neuigkeiten</string>
-    <string name="whats_new_vision">Vision — sende ein Foto und chatte darüber</string>
-    <string name="whats_new_vision_detail">Wähle ein Bild aus deiner Galerie oder mach eines</string>
-    <string name="whats_new_vision_models">Funktioniert mit Gemma, Qwen &amp; Ministral</string>
-    <string name="whats_new_item_1">Neue Gemma 4 Modelle (E2B, E4B)</string>
-    <string name="whats_new_item_2">Generierungsparameter pro Modell</string>
-    <string name="whats_new_item_3">Steuerung des Denkbudgets</string>
 
     <!-- System prompts -->
     <string name="system_prompts">System-Prompts</string>
@@ -246,7 +238,6 @@
     <string name="screenshot_fine_tune_sub">Generierungsparameter</string>
     <string name="supports_your_language">Unterstützt deine Sprache</string>
     <string name="other_models">Andere Modelle</string>
-    <string name="language">Sprache</string>
     <string name="language_system_default">Systemstandard</string>
 
     <!-- Benachrichtigung des Inferenz-Engine-Dienstes (Vordergrunddienst,
@@ -259,20 +250,17 @@
     <string name="inference_notification_loaded_title">Modell geladen</string>
     <string name="inference_engine_crashed">Ups, da ist etwas schiefgelaufen.\nBitte lade das Modell neu.</string>
     <string name="message_too_large">Die Nachricht ist %1$d KB groß und überschreitet das Limit von %2$d KB. Versuche es mit einer kürzeren Nachricht.</string>
-    <string name="replay_history_too_large">Der Gesprächsverlauf ist zu groß, um in dieses Modell zurückgeladen zu werden. Starte einen neuen Chat, um fortzufahren.</string>
+    <string name="replay_history_too_large">Der Chatverlauf ist zu groß, um in dieses Modell zurückgeladen zu werden. Starte einen neuen Chat, um fortzufahren.</string>
     <string name="system_prompt_too_large">Der System-Prompt ist %1$d KB groß und überschreitet das Limit von %2$d KB. Versuche es mit einem kürzeren Prompt.</string>
-    <string name="history_message_too_large">Eine gespeicherte Nachricht in dieser Unterhaltung ist zu groß, um neu geladen zu werden. Starte einen neuen Chat, um fortzufahren.</string>
+    <string name="history_message_too_large">Eine gespeicherte Nachricht in diesem Chat ist zu groß, um neu geladen zu werden. Starte einen neuen Chat, um fortzufahren.</string>
     <string name="model_load_failed_status">Modell konnte nicht geladen werden</string>
     <string name="model_load_failed_title">Modell konnte nicht geladen werden</string>
     <string name="model_load_failed_message">%1$s konnte nicht geladen werden. Die Datei ist möglicherweise beschädigt oder verwendet eine Architektur, die diese Version der App noch nicht unterstützt. Versuche es mit einem anderen Modell oder aktualisiere die App.</string>
     <string name="model_load_failed_dismiss">OK</string>
 
     <!-- What's new (1.7.0) -->
-    <string name="whats_new_tools">Websuche, Seite abrufen und JavaScript ausführen</string>
-    <string name="whats_new_cache">Schnellere Antworten dank zwischengespeicherter Prompts &amp; Tools</string>
 
     <!-- Tools -->
-    <string name="set_up_tools">Tools einrichten</string>
     <string name="tools">Tools</string>
     <string name="tools_subtitle">Leistungsfähige Modelle Aktionen ausführen lassen</string>
     <string name="tools_section_intro">Mit Tools können leistungsfähige Modelle während einer Antwort Aktionen ausführen, etwa im Web suchen oder eine Berechnung durchführen. Jedes Tool ist standardmäßig deaktiviert – aktiviere nur die, die du nutzen möchtest. Tools funktionieren nur mit Modellen, die sie unterstützen (achte auf das Hammer-Symbol).</string>
@@ -292,13 +280,9 @@
     <string name="cd_supports_tools">Unterstützt Tools</string>
     <string name="cd_supports_thinking">Unterstützt Thinking</string>
 
-    <!-- Sound and Haptic -->
-    <string name="sound_and_haptic">Ton und Haptik</string>
-    <string name="sound_and_haptic_subtitle">Abschlusston und haptisches Tippen</string>
+    <!-- Completion sound -->
     <string name="sound_on_completion_title">Ton abspielen, wenn die Generierung abgeschlossen ist</string>
     <string name="sound_on_completion_desc">Spielt einen kurzen Klang ab, wenn das Modell eine Antwort abschließt, während die App im Hintergrund läuft.</string>
-    <string name="haptic_on_generation_title">Haptisches Feedback bei der Generierung</string>
-    <string name="haptic_on_generation_desc">Ein sanftes Ticken, während jeder Teil der Antwort eintrifft.</string>
 
     <!-- Inference notification -->
     <string name="inference_notification_generating_title">Antwort wird generiert…</string>
@@ -352,12 +336,6 @@
     <string name="tools_unsupported">Dieses Modell unterstützt keine Tools</string>
     <string name="vision_module_available">Bildunterstützung hinzufügen · Herunterladen</string>
     <string name="vision_module_downloading">Bildunterstützung wird heruntergeladen – bereit beim nächsten Laden dieses Modells</string>
-    <string name="whats_new_documents">Dokumente – stelle Fragen zu deinen Dateien</string>
-    <string name="whats_new_documents_detail">Hänge PDFs, Word-Dateien, E-Books und mehr an</string>
-    <string name="whats_new_documents_search">Die Suche auf dem Gerät findet die passenden Stellen</string>
-    <string name="whats_new_voice">Sprache – tippe auf das Mikrofon und sprich</string>
-    <string name="whats_new_voice_detail">Deine Worte erscheinen, während du sprichst</string>
-    <string name="whats_new_voice_languages">Funktioniert offline in 35 Sprachen</string>
     <string name="dictation_start">Diktat starten</string>
     <string name="dictation_stop">Diktat beenden</string>
     <string name="dictation_permission_denied">Erlaube den Mikrofonzugriff, um zu diktieren.</string>
@@ -373,4 +351,30 @@
     <string name="branch_title">%1$s (Abzweigung)</string>
     <string name="branch_title_numbered">%1$s (Abzweigung %2$d)</string>
     <string name="branch_created">Weiter in einem neuen Chat</string>
+
+    <!-- General settings -->
+    <string name="general">Allgemein</string>
+    <string name="general_subtitle">Erscheinungsbild, Sprache und Haptik</string>
+    <string name="first_screen">Startbildschirm</string>
+    <string name="last_opened_chat">Zuletzt geöffneter Chat</string>
+    <string name="appearance">Erscheinungsbild</string>
+    <string name="appearance_system">System</string>
+    <string name="appearance_light">Hell</string>
+    <string name="appearance_dark">Dunkel</string>
+    <string name="app_language">App-Sprache</string>
+    <string name="haptic_feedback">Haptisches Feedback</string>
+    <string name="greeting_morning">Guten Morgen</string>
+    <string name="greeting_afternoon">Guten Tag</string>
+    <string name="greeting_evening">Guten Abend</string>
+    <string name="greeting_mind_today">Was beschäftigt dich heute?</string>
+    <string name="greeting_mind_tonight">Was beschäftigt dich heute Abend?</string>
+    <string name="greeting_help">Wobei kann ich dir helfen?</string>
+    <string name="greeting_start">Womit fangen wir an?</string>
+    <string name="greeting_ask">Frag mich, was du willst</string>
+    <string name="greeting_working">Woran arbeitest du gerade?</string>
+    <string name="greeting_idea">Hast du eine Idee, die wir erkunden sollen?</string>
+    <string name="attach">Anhängen</string>
+    <string name="remove_image">Bild entfernen</string>
+    <string name="thinking_on">Nachdenken an</string>
+    <string name="thinking_off">Nachdenken aus</string>
 </resources>

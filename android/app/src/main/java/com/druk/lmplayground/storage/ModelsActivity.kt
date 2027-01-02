@@ -6,26 +6,22 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
-import android.view.ViewGroup.LayoutParams
-import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.widget.Toast
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
+import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.ComposeView
 import androidx.core.content.ContextCompat
-import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
-import androidx.navigation.fragment.findNavController
 import com.druk.lmplayground.R
 import com.druk.lmplayground.theme.PlaygroundTheme
 
-class ModelsFragment : Fragment() {
+/** The Models screen. An activity, so it opens and closes with the system's own animation. */
+class ModelsActivity : AppCompatActivity() {
 
     private val viewModel: StorageViewModel by viewModels()
 
@@ -37,7 +33,7 @@ class ModelsFragment : Fragment() {
         ActivityResultContracts.OpenDocumentTree()
     ) { uri ->
         uri?.let {
-            requireContext().contentResolver.takePersistableUriPermission(
+            contentResolver.takePersistableUriPermission(
                 uri,
                 Intent.FLAG_GRANT_READ_URI_PERMISSION or
                 Intent.FLAG_GRANT_WRITE_URI_PERMISSION
@@ -61,7 +57,7 @@ class ModelsFragment : Fragment() {
         }
 
         val granted = ContextCompat.checkSelfPermission(
-            requireContext(), Manifest.permission.POST_NOTIFICATIONS
+            this, Manifest.permission.POST_NOTIFICATIONS
         ) == PackageManager.PERMISSION_GRANTED
 
         if (granted || shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS).not()
@@ -76,26 +72,19 @@ class ModelsFragment : Fragment() {
     }
 
     private fun hasAskedNotificationPermission(): Boolean {
-        return requireContext().getSharedPreferences("download_prefs", 0)
+        return getSharedPreferences("download_prefs", 0)
             .getBoolean("asked_notification_permission", false)
     }
 
     private fun setAskedNotificationPermission() {
-        requireContext().getSharedPreferences("download_prefs", 0)
+        getSharedPreferences("download_prefs", 0)
             .edit().putBoolean("asked_notification_permission", true).apply()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         viewModel.loadStorageInfo()
-    }
-
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View = ComposeView(inflater.context).apply {
-        layoutParams = LayoutParams(MATCH_PARENT, MATCH_PARENT)
         setContent {
             val storageInfo by viewModel.storageInfo.observeAsState()
             val allModels by viewModel.allModels.observeAsState(emptyList())
@@ -123,24 +112,24 @@ class ModelsFragment : Fragment() {
                     pendingMigration = pendingMigration,
                     migrationProgress = migrationProgress,
                     deviceLanguage = viewModel.deviceLanguage,
-                    onBackClick = { findNavController().popBackStack() },
+                    onBackClick = { finish() },
                     onChangeFolderClick = {
                         try {
                             folderPickerLauncher.launch(null)
                         } catch (_: ActivityNotFoundException) {
                             // No DocumentsUI on this device — offer the
                             // app-private fallback folder instead.
-                            val fallbackUri = StorageDocuments.appStorageFallbackUri(requireContext())
+                            val fallbackUri = StorageDocuments.appStorageFallbackUri(this)
                             if (fallbackUri != null) {
                                 Toast.makeText(
-                                    requireContext(),
+                                    this,
                                     R.string.storage_fallback_used,
                                     Toast.LENGTH_LONG,
                                 ).show()
                                 viewModel.requestStorageFolderChange(fallbackUri)
                             } else {
                                 Toast.makeText(
-                                    requireContext(),
+                                    this,
                                     R.string.folder_picker_unavailable,
                                     Toast.LENGTH_LONG,
                                 ).show()

@@ -1,101 +1,144 @@
 import SwiftUI
 
-/// The iPhone sidebar: hidden behind the menu button, 80% of the screen wide,
-/// and pushing the chat aside as it opens (Android: ModalNavigationDrawer).
-/// It follows the finger from the left edge, and a drag back or a tap on the
-/// chat closes it.
+/// The iPhone sidebar, behind the menu button, over a chat that stays where
+/// it is (Android: SidebarOverlay). Opening, the chat blurs heavily and goes
+/// dark under a tint, quickly, and the sidebar's rows fade in with a short
+/// slide from the leading edge. Closing, the rows fade out first and the chat
+/// then comes back into focus. It follows the finger from the leading edge,
+/// and a drag back or a tap on the chat closes it.
 struct SideDrawer<Sidebar: View, Content: View>: View {
     @Binding var isOpen: Bool
     @ViewBuilder var sidebar: Sidebar
     @ViewBuilder var content: Content
 
-    /// The finger's travel while a drag is under way.
-    @State private var drag: CGFloat = 0
+    /// How far the chat is blurred and tinted, 0…1.
+    @State private var veil: CGFloat = 0
+    /// How far the sidebar's rows are in, 0…1.
+    @State private var reveal: CGFloat = 0
     /// Set once a drag is known to be horizontal; vertical ones scroll.
     @State private var dragging = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.layoutDirection) private var layoutDirection
+
+    /// The chat's blur when open, in points.
+    private static var blurRadius: CGFloat { 30 }
+    /// How far the rows travel as they come in.
+    private static var slide: CGFloat { 44 }
 
     var body: some View {
         GeometryReader { geometry in
-            let width = (geometry.size.width * 0.8).rounded()
-            let offset = min(max((isOpen ? width : 0) + drag, 0), width)
-            let progress = offset / width
+            let width = min((geometry.size.width * 0.82).rounded(), 340)
 
             ZStack(alignment: .leading) {
-                // A shade apart from the chat, so the pushed-aside chat's edge
-                // shows in dark mode too, where its shadow and dimming vanish.
-                Color(.secondarySystemBackground)
-                    .allowsHitTesting(false)
-
-                // The stack ignores the safe area so the chat's rounded corners
-                // reach the screen's; the sidebar keeps clear of the status bar
-                // and home indicator itself.
-                sidebar
-                    .padding(.top, geometry.safeAreaInsets.top)
-                    .padding(.bottom, geometry.safeAreaInsets.bottom)
-                    .frame(width: width)
-                    .offset(x: (offset - width) / 3)
-                    .opacity(0.4 + 0.6 * progress)
-
                 content
+                    // VoiceOver reads the sidebar alone while it is open.
+                    .accessibilityHidden(isOpen)
                     .frame(width: geometry.size.width)
+                    .blur(radius: Self.blurRadius * veil, opaque: true)
                     .overlay {
-                        // Takes taps on the pushed-aside chat.
-                        if isOpen || progress > 0 {
-                            Color.black.opacity(0.25 * progress)
+                        if veil > 0 || isOpen {
+                            Veil()
+                                // Out to the screen's edges on a phone on its side.
+                                .padding(.leading, -geometry.safeAreaInsets.leading)
+                                .padding(.trailing, -geometry.safeAreaInsets.trailing)
+                                .opacity(veil)
                                 .contentShape(.rect)
-                                .onTapGesture { setOpen(false) }
+                                .onTapGesture { isOpen = false }
                                 .accessibilityLabel("Close")
                                 .accessibilityAddTraits(.isButton)
                         }
                     }
-                    .clipShape(.rect(cornerRadius: 40 * progress))
-                    .shadow(color: .black.opacity(0.3 * progress), radius: 16)
-                    .offset(x: offset)
+
+                // The stack ignores the safe area so the veil runs under the
+                // status bar and home indicator; the sidebar's content keeps
+                // clear of them itself.
+                sidebar
+                    .padding(.top, geometry.safeAreaInsets.top)
+                    .padding(.bottom, geometry.safeAreaInsets.bottom)
+                    .frame(width: geometry.size.width)
+                    .frame(maxHeight: .infinity)
+                    .opacity(reveal)
+                    .offset(x: reduceMotion ? 0 : -Self.slide * (1 - reveal))
+                    .allowsHitTesting(isOpen)
+                    .accessibilityHidden(!isOpen)
+                    .accessibilityAction(.escape) { isOpen = false }
             }
             // One drag for the whole drawer: separate ones on the sidebar and
             // the chat could both track a single swipe and fight over it.
-            .simultaneousGesture(dragGesture(width: width))
+            .simultaneousGesture(dragGesture(width: width, screen: geometry.size.width))
             .ignoresSafeArea(.container, edges: .vertical)
+        }
+        .onAppear {
+            // The drawer goes and comes back as the window changes size.
+            veil = isOpen ? 1 : 0
+            reveal = veil
         }
         .onChange(of: isOpen) { _, open in
             if open { UIApplication.shared.dismissKeyboard() }
+            animate(open: open)
         }
     }
 
-    private func dragGesture(width: CGFloat) -> some Gesture {
-        DragGesture(minimumDistance: 10)
+    /// Opening, the veil comes fast and the rows settle after it; closing,
+    /// the rows go first and the chat clears more slowly.
+    private func animate(open: Bool) {
+        if reduceMotion {
+            withAnimation(.easeInOut(duration: 0.2)) {
+                veil = open ? 1 : 0
+                reveal = open ? 1 : 0
+            }
+        } else if open {
+            withAnimation(.easeOut(duration: 0.15)) { veil = 1 }
+            withAnimation(.timingCurve(0.2, 0, 0, 1, duration: 0.35)) { reveal = 1 }
+        } else {
+            withAnimation(.easeOut(duration: 0.1)) { reveal = 0 }
+            withAnimation(.timingCurve(0.3, 0, 0.2, 1, duration: 0.3)) { veil = 0 }
+        }
+    }
+
+    private func dragGesture(width: CGFloat, screen: CGFloat) -> some Gesture {
+        // A drag's coordinates start at the left in every language.
+        let mirrored = layoutDirection == .rightToLeft
+        let sign: CGFloat = mirrored ? -1 : 1
+        return DragGesture(minimumDistance: 10)
             .onChanged { value in
                 if !dragging {
-                    // Closed, it is pulled out from the left edge only, so
+                    // Closed, it is pulled out from the leading edge only, so
                     // the chat keeps its own drags.
-                    guard isOpen || value.startLocation.x < 20 else { return }
+                    let start = mirrored ? screen - value.startLocation.x : value.startLocation.x
+                    guard isOpen || start < 20 else { return }
                     // Decide once, at the start: a drag that wobbles later
                     // keeps following the finger.
                     guard abs(value.translation.width) > abs(value.translation.height) else { return }
                     dragging = true
                 }
-                drag = value.translation.width
+                let progress = min(max((isOpen ? 1 : 0) + sign * value.translation.width / width, 0), 1)
+                veil = progress
+                reveal = progress
             }
             .onEnded { value in
                 guard dragging else { return }
                 dragging = false
-                let projected = (isOpen ? width : 0) + value.predictedEndTranslation.width
-                // The travel is let go in the same animation, so the drawer
-                // carries on from under the finger rather than jumping back.
-                withAnimation(animation) {
-                    isOpen = projected > width / 2
-                    drag = 0
+                let projected = (isOpen ? width : 0) + sign * value.predictedEndTranslation.width
+                let open = projected > width / 2
+                if open == isOpen {
+                    animate(open: open)
+                } else {
+                    isOpen = open
                 }
             }
     }
+}
 
-    private var animation: Animation {
-        reduceMotion ? .easeInOut(duration: 0.2) : .snappy(duration: 0.3)
-    }
-
-    private func setOpen(_ open: Bool) {
-        withAnimation(animation) { isOpen = open }
+/// The tint over the blurred chat: a raised grey on the leading side, where
+/// the rows are, deepening to the background toward the trailing edge.
+private struct Veil: View {
+    var body: some View {
+        LinearGradient(stops: [
+            .init(color: Color(.secondarySystemBackground).opacity(0.92), location: 0),
+            .init(color: Color(.secondarySystemBackground).opacity(0.85), location: 0.45),
+            .init(color: Color(.systemBackground).opacity(0.7), location: 1),
+        ], startPoint: .leading, endPoint: .trailing)
     }
 }
 

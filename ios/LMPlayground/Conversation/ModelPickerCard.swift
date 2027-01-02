@@ -34,10 +34,11 @@ struct ModelPickerCard: View {
                             row(descriptor)
                         }
                     }
-                    .padding(.vertical, 8)
+                    .padding(.vertical, 10)
                     .onGeometryChange(for: CGFloat.self, of: \.size.height) { listHeight = $0 }
                 }
-                .frame(height: min(listHeight, 440))
+                // Shorter where the screen is: a phone on its side.
+                .frame(maxHeight: min(listHeight, 440))
                 .scrollBounceBehavior(.basedOnSize)
 
                 Divider().padding(.horizontal, 12)
@@ -82,14 +83,19 @@ struct ModelPickerCard: View {
                     }
                 }
                 Spacer(minLength: 8)
-                CapabilityBadges(model: descriptor, showVision: descriptor.isMmprojDownloaded)
-                Image(systemName: current ? "checkmark" : "sparkles")
-                    .font(.body.weight(current ? .semibold : .regular))
-                    .foregroundStyle(current ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
-                    .frame(width: 24)
+                CapabilityBadges(capabilities: descriptor.capabilities(downloaded: true))
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal, 12)
             .padding(.vertical, 10)
+            // The loaded model: outlined, on a wash of the same colour.
+            .background {
+                if current {
+                    RoundedRectangle(cornerRadius: 18)
+                        .fill(.tint.opacity(0.14))
+                        .strokeBorder(.tint, lineWidth: 1.5)
+                }
+            }
+            .padding(.horizontal, 10)
             .contentShape(.rect)
         }
         .buttonStyle(.plain)

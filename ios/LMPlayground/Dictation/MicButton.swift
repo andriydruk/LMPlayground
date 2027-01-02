@@ -37,6 +37,8 @@ struct MicButton: View {
             .animation(.spring(duration: 0.3), value: listening)
         }
         .buttonStyle(.borderless)
+        // In the text colour, like the composer's other controls.
+        .tint(.primary)
         .disabled(!enabled)
         .accessibilityLabel(dictation.micOn ? "Stop dictation" : "Start dictation")
         .accessibilityIdentifier("micButton")

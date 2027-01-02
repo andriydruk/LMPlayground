@@ -11,7 +11,7 @@
     <string name="menu_home">Hem</string>
     <string name="menu_gallery">Galleri</string>
     <string name="menu_slideshow">Bildspel</string>
-    <string name="conversations">Konversationer</string>
+    <string name="conversations">Chattar</string>
     <string name="profile">Profil</string>
     <string name="jumpBottom">Hoppa till botten</string>
     <string name="send">Skicka</string>
@@ -46,6 +46,7 @@
     <string name="not_available_subtitle">Ta en fika och kom tillbaka senare!</string>
     <string name="attached_image">Bifogad bild</string>
     <string name="search">Sök</string>
+    <string name="no_results">Inga resultat</string>
     <string name="info">Information</string>
     <string name="more_options">Fler alternativ</string>
     <string name="touch_and_hold_to_record">Tryck och håll för att spela in</string>
@@ -118,7 +119,7 @@
     <string name="faq_q13">Skickar webbverktygen mina data online?</string>
     <string name="faq_a13">Endast när du aktiverar dem. Webbsökning skickar modellens sökfråga till DuckDuckGo, och Hämta webbsida laddar ned de sidor modellen väljer att öppna — dessa förfrågningar går till webbplatserna själva, inte till utvecklaren. Kör JavaScript stannar helt på din enhet utan internetåtkomst. Med alla verktyg avstängda (standarden) lämnar ingenting din enhet. Se integritetspolicyn för mer information.</string>
     <string name="faq_q14">Meddelar appen mig när ett svar är klart?</string>
-    <string name="faq_a14">Ja. Medan appen är i bakgrunden följer en avisering modellens status — inläst, genererar, sedan svar klart — och låter dig kopiera eller dela svaret. Du kan även aktivera en kort slutförandeton i Inställningar → Ljud och haptik. Modellnedladdningar visar sin egen förloppsavisering med hastighet och beräknad återstående tid.</string>
+    <string name="faq_a14">Ja. Medan appen är i bakgrunden följer en avisering modellens status — inläst, genererar, sedan svar klart — och låter dig kopiera eller dela svaret. Du kan även aktivera en kort slutförandeton i Inställningar → Allmänt → Spela upp ljud när genereringen är klar. Modellnedladdningar visar sin egen förloppsavisering med hastighet och beräknad återstående tid.</string>
     <string name="faq_q15">Skickar röstdikteringen min röst någonstans?</string>
     <string name="faq_a15">Nej. Tryck på mikrofonen i meddelandefältet och prata – en taligenkänningsmodell gör om dina ord till text på telefonen medan du pratar, på 35 språk. Ljudet sparas aldrig och skickas ingenstans, så dikteringen fungerar helt offline. Modellen (718 MB) laddas ned en gång, första gången du använder mikrofonen.</string>
 
@@ -129,8 +130,6 @@
     <string name="download_model">Ladda ned</string>
     <string name="storage_used_models">Modeller: %s</string>
     <string name="storage_available">%s tillgängligt</string>
-    <string name="downloads_folder">Nedladdningsmapp</string>
-    <string name="custom_folder">Anpassad mapp</string>
     <string name="delete_model_confirm">Ta bort %s?</string>
     <string name="delete_model_message">Detta tar permanent bort modellfilen.</string>
     <string name="downloaded_models">Nedladdade</string>
@@ -181,14 +180,14 @@
 
     <!-- General UI -->
     <string name="select_model">Välj modell</string>
-    <string name="new_conversation">Ny konversation</string>
+    <string name="new_conversation">Ny chatt</string>
     <string name="close">Stäng</string>
     <string name="pinned_label">Fäst</string>
     <string name="unpin">Lossa</string>
     <string name="pin">Fäst</string>
     <string name="rename">Byt namn</string>
     <string name="delete">Ta bort</string>
-    <string name="rename_conversation">Byt namn på konversation</string>
+    <string name="rename_conversation">Byt namn på chatt</string>
     <string name="previously_used_model">Tidigare använd: %s</string>
 
     <!-- Storage -->
@@ -203,7 +202,7 @@
     <string name="generation_parameters">Genereringsparametrar</string>
     <string name="reset">Återställ</string>
     <string name="context_size">Kontextstorlek</string>
-    <string name="will_reset_conversation">Kommer att återställa konversationen</string>
+    <string name="will_reset_conversation">Kommer att återställa chatten</string>
     <string name="thinking_budget">Tänkbudget</string>
     <string name="tokens_value">%d tokens</string>
     <string name="temperature">Temperatur</string>
@@ -275,17 +274,9 @@
     <string name="model_category_enterprise">Företagschattmodell</string>
 
     <!-- What\'s New -->
-    <string name="whats_new">Nyheter</string>
-    <string name="whats_new_vision">Vision — skicka ett foto och chatta om det</string>
-    <string name="whats_new_vision_detail">Välj en bild från ditt galleri eller ta en</string>
-    <string name="whats_new_vision_models">Fungerar med Gemma, Qwen &amp; Ministral</string>
-    <string name="whats_new_item_1">Nya Gemma 4-modeller (E2B, E4B)</string>
-    <string name="whats_new_item_2">Genereringsparametrar per modell</string>
-    <string name="whats_new_item_3">Kontroll av tänkbudget</string>
 
     <string name="supports_your_language">Stöder ditt språk</string>
     <string name="other_models">Andra modeller</string>
-    <string name="language">Språk</string>
     <string name="language_system_default">Systemstandard</string>
 
     <!-- Avisering för inferensmotorns tjänst (förgrundstjänst medan
@@ -298,20 +289,17 @@
     <string name="inference_notification_loaded_title">Modell inläst</string>
     <string name="inference_engine_crashed">Hoppsan, något gick fel.\nLäs in modellen igen.</string>
     <string name="message_too_large">Meddelandet är %1$d KB och överskrider gränsen på %2$d KB. Prova att skicka ett kortare meddelande.</string>
-    <string name="replay_history_too_large">Konversationshistoriken är för stor för att läsas in i den här modellen. Starta en ny chatt för att fortsätta.</string>
+    <string name="replay_history_too_large">Chatthistoriken är för stor för att läsas in i den här modellen. Starta en ny chatt för att fortsätta.</string>
     <string name="system_prompt_too_large">Systemprompten är %1$d KB och överskrider gränsen på %2$d KB. Prova en kortare prompt.</string>
-    <string name="history_message_too_large">Ett sparat meddelande i den här konversationen är för stort för att läsas in igen. Starta en ny chatt för att fortsätta.</string>
+    <string name="history_message_too_large">Ett sparat meddelande i den här chatten är för stort för att läsas in igen. Starta en ny chatt för att fortsätta.</string>
     <string name="model_load_failed_status">Det gick inte att läsa in modellen</string>
     <string name="model_load_failed_title">Det gick inte att läsa in modellen</string>
     <string name="model_load_failed_message">Det gick inte att läsa in %1$s. Filen kan vara skadad, eller så använder den en arkitektur som den här versionen av appen ännu inte stöder. Prova en annan modell eller uppdatera appen.</string>
     <string name="model_load_failed_dismiss">OK</string>
 
     <!-- What's new (1.7.0) -->
-    <string name="whats_new_tools">Webbsökning, hämta sida och kör JavaScript</string>
-    <string name="whats_new_cache">Snabbare svar med cachade prompter &amp; verktyg</string>
 
     <!-- Tools -->
-    <string name="set_up_tools">Konfigurera verktyg</string>
     <string name="tools">Verktyg</string>
     <string name="tools_subtitle">Låt kapabla modeller utföra åtgärder</string>
     <string name="tools_section_intro">Med verktyg kan kapabla modeller utföra åtgärder under ett svar, som att söka på webben eller göra en beräkning. Varje verktyg är avstängt som standard – slå bara på dem du vill använda. Verktyg fungerar bara med modeller som stöder dem (leta efter hammarsymbolen).</string>
@@ -331,13 +319,9 @@
     <string name="cd_supports_tools">Stöder verktyg</string>
     <string name="cd_supports_thinking">Stöder tänkande</string>
 
-    <!-- Sound and Haptic -->
-    <string name="sound_and_haptic">Ljud och haptik</string>
-    <string name="sound_and_haptic_subtitle">Slutförandeljud och haptik vid skrivning</string>
+    <!-- Completion sound -->
     <string name="sound_on_completion_title">Spela upp ljud när genereringen är klar</string>
     <string name="sound_on_completion_desc">Spelar upp en kort ton när modellen slutför ett svar medan appen körs i bakgrunden.</string>
-    <string name="haptic_on_generation_title">Haptisk återkoppling vid generering</string>
-    <string name="haptic_on_generation_desc">En mjuk vibration när varje del av svaret kommer in.</string>
 
     <!-- Inference notification -->
     <string name="inference_notification_generating_title">Genererar svar…</string>
@@ -392,12 +376,6 @@
     <string name="tools_unsupported">Den här modellen har inte stöd för verktyg</string>
     <string name="vision_module_available">Lägg till bildstöd · Ladda ner</string>
     <string name="vision_module_downloading">Laddar ner bildstöd – klart nästa gång du läser in modellen</string>
-    <string name="whats_new_documents">Dokument – ställ frågor om dina filer</string>
-    <string name="whats_new_documents_detail">Bifoga PDF-filer, Word-filer, e-böcker och mer</string>
-    <string name="whats_new_documents_search">Sökning på enheten hittar rätt avsnitt</string>
-    <string name="whats_new_voice">Röst – tryck på mikrofonen och prata</string>
-    <string name="whats_new_voice_detail">Dina ord visas medan du pratar</string>
-    <string name="whats_new_voice_languages">Fungerar offline på 35 språk</string>
     <string name="dictation_start">Starta diktering</string>
     <string name="dictation_stop">Stoppa diktering</string>
     <string name="dictation_permission_denied">Tillåt mikrofonåtkomst för att diktera.</string>
@@ -413,4 +391,30 @@
     <string name="branch_title">%1$s (förgrening)</string>
     <string name="branch_title_numbered">%1$s (förgrening %2$d)</string>
     <string name="branch_created">Fortsätter i en ny chatt</string>
+
+    <!-- General settings -->
+    <string name="general">Allmänt</string>
+    <string name="general_subtitle">Utseende, språk och haptik</string>
+    <string name="first_screen">Startskärm</string>
+    <string name="last_opened_chat">Senast öppnade chatt</string>
+    <string name="appearance">Utseende</string>
+    <string name="appearance_system">System</string>
+    <string name="appearance_light">Ljust</string>
+    <string name="appearance_dark">Mörkt</string>
+    <string name="app_language">Appspråk</string>
+    <string name="haptic_feedback">Haptisk återkoppling</string>
+    <string name="greeting_morning">God morgon</string>
+    <string name="greeting_afternoon">God eftermiddag</string>
+    <string name="greeting_evening">God kväll</string>
+    <string name="greeting_mind_today">Vad har du på hjärtat i dag?</string>
+    <string name="greeting_mind_tonight">Vad har du på hjärtat i kväll?</string>
+    <string name="greeting_help">Vad kan jag hjälpa dig med?</string>
+    <string name="greeting_start">Var ska vi börja?</string>
+    <string name="greeting_ask">Fråga mig vad som helst</string>
+    <string name="greeting_working">Vad jobbar du med?</string>
+    <string name="greeting_idea">Har du en idé att utforska?</string>
+    <string name="attach">Bifoga</string>
+    <string name="remove_image">Ta bort bild</string>
+    <string name="thinking_on">Tänkande på</string>
+    <string name="thinking_off">Tänkande av</string>
 </resources>

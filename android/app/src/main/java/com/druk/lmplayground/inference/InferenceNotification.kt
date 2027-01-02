@@ -46,7 +46,8 @@ internal object InferenceNotification {
         actionBody: String? = null,
     ): Notification {
         val launch = Intent(context, MainActivity::class.java).apply {
-            flags = Intent.FLAG_ACTIVITY_SINGLE_TOP
+            // Back to the open chat, closing the Models screen if it is over it.
+            flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
         }
         val pi = PendingIntent.getActivity(
             context, 0, launch,
