@@ -10,8 +10,6 @@ enum HingePosture {
     case partiallyOpen
     /// Open flat, as far as it goes.
     case fullyOpen
-
-    var isOpen: Bool { self == .partiallyOpen || self == .fullyOpen }
 }
 
 /// Reports the hinge posture UIKit gives the view's hierarchy.

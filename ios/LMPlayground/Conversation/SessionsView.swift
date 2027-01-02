@@ -194,7 +194,7 @@ struct SessionsView: View {
 
     /// Moves Settings into the folded iPhone Duo's side column, in line with
     /// the system's buttons there, whose middle is 48 points from the edge.
-    /// Not with the phone on its side: the camera can be at the bottom there.
+    /// An iPhone on its side has a safe area there but no column.
     private var settingsOffset: CGFloat {
         guard style == .drawer, verticalSizeClass == .regular, trailingInset > 0 else { return 0 }
         // From the 12 points of padding and half the button's 52.

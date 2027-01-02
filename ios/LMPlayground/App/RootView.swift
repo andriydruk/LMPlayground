@@ -1,10 +1,10 @@
 import SwiftUI
 
 /// Sessions sidebar and the conversation. On the iPhone, and on the iPhone Duo
-/// folded or upright, the sidebar is a drawer behind the menu button; on the
-/// iPad both show. On the open iPhone Duo held on its side, bent like a book,
-/// the two split at the fold, half and half; opened flat, the sidebar narrows
-/// back to a phone's width.
+/// folded and upright, the sidebar is a drawer behind the menu button; on the
+/// iPad both show. So they do on the iPhone Duo wherever it is wide enough:
+/// bent like a book, the two split at the fold, half and half; otherwise the
+/// sidebar is narrower than the chat.
 struct RootView: View {
     @Environment(ModelRuntime.self) private var runtime
     @State private var showCrash = false
@@ -35,19 +35,19 @@ struct RootView: View {
                 NavigationStack { EngineLabView() }
             } else {
                 ZStack {
-                    if sizeClass == .compact || isUpright {
+                    if let width = duoSidebarWidth {
+                        FoldSplit(sidebarWidth: width) {
+                            SessionsView(showSettings: $showSettings, onModels: { showLibrary = true })
+                        } content: {
+                            ChatScreen(isCovered: showSettings || showLibrary)
+                        }
+                    } else if sizeClass == .compact {
                         SideDrawer(isOpen: $drawerOpen) {
                             SessionsView(style: .drawer, showSettings: $showSettings, onModels: { showLibrary = true },
                                          onOpen: { withAnimation(.snappy(duration: 0.3)) { drawerOpen = false } })
                         } content: {
                             ChatScreen(isCovered: drawerOpen || showSettings || showLibrary)
                                 .environment(\.openSidebar, OpenSidebarAction { withAnimation(.snappy(duration: 0.3)) { drawerOpen = true } })
-                        }
-                    } else if let width = sidebarWidthOnSide {
-                        FoldSplit(sidebarWidth: width) {
-                            SessionsView(showSettings: $showSettings, onModels: { showLibrary = true })
-                        } content: {
-                            ChatScreen(isCovered: showSettings || showLibrary)
                         }
                     } else {
                         NavigationSplitView {
@@ -101,28 +101,26 @@ extension RootView {
                height: splitFrame.size.height + splitFrame.insets.top + splitFrame.insets.bottom)
     }
 
-    /// The open iPhone Duo with the fold across: too narrow for both, so the
-    /// sidebar opens over the chat as on any iPhone.
-    private var isUpright: Bool {
-        hinge.isOpen && windowSize.width <= windowSize.height
-    }
-
-    /// The sidebar's width on the open iPhone Duo with the fold upright. Bent,
-    /// it is half the window, less the safe area on its leading side, so the
-    /// sidebar ends where the screen folds; flat, the split view's width. Nil
-    /// elsewhere (an iPad), where the split view sizes it.
-    private var sidebarWidthOnSide: CGFloat? {
-        guard hinge.isOpen, !isUpright else { return nil }
-        return hinge == .partiallyOpen ? (windowSize.width / 2 - splitFrame.insets.leading).rounded() : 320
+    /// The sidebar's width beside the chat on the iPhone Duo. Open on its side
+    /// and bent, it is half the window, less the safe area on its leading
+    /// side, so the sidebar ends where the screen folds; otherwise up to a
+    /// phone's width, and less where the chat needs the room. Nil where the
+    /// window is a phone's width (folded and upright), and without a hinge.
+    private var duoSidebarWidth: CGFloat? {
+        guard hinge != .none, windowSize.width >= 600 else { return nil }
+        if hinge == .partiallyOpen, windowSize.width > windowSize.height {
+            return (windowSize.width / 2 - splitFrame.insets.leading).rounded()
+        }
+        return min((splitFrame.size.width * 0.42).rounded(), 320)
     }
 }
 
-/// The open iPhone Duo on its side: the chats beside the chat, split at the
-/// fold while the hinge is bent and narrowing to a phone's width as it opens
-/// flat, in one movement. The sidebar split view won't keep a half-width
-/// sidebar beside the chat, nor animate its width, so this lays them out
-/// itself. The sidebar's top trailing button hides it and a button in the
-/// chat's bar brings it back, as in the split view.
+/// The chats beside the chat on the iPhone Duo, split at the fold while the
+/// hinge is bent and narrowing as it opens flat, in one movement. The sidebar
+/// split view won't keep a half-width sidebar beside the chat, nor animate its
+/// width, so this lays them out itself. The sidebar's top trailing button
+/// hides it and a button in the chat's bar brings it back, as in the split
+/// view.
 private struct FoldSplit<Sidebar: View, Content: View>: View {
     let sidebarWidth: CGFloat
     @ViewBuilder var sidebar: Sidebar
