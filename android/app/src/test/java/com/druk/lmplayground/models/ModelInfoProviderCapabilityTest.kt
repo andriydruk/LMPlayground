@@ -62,7 +62,7 @@ class ModelInfoProviderCapabilityTest {
         listOf(
             "LFM2.5 2.6B", "SmolLM3 3B", "MiniCPM5 1B",
             "MiniCPM5 2B", "Granite 4.2 3B", "Spark-X2.5 4B",
-            "Spark-X2.6 4B", "LFM3 1.7B",
+            "Spark-X2.6 4B", "LFM3 1.7B", "MiniTranslator 2B",
         ).forEach { name ->
             val model = byName(name)
             assertTrue("$name should support tools", model.supportsTools)
@@ -102,6 +102,14 @@ class ModelInfoProviderCapabilityTest {
         // The template opens every turn with an empty <think></think>; the
         // model does not reason.
         assertEquals(ThinkingMode.NONE, model.thinkingMode)
+    }
+
+    @Test
+    fun bonsai2IsAVisionModelWithToolsAndAThinkingToggle() {
+        val model = byName("Bonsai 2 4B")
+        assertTrue(model.isVision)
+        assertTrue(model.supportsTools)
+        assertEquals(ThinkingMode.OPTIONAL, model.thinkingMode)
     }
 
     @Test

@@ -2,15 +2,27 @@ package com.druk.lmplayground.conversation
 
 import android.net.Uri
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.runtime.toMutableStateList
 import java.util.concurrent.atomic.AtomicLong
+import kotlin.random.Random
 
 class ConversationUiState(
     initialMessages: List<Message>
 ) {
     private val _messages: MutableList<Message> = initialMessages.toMutableStateList()
     val messages: List<Message> = _messages
+
+    /** Which line an empty chat greets with; each new chat takes the next. */
+    var greetingLine by mutableIntStateOf(Random.nextInt(6))
+        private set
+
+    fun nextGreeting() {
+        greetingLine++
+    }
 
     fun addMessage(msg: Message) {
         _messages.add(msg) // Add to the end of the list

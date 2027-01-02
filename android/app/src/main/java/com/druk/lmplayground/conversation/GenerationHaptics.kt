@@ -8,9 +8,9 @@ import android.os.VibratorManager
 import android.provider.Settings
 
 /**
- * Tiny per-token haptic "tick" that gives the streaming response a
- * typewriter-like feel on the conversation screen. Fire-and-forget — the
- * caller throttles the rate and only ticks while the chat is on-screen
+ * What a reply feels like as it is generated: a calm [heartbeat] while the model
+ * thinks, and a tiny per-token [tick] that gives the answer a
+ * typewriter-like feel. Fire-and-forget — the caller throttles the rate and only ticks while the chat is on-screen
  * (the foreground gate also satisfies the OS rule that bars background
  * apps from vibrating).
  */
@@ -22,6 +22,15 @@ object GenerationHaptics {
      * amplitude support; otherwise the fixed system tick is used.
      */
     const val DEFAULT_STRENGTH = 0.4f
+
+    /** From one [heartbeat] to the next: 60 a minute. */
+    const val HEARTBEAT_INTERVAL_MS = 1000L
+    private const val HEARTBEAT_MS = 35L
+    private const val HEARTBEAT_AMPLITUDE = 120
+
+    /** Whether the reply so far is still inside its thinking block. */
+    fun isThinking(response: String): Boolean =
+        response.startsWith("<think>") && !response.contains("</think>")
 
     /** Honors the system-wide "touch/haptic feedback" toggle. */
     fun isSystemHapticsEnabled(context: Context): Boolean = try {
@@ -65,6 +74,18 @@ object GenerationHaptics {
             }
         } catch (_: Throwable) {
             // Vibration is a nicety; never let it break generation.
+        }
+    }
+
+    /** One beat, longer and duller than a [tick]. */
+    fun heartbeat(context: Context) {
+        val vibrator = vibrator(context) ?: return
+        if (!vibrator.hasVibrator()) return
+        try {
+            val amplitude = if (vibrator.hasAmplitudeControl()) HEARTBEAT_AMPLITUDE else VibrationEffect.DEFAULT_AMPLITUDE
+            vibrator.vibrate(VibrationEffect.createOneShot(HEARTBEAT_MS, amplitude))
+        } catch (_: Throwable) {
+            // As in tick().
         }
     }
 

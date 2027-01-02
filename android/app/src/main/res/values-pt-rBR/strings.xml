@@ -37,6 +37,7 @@
     <string name="not_available_subtitle">Pegue uma bebida e volte mais tarde!</string>
     <string name="attached_image">Imagem anexada</string>
     <string name="search">Buscar</string>
+    <string name="no_results">Nenhum resultado</string>
     <string name="info">Informa\u00E7\u00F5es</string>
     <string name="more_options">Mais op\u00E7\u00F5es</string>
     <string name="touch_and_hold_to_record">Toque e segure para gravar</string>
@@ -103,7 +104,7 @@
     <string name="faq_q13">As ferramentas web enviam meus dados para a internet?</string>
     <string name="faq_a13">Apenas quando voc\u00EA as ativa. A Busca na web envia a consulta do modelo ao DuckDuckGo, e o Carregar p\u00E1gina web baixa as p\u00E1ginas que o modelo decide abrir \u2014 essas solicita\u00E7\u00F5es v\u00E3o para os pr\u00F3prios sites, n\u00E3o para o desenvolvedor. O Executar JavaScript permanece inteiramente no seu dispositivo, sem acesso \u00E0 Internet. Com todas as ferramentas desativadas (o padr\u00E3o), nada sai do seu dispositivo. Consulte a Pol\u00EDtica de Privacidade para mais detalhes.</string>
     <string name="faq_q14">O aplicativo vai me avisar quando uma resposta estiver pronta?</string>
-    <string name="faq_a14">Sim. Enquanto o aplicativo est\u00E1 em segundo plano, uma notifica\u00E7\u00E3o acompanha o status do modelo \u2014 carregado, gerando e, ent\u00E3o, resposta pronta \u2014 e permite copiar ou compartilhar a resposta. Voc\u00EA tamb\u00E9m pode ativar um breve sinal sonoro de conclus\u00E3o em Configura\u00E7\u00F5es \u2192 Som e vibra\u00E7\u00E3o. Os downloads de modelos exibem sua pr\u00F3pria notifica\u00E7\u00E3o de progresso com velocidade e tempo estimado.</string>
+    <string name="faq_a14">Sim. Enquanto o aplicativo está em segundo plano, uma notificação acompanha o status do modelo — carregado, gerando e, então, resposta pronta — e permite copiar ou compartilhar a resposta. Você também pode ativar um breve sinal sonoro de conclusão em Configurações → Geral → Tocar som ao concluir a geração. Os downloads de modelos exibem sua própria notificação de progresso com velocidade e tempo estimado.</string>
     <string name="faq_q15">O ditado por voz envia minha voz para algum lugar?</string>
     <string name="faq_a15">Não. Toque no microfone no campo de mensagem e fale — um modelo de reconhecimento de fala transforma suas palavras em texto no seu celular enquanto você fala, em 35 idiomas. O áudio nunca é salvo nem enviado para lugar nenhum, então o ditado funciona totalmente offline. O modelo (718 MB) é baixado uma vez, na primeira vez que você usa o microfone.</string>
     <string name="models">Modelos</string>
@@ -112,8 +113,6 @@
     <string name="download_model">Baixar</string>
     <string name="storage_used_models">Modelos: %s</string>
     <string name="storage_available">%s dispon\u00EDvel</string>
-    <string name="downloads_folder">Pasta de downloads</string>
-    <string name="custom_folder">Pasta personalizada</string>
     <string name="delete_model_confirm">Excluir %s?</string>
     <string name="delete_model_message">Isso remover\u00E1 permanentemente o arquivo do modelo.</string>
     <string name="downloaded_models">Baixados</string>
@@ -177,13 +176,6 @@
     <string name="expand_thinking">Expandir racioc\u00EDnio</string>
     <string name="thoughts">Pensamentos</string>
     <string name="functionality_not_available">Funcionalidade n\u00E3o dispon\u00EDvel \uD83D\uDE48</string>
-    <string name="whats_new">Novidades</string>
-    <string name="whats_new_item_1">Novos modelos Gemma 4 (E2B, E4B)</string>
-    <string name="whats_new_item_2">Par\u00E2metros de gera\u00E7\u00E3o por modelo</string>
-    <string name="whats_new_item_3">Controle de or\u00E7amento de racioc\u00EDnio</string>
-    <string name="whats_new_vision">Vis\u00E3o \u2014 envie uma foto e converse sobre ela</string>
-    <string name="whats_new_vision_detail">Escolha uma imagem da galeria ou tire uma</string>
-    <string name="whats_new_vision_models">Funciona com Gemma, Qwen &amp; Ministral</string>
 
     <!-- System prompts -->
     <string name="system_prompts">Prompts de sistema</string>
@@ -246,7 +238,6 @@
     <string name="screenshot_fine_tune_sub">par\u00E2metros de gera\u00E7\u00E3o</string>
     <string name="supports_your_language">Compatível com seu idioma</string>
     <string name="other_models">Outros modelos</string>
-    <string name="language">Idioma</string>
     <string name="language_system_default">Padrão do sistema</string>
 
     <!-- Notificação do serviço do motor de inferência (serviço em
@@ -278,17 +269,12 @@
     <string name="inference_engine_unavailable">O motor de inferência não está disponível no momento. Tente novamente em instantes.</string>
 
     <!-- Som e vibração -->
-    <string name="sound_and_haptic">Som e vibração</string>
-    <string name="sound_and_haptic_subtitle">Som ao concluir e vibração ao digitar</string>
     <string name="sound_on_completion_title">Tocar som ao concluir a geração</string>
     <string name="sound_on_completion_desc">Toca um breve sinal sonoro quando o modelo termina uma resposta enquanto o app está em segundo plano.</string>
-    <string name="haptic_on_generation_title">Vibração durante a geração</string>
-    <string name="haptic_on_generation_desc">Uma vibração suave conforme cada parte da resposta chega.</string>
 
     <!-- Ferramentas -->
     <string name="tools">Ferramentas</string>
     <string name="tools_subtitle">Deixe os modelos capazes realizarem ações</string>
-    <string name="set_up_tools">Configurar ferramentas</string>
     <string name="tools_section_intro">As ferramentas permitem que modelos capazes realizem ações durante uma resposta, como buscar na web ou fazer um cálculo. Cada ferramenta vem desativada por padrão — ative apenas as que você quiser. As ferramentas funcionam somente com modelos compatíveis (procure o selo com o ícone de chave).</string>
     <string name="tools_params_sheet_subtitle">O modelo pode usá-las durante uma resposta</string>
     <string name="tools_example_label">Exemplo: %1$s</string>
@@ -310,8 +296,6 @@
     <string name="storage_fallback_used">Seletor de pastas indisponível — o armazenamento do app será usado para os modelos.</string>
 
     <!-- Novidades -->
-    <string name="whats_new_tools">Busca na web, carregar página e executar JavaScript</string>
-    <string name="whats_new_cache">Respostas mais rápidas com prompts &amp; ferramentas em cache</string>
     <string name="attach_document">Anexar documento</string>
     <string name="attached_document">Documento anexado</string>
     <string name="camera_unavailable">Nenhuma câmera disponível</string>
@@ -350,12 +334,6 @@
     <string name="tools_unsupported">Este modelo não é compatível com ferramentas</string>
     <string name="vision_module_available">Adicionar suporte a imagens · Baixar</string>
     <string name="vision_module_downloading">Baixando suporte a imagens — pronto na próxima vez que você carregar este modelo</string>
-    <string name="whats_new_documents">Documentos — faça perguntas sobre seus arquivos</string>
-    <string name="whats_new_documents_detail">Anexe PDFs, arquivos do Word, e-books e mais</string>
-    <string name="whats_new_documents_search">A busca no dispositivo encontra os trechos certos</string>
-    <string name="whats_new_voice">Voz — toque no microfone e fale</string>
-    <string name="whats_new_voice_detail">Suas palavras aparecem enquanto você fala</string>
-    <string name="whats_new_voice_languages">Funciona offline em 35 idiomas</string>
     <string name="dictation_start">Iniciar ditado</string>
     <string name="dictation_stop">Parar ditado</string>
     <string name="dictation_permission_denied">Permita o acesso ao microfone para ditar.</string>
@@ -371,4 +349,30 @@
     <string name="branch_title">%1$s (ramificação)</string>
     <string name="branch_title_numbered">%1$s (ramificação %2$d)</string>
     <string name="branch_created">Continuando em uma nova conversa</string>
+
+    <!-- General settings -->
+    <string name="general">Geral</string>
+    <string name="general_subtitle">Aparência, idioma e resposta tátil</string>
+    <string name="first_screen">Tela inicial</string>
+    <string name="last_opened_chat">Última conversa aberta</string>
+    <string name="appearance">Aparência</string>
+    <string name="appearance_system">Sistema</string>
+    <string name="appearance_light">Claro</string>
+    <string name="appearance_dark">Escuro</string>
+    <string name="app_language">Idioma do aplicativo</string>
+    <string name="haptic_feedback">Resposta tátil</string>
+    <string name="greeting_morning">Bom dia</string>
+    <string name="greeting_afternoon">Boa tarde</string>
+    <string name="greeting_evening">Boa noite</string>
+    <string name="greeting_mind_today">No que você está pensando hoje?</string>
+    <string name="greeting_mind_tonight">No que você está pensando esta noite?</string>
+    <string name="greeting_help">Como posso ajudar?</string>
+    <string name="greeting_start">Por onde começamos?</string>
+    <string name="greeting_ask">Pergunte o que quiser</string>
+    <string name="greeting_working">No que você está trabalhando?</string>
+    <string name="greeting_idea">Tem uma ideia para explorar?</string>
+    <string name="attach">Anexar</string>
+    <string name="remove_image">Remover imagem</string>
+    <string name="thinking_on">Raciocínio ativado</string>
+    <string name="thinking_off">Raciocínio desativado</string>
 </resources>

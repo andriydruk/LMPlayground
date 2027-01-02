@@ -40,6 +40,41 @@ struct WebToolTests {
         #expect(WebSearchTool.extractURL("https://example.com") == "https://example.com")
     }
 
+    private func search(_ status: Int, _ html: String, query: String = "swift", maxResults: Int = 5) throws -> [String: Any] {
+        let reply = try WebSearchTool(links: WebLinkStore())
+            .parseResponse(status: status, html: html, query: query, maxResults: maxResults)
+        return try #require(JSONSerialization.jsonObject(with: Data(reply.utf8)) as? [String: Any])
+    }
+
+    @Test func searchResultsCarryTitleReferenceAndSnippet() throws {
+        let html = (1...3).map { """
+            <div class="result results_links">
+            <h2 class="result__title"><a href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fexample.com%2F\($0)&rut=x">Title \($0)</a></h2>
+            <a class="result__snippet">Snippet \($0)</a></div>
+            """ }.joined()
+        let reply = try search(200, html, maxResults: 2)
+        #expect(reply["error"] == nil)
+        let results = try #require(reply["results"] as? [[String: String]])
+        #expect(results.count == 2)
+        #expect(results.first == ["title": "Title 1", "ref": "ddg:1", "snippet": "Snippet 1"])
+    }
+
+    @Test(arguments: [200, 202]) func challengePageIsReportedAsBlocked(status: Int) throws {
+        let reply = try search(status, #"<form id="challenge-form"><div class="anomaly-modal__title">Unfortunately, bots use DuckDuckGo too.</div></form>"#)
+        #expect(reply["error"] as? String == WebSearchTool.blockedMessage)
+        #expect(reply["results"] == nil)
+    }
+
+    @Test func emptySearchRepliesSayWhy() throws {
+        #expect(try search(202, "")["error"] as? String == WebSearchTool.blockedMessage)
+        #expect(try search(503, "")["error"] as? String == "Search failed: HTTP 503")
+
+        let none = try search(200, "<html></html>", query: #"say "hi""#)
+        #expect(none["error"] == nil)
+        #expect(none["message"] as? String == "No results found")
+        #expect(none["query"] as? String == #"say "hi""#)
+    }
+
     @Test func linkStoreHandsOutAndRestoresReferences() {
         let store = WebLinkStore()
         let a = store.reference("https://a.example")

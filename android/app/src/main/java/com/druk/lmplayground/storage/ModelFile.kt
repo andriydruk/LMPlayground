@@ -13,6 +13,5 @@ data class StorageInfo(
     val path: String,
     val usedBytes: Long,
     val totalBytes: Long,
-    val availableBytes: Long,
-    val isCustomFolder: Boolean
+    val availableBytes: Long
 )

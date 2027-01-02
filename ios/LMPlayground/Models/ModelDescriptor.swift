@@ -38,6 +38,42 @@ struct ModelDescriptor: Identifiable, Hashable, Sendable {
     }
 }
 
+extension ModelDescriptor {
+    /// Whether a search of the model list finds it (Android: ModelInfo.matchesQuery).
+    func matches(_ query: String) -> Bool {
+        ModelSearch.matches(query, in: [name, summary, filename])
+    }
+}
+
+/// What a model can do beyond chat: its badges, and the model list's filters.
+enum ModelCapability: CaseIterable, Identifiable {
+    case vision, tools, thinking
+
+    var id: Self { self }
+}
+
+extension ModelDescriptor {
+    /// The badges its row shows. Among the downloaded models, vision counts
+    /// once the image module is there.
+    func capabilities(downloaded: Bool) -> Set<ModelCapability> {
+        var found: Set<ModelCapability> = []
+        if downloaded ? isMmprojDownloaded : isVision { found.insert(.vision) }
+        if supportsTools { found.insert(.tools) }
+        if offersThinkingToggle || thinkingMode == .always { found.insert(.thinking) }
+        return found
+    }
+}
+
+/// The model list's search: every word typed has to appear somewhere, in any
+/// order, ignoring case and accents. An empty query finds everything.
+enum ModelSearch {
+    static func matches(_ query: String, in fields: [String]) -> Bool {
+        query.split(whereSeparator: \.isWhitespace).allSatisfy { word in
+            fields.contains { $0.localizedStandardContains(word) }
+        }
+    }
+}
+
 /// Capabilities read from each model's chat template the first time it loads.
 /// They override the catalog's static flags (which can be wrong) and give
 /// imported models their badges. Android's StoragePreferences.detectedCaps.

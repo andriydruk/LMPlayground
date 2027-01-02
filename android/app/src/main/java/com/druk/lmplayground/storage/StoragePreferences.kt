@@ -2,8 +2,16 @@ package com.druk.lmplayground.storage
 
 import android.content.Context
 import android.net.Uri
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.edit
 import androidx.core.net.toUri
+
+/** Light, dark, or whichever the system uses. */
+enum class Appearance(val nightMode: Int) {
+    SYSTEM(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM),
+    LIGHT(AppCompatDelegate.MODE_NIGHT_NO),
+    DARK(AppCompatDelegate.MODE_NIGHT_YES),
+}
 
 class StoragePreferences(context: Context) {
 
@@ -22,7 +30,21 @@ class StoragePreferences(context: Context) {
         get() = prefs.getBoolean("sound_on_completion", true)
         set(value) = prefs.edit { putBoolean("sound_on_completion", value) }
 
-    /** Per-token typewriter haptic while a response streams in. */
+    /** Open the chat that was open last at launch, instead of a new one. */
+    var openLastChat: Boolean
+        get() = prefs.getBoolean("open_last_chat", false)
+        set(value) = prefs.edit { putBoolean("open_last_chat", value) }
+
+    /** The chat that was open last, for [openLastChat]. */
+    var lastSessionId: String?
+        get() = prefs.getString("last_session_id", null)
+        set(value) = prefs.edit { putString("last_session_id", value) }
+
+    var appearance: Appearance
+        get() = Appearance.entries.find { it.name == prefs.getString("appearance", null) } ?: Appearance.SYSTEM
+        set(value) = prefs.edit { putString("appearance", value.name) }
+
+    /** Haptics while the model thinks and a response streams in. */
     var hapticOnGeneration: Boolean
         get() = prefs.getBoolean("haptic_on_generation", true)
         set(value) = prefs.edit { putBoolean("haptic_on_generation", value) }

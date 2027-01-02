@@ -75,8 +75,7 @@ class StorageRepository(
                 path = "Not configured",
                 usedBytes = 0,
                 totalBytes = 0,
-                availableBytes = 0,
-                isCustomFolder = true
+                availableBytes = 0
             )
         }
         
@@ -107,8 +106,7 @@ class StorageRepository(
                 path = displayPath,
                 usedBytes = 0,
                 totalBytes = 0,
-                availableBytes = 0,
-                isCustomFolder = true
+                availableBytes = 0
             )
         }
         
@@ -133,8 +131,7 @@ class StorageRepository(
             path = displayPath,
             usedBytes = usedBytes,
             totalBytes = statFs?.totalBytes ?: 0,
-            availableBytes = statFs?.availableBytes ?: 0,
-            isCustomFolder = true
+            availableBytes = statFs?.availableBytes ?: 0
         )
     }
 

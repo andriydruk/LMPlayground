@@ -469,7 +469,7 @@ private fun SheetScene(
             Column(modifier = Modifier.fillMaxSize()) {
                 // Dimmed chat peek behind the sheet.
                 Box {
-                    ConversationBar(modelInfo = modelInfo, modelStatus = null)
+                    ConversationBar()
                     Box(
                         modifier = Modifier
                             .matchParentSize()
@@ -829,7 +829,7 @@ class StoreScreenshots(
                         Column(
                             modifier = Modifier.fillMaxSize()
                         ) {
-                            ConversationBar(modelInfo = null, modelStatus = null)
+                            ConversationBar()
                             androidx.compose.material3.Card(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -883,7 +883,7 @@ class StoreScreenshots(
                 ) {
                     Surface(modifier = Modifier.fillMaxSize()) {
                         Column {
-                            ConversationBar(modelInfo = gemma4, modelStatus = null)
+                            ConversationBar()
                             Column(
                                 modifier = Modifier
                                     .weight(1f)
@@ -930,7 +930,7 @@ class StoreScreenshots(
                 ) {
                     Surface(modifier = Modifier.fillMaxSize()) {
                         Column {
-                            ConversationBar(modelInfo = gemma4, modelStatus = null)
+                            ConversationBar()
                             // In the app the chips dock above the input, but
                             // the device frame crops the bottom of the screen
                             // — so for the store shot the chip sits under the
@@ -985,7 +985,7 @@ class StoreScreenshots(
                 ) {
                     Surface(modifier = Modifier.fillMaxSize()) {
                         Column {
-                            ConversationBar(modelInfo = gemma4, modelStatus = null)
+                            ConversationBar()
                             Column(
                                 modifier = Modifier
                                     .weight(1f)
@@ -1109,7 +1109,7 @@ class OgBanner {
         ScaledFonts {
             Surface(modifier = Modifier.fillMaxSize()) {
                 Column(modifier = Modifier.fillMaxSize()) {
-                    ConversationBar(modelInfo = null, modelStatus = null)
+                    ConversationBar()
                     androidx.compose.material3.Card(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -1190,7 +1190,7 @@ class OgBanner {
         ScaledFonts {
             Surface(modifier = Modifier.fillMaxSize()) {
                 Column {
-                    ConversationBar(modelInfo = gemma4, modelStatus = null)
+                    ConversationBar()
                     Column(
                         modifier = Modifier
                             .weight(1f)

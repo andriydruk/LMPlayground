@@ -6,6 +6,7 @@ import androidx.annotation.MainThread
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.asFlow
 import androidx.lifecycle.switchMap
 import androidx.lifecycle.viewModelScope
 import com.druk.llamacpp.InferenceLimits
@@ -42,6 +43,7 @@ import android.provider.OpenableColumns
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import android.net.Uri
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -498,6 +500,17 @@ class ConversationViewModel(val app: Application) : AndroidViewModel(app) {
                     if (s is InferenceState.Crashed) onInferenceCrashed()
                 }
             }
+        }
+
+        // Launch: back to the chat that was open last, if it still exists.
+        val lastSessionId = storagePreferences.lastSessionId
+        viewModelScope.launch {
+            if (storagePreferences.openLastChat && lastSessionId != null &&
+                sessionStore.getSession(lastSessionId) != null
+            ) {
+                loadSession(lastSessionId)
+            }
+            _currentSessionId.asFlow().filterNotNull().collect { storagePreferences.lastSessionId = it }
         }
 
         // Failed document indexing leaves no chip behind (the row is
@@ -1076,6 +1089,7 @@ class ConversationViewModel(val app: Application) : AndroidViewModel(app) {
             _currentSessionId.value = null
             _sessionModelHint.value = null
             uiState.resetMessages()
+            uiState.nextGreeting()
             // Fresh conversation starts with no web_search references.
             toolRegistry.webLinkStore.clear()
 
@@ -1202,11 +1216,12 @@ class ConversationViewModel(val app: Application) : AndroidViewModel(app) {
     @MainThread
     fun deleteSession(sessionId: String) {
         viewModelScope.launch {
+            val isOpen = _currentSessionId.value == sessionId
+            // A reply still being written would save into the deleted chat.
+            if (isOpen) runtime.cancelAndJoinGeneration()
             sessionStore.deleteSession(sessionId)
-            if (_currentSessionId.value == sessionId) {
-                _currentSessionId.value = null
-                uiState.resetMessages()
-            }
+            // Starts clean: the model must not remember the deleted chat.
+            if (isOpen && _currentSessionId.value == sessionId) newConversation()
         }
     }
 

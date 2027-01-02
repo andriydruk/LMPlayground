@@ -43,27 +43,47 @@ struct WebSearchTool: Tool {
         var components = URLComponents(string: "https://html.duckduckgo.com/html/")!
         components.queryItems = [URLQueryItem(name: "q", value: query)]
         do {
-            let (data, _) = try await session.data(from: components.url!)
-            let document = try SwiftSoup.parse(String(decoding: data, as: UTF8.self))
-            var results: [[String: String]] = []
-            for element in try document.select(".result.results_links") {
-                if results.count >= maxResults { break }
-                guard let titleElement = try element.select(".result__title a").first() else { continue }
-                let title = try titleElement.text().trimmingCharacters(in: .whitespaces)
-                let url = Self.extractURL(try titleElement.attr("href"))
-                let snippet = try element.select(".result__snippet").first()?.text().trimmingCharacters(in: .whitespaces) ?? ""
-                if title.isEmpty || url.isEmpty { continue }
-                // A compact reference instead of the URL saves context
-                // tokens; web_fetch resolves it back.
-                results.append(["title": title, "ref": links.reference(url), "snippet": snippet])
-            }
-            if results.isEmpty {
-                return json(["results": [], "query": query, "message": "No results found"])
-            }
-            return json(["results": results, "query": query])
+            let (data, response) = try await session.data(from: components.url!)
+            return try parseResponse(
+                status: (response as? HTTPURLResponse)?.statusCode ?? 200,
+                html: String(decoding: data, as: UTF8.self),
+                query: query,
+                maxResults: maxResults
+            )
         } catch {
             return errorJSON(error.localizedDescription)
         }
+    }
+
+    static let blockedMessage = "The search engine blocked this search as automated traffic, so it did not run. "
+        + "This does not mean there are no results. Web search may work again later."
+
+    /// Turns DuckDuckGo's reply into the JSON handed to the model.
+    func parseResponse(status: Int, html: String, query: String, maxResults: Int) throws -> String {
+        let document = try SwiftSoup.parse(html)
+        var results: [[String: String]] = []
+        for element in try document.select(".result.results_links") {
+            if results.count >= maxResults { break }
+            guard let titleElement = try element.select(".result__title a").first() else { continue }
+            let title = try titleElement.text().trimmingCharacters(in: .whitespaces)
+            let url = Self.extractURL(try titleElement.attr("href"))
+            let snippet = try element.select(".result__snippet").first()?.text().trimmingCharacters(in: .whitespaces) ?? ""
+            if title.isEmpty || url.isEmpty { continue }
+            // A compact reference instead of the URL saves context
+            // tokens; web_fetch resolves it back.
+            results.append(["title": title, "ref": links.reference(url), "snippet": snippet])
+        }
+        if results.isEmpty {
+            // An empty list would tell the model that nothing exists on the
+            // topic, so say when the search did not run at all. DuckDuckGo
+            // answers 202 when it wants a human to solve a challenge.
+            if try status == 202 || document.select("#challenge-form").first() != nil {
+                return errorJSON(Self.blockedMessage)
+            }
+            if !(200..<300).contains(status) { return errorJSON("Search failed: HTTP \(status)") }
+            return json(["results": [], "query": query, "message": "No results found"])
+        }
+        return json(["results": results, "query": query])
     }
 
     /// DuckDuckGo wraps links as //duckduckgo.com/l/?uddg=<encoded>&...

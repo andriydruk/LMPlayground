@@ -1,12 +1,14 @@
 package com.druk.lmplayground.models
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,7 +23,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Eject
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Tune
@@ -45,28 +46,26 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.druk.lmplayground.R
-import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.HazeStyle
-import dev.chrisbanes.haze.hazeEffect
+import com.druk.lmplayground.theme.GlassBackdrop
+import com.druk.lmplayground.theme.glass
+
+/** Dims the chat, behind the card as well. */
+private val Scrim = Color.Black.copy(alpha = 0.4f)
 
 @Composable
 fun SelectModelDialog(
     models: List<ModelWithStatus>,
     isModelLoaded: Boolean = false,
-    /**
-     * When > 0, the dialog Card is centered inside the chat pane rather than
-     * the full window — used on tablet so the picker doesn't appear to cover
-     * the sessions sidebar on its way to the chat area. Pass the sidebar's
-     * effective width here (e.g. `320.dp`).
-     */
-    chatPaneStartOffset: Dp = 0.dp,
-    hazeState: HazeState? = null,
-    hazeStyle: HazeStyle = HazeStyle.Unspecified,
+    /** File name of the loaded model, highlighted in the list. */
+    selectedFilename: String? = null,
+    /** The chat, seen through the card. */
+    backdrop: GlassBackdrop? = null,
     onLoadModel: (ModelInfo) -> Unit,
     onUnloadModel: () -> Unit = {},
     onGenerationParams: () -> Unit = {},
@@ -77,10 +76,9 @@ fun SelectModelDialog(
     val downloadedModels = models.filter { it.isDownloaded }
 
     // Rendered as an in-composition overlay (not a platform Dialog) so the
-    // frosted card can blur the chat behind it — Haze can't reach across the
-    // separate window a Dialog uses. Already lives inside the chat pane, so
-    // chatPaneStartOffset is no longer needed for centering. Back press and
-    // taps on the scrim dismiss; taps on the card are consumed.
+    // glass card can show the chat behind it, which a Dialog's separate
+    // window couldn't. Back press and taps on the scrim dismiss; taps on
+    // the card are consumed.
     BackHandler(onBack = onDismissRequest)
 
     // The overlay sits in the chat pane, not above the IME, so an open
@@ -96,7 +94,7 @@ fun SelectModelDialog(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black.copy(alpha = 0.4f))
+            .background(Scrim)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -104,7 +102,6 @@ fun SelectModelDialog(
             ),
         contentAlignment = Alignment.Center
     ) {
-        val frosted = hazeState != null
         Surface(
             // The card caps at a comfortable 560dp on wide windows while
             // expanding to fill narrow phones.
@@ -116,19 +113,14 @@ fun SelectModelDialog(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
                     onClick = {}
-                ),
-            shape = RoundedCornerShape(16.dp),
-            color = if (frosted) Color.Transparent else MaterialTheme.colorScheme.surface,
+                )
+                .glass(backdrop, 28.dp, thick = true, scrim = Scrim),
+            shape = RoundedCornerShape(28.dp),
+            color = Color.Transparent,
             contentColor = MaterialTheme.colorScheme.onSurface,
-            tonalElevation = if (frosted) 0.dp else 6.dp,
-            shadowElevation = 12.dp,
         ) {
-            Box(
-                modifier = if (frosted) {
-                    Modifier.hazeEffect(hazeState!!, hazeStyle)
-                } else Modifier
-            ) {
-            LazyColumn {
+            Box {
+            LazyColumn(contentPadding = PaddingValues(top = 10.dp)) {
                 if (downloadedModels.isEmpty()) {
                     item {
                         Text(
@@ -149,6 +141,7 @@ fun SelectModelDialog(
                             // actually present, so the picker reflects whether
                             // vision will really work once this model is loaded.
                             vision = modelWithStatus.isMmprojDownloaded,
+                            selected = modelWithStatus.model.filename == selectedFilename,
                         ) {
                             onDismissRequest()
                             onLoadModel(modelWithStatus.model)
@@ -221,13 +214,22 @@ fun SelectModelDialog(
 fun Model(
     model: ModelInfo,
     vision: Boolean = model.isVision,
+    // The loaded model: outlined, on a wash of the same colour.
+    selected: Boolean = false,
     onClick: () -> Unit
 ) {
+    val accent = MaterialTheme.colorScheme.primary
     Button(
         onClick = onClick,
+        shape = RoundedCornerShape(18.dp),
         colors = ButtonDefaults.buttonColors(
-            containerColor = Color.Transparent
-        )
+            containerColor = if (selected) accent.copy(alpha = 0.14f) else Color.Transparent
+        ),
+        border = if (selected) BorderStroke(1.5.dp, accent) else null,
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+        modifier = Modifier
+            .padding(horizontal = 10.dp)
+            .semantics { this.selected = selected }
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -273,13 +275,7 @@ fun Model(
         ModelCapabilityIcons(
             model = model,
             vision = vision,
-            modifier = Modifier.padding(end = 4.dp)
-        )
-        Icon(
-            imageVector = Icons.Outlined.AutoAwesome,
-            modifier = Modifier.padding(4.dp),
-            tint = MaterialTheme.colorScheme.onSurface,
-            contentDescription = null
+            modifier = Modifier.padding(start = 8.dp)
         )
     }
 }

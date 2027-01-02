@@ -12,7 +12,7 @@
     <string name="menu_home">Home</string>
     <string name="menu_gallery">Galerij</string>
     <string name="menu_slideshow">Diavoorstelling</string>
-    <string name="conversations">Gesprekken</string>
+    <string name="conversations">Chats</string>
     <string name="profile">Profiel</string>
     <string name="jumpBottom">Spring naar onderen</string>
     <string name="send">Verzenden</string>
@@ -47,6 +47,7 @@
     <string name="not_available_subtitle">Pak een drankje en kom later nog eens terug!</string>
     <string name="attached_image">Bijgevoegde afbeelding</string>
     <string name="search">Zoeken</string>
+    <string name="no_results">Geen resultaten</string>
     <string name="info">Informatie</string>
     <string name="more_options">Meer opties</string>
     <string name="touch_and_hold_to_record">Houd ingedrukt om op te nemen</string>
@@ -119,7 +120,7 @@
     <string name="faq_q13">Versturen de webtools mijn gegevens online?</string>
     <string name="faq_a13">Alleen wanneer je ze inschakelt. Zoeken op het web stuurt de zoekopdracht van het model naar DuckDuckGo, en Webpagina ophalen downloadt de pagina\'s die het model kiest te openen — die verzoeken gaan naar de websites zelf, niet naar de ontwikkelaar. JavaScript uitvoeren blijft volledig op je apparaat zonder internettoegang. Met elke tool uit (de standaard) verlaat er niets je apparaat. Zie het privacybeleid voor details.</string>
     <string name="faq_q14">Geeft de app een melding wanneer een antwoord klaar is?</string>
-    <string name="faq_a14">Ja. Terwijl de app op de achtergrond draait, houdt een melding de status van het model bij — geladen, genereren, daarna antwoord gereed — en kun je het antwoord kopiëren of delen. Je kunt ook een korte voltooiingstoon inschakelen via Instellingen → Geluid en haptiek. Modeldownloads tonen hun eigen voortgangsmelding met snelheid en resterende tijd.</string>
+    <string name="faq_a14">Ja. Terwijl de app op de achtergrond draait, houdt een melding de status van het model bij — geladen, genereren, daarna antwoord gereed — en kun je het antwoord kopiëren of delen. Je kunt ook een korte voltooiingstoon inschakelen via Instellingen → Algemeen → Geluid afspelen wanneer het genereren klaar is. Modeldownloads tonen hun eigen voortgangsmelding met snelheid en resterende tijd.</string>
     <string name="faq_q15">Stuurt spraakdictatie mijn stem ergens naartoe?</string>
     <string name="faq_a15">Nee. Tik op de microfoon in het berichtveld en spreek — een spraakherkenningsmodel zet je woorden op je telefoon om in tekst terwijl je praat, in 35 talen. De audio wordt nooit opgeslagen of ergens naartoe gestuurd, dus dictatie werkt volledig offline. Het model (718 MB) wordt één keer gedownload, de eerste keer dat je de microfoon gebruikt.</string>
 
@@ -130,8 +131,6 @@
     <string name="download_model">Downloaden</string>
     <string name="storage_used_models">Modellen: %s</string>
     <string name="storage_available">%s beschikbaar</string>
-    <string name="downloads_folder">Downloadmap</string>
-    <string name="custom_folder">Aangepaste map</string>
     <string name="delete_model_confirm">%s verwijderen?</string>
     <string name="delete_model_message">Hiermee wordt het modelbestand permanent verwijderd.</string>
     <string name="downloaded_models">Gedownload</string>
@@ -182,14 +181,14 @@
 
     <!-- General UI -->
     <string name="select_model">Model selecteren</string>
-    <string name="new_conversation">Nieuw gesprek</string>
+    <string name="new_conversation">Nieuwe chat</string>
     <string name="close">Sluiten</string>
     <string name="pinned_label">Vastgezet</string>
     <string name="unpin">Losmaken</string>
     <string name="pin">Vastzetten</string>
     <string name="rename">Naam wijzigen</string>
     <string name="delete">Verwijderen</string>
-    <string name="rename_conversation">Gesprek hernoemen</string>
+    <string name="rename_conversation">Chat hernoemen</string>
     <string name="previously_used_model">Eerder gebruikt: %s</string>
 
     <!-- Storage -->
@@ -204,7 +203,7 @@
     <string name="generation_parameters">Generatieparameters</string>
     <string name="reset">Resetten</string>
     <string name="context_size">Contextgrootte</string>
-    <string name="will_reset_conversation">Gesprek wordt gereset</string>
+    <string name="will_reset_conversation">Chat wordt gereset</string>
     <string name="thinking_budget">Denkbudget</string>
     <string name="tokens_value">%d tokens</string>
     <string name="temperature">Temperatuur</string>
@@ -276,17 +275,9 @@
     <string name="model_category_enterprise">Zakelijk chatmodel</string>
 
     <!-- What\'s New -->
-    <string name="whats_new">Wat is er nieuw</string>
-    <string name="whats_new_vision">Vision — stuur een foto en chat erover</string>
-    <string name="whats_new_vision_detail">Kies een afbeelding uit je galerij of maak er een</string>
-    <string name="whats_new_vision_models">Werkt met Gemma, Qwen &amp; Ministral</string>
-    <string name="whats_new_item_1">Nieuwe Gemma 4-modellen (E2B, E4B)</string>
-    <string name="whats_new_item_2">Generatieparameters per model</string>
-    <string name="whats_new_item_3">Besturing van denkbudget</string>
 
     <string name="supports_your_language">Ondersteunt jouw taal</string>
     <string name="other_models">Andere modellen</string>
-    <string name="language">Taal</string>
     <string name="language_system_default">Systeemstandaard</string>
 
     <!-- Melding van de inferentie-engineservice (voorgrondservice
@@ -299,20 +290,17 @@
     <string name="inference_notification_loaded_title">Model geladen</string>
     <string name="inference_engine_crashed">Oeps, er ging iets mis.\nLaad het model opnieuw.</string>
     <string name="message_too_large">Het bericht is %1$d KB en overschrijdt de limiet van %2$d KB. Probeer een korter bericht te sturen.</string>
-    <string name="replay_history_too_large">De gespreksgeschiedenis is te groot om in dit model opnieuw te laden. Start een nieuwe chat om verder te gaan.</string>
+    <string name="replay_history_too_large">De chatgeschiedenis is te groot om in dit model opnieuw te laden. Start een nieuwe chat om verder te gaan.</string>
     <string name="system_prompt_too_large">De systeemprompt is %1$d KB en overschrijdt de limiet van %2$d KB. Probeer een kortere prompt.</string>
-    <string name="history_message_too_large">Een opgeslagen bericht in dit gesprek is te groot om opnieuw te laden. Start een nieuwe chat om verder te gaan.</string>
+    <string name="history_message_too_large">Een opgeslagen bericht in deze chat is te groot om opnieuw te laden. Start een nieuwe chat om verder te gaan.</string>
     <string name="model_load_failed_status">Kan model niet laden</string>
     <string name="model_load_failed_title">Kan model niet laden</string>
     <string name="model_load_failed_message">Kan %1$s niet laden. Het bestand is mogelijk beschadigd of gebruikt een architectuur die deze versie van de app nog niet ondersteunt. Probeer een ander model of werk de app bij.</string>
     <string name="model_load_failed_dismiss">OK</string>
 
     <!-- What's new (1.7.0) -->
-    <string name="whats_new_tools">Zoeken op het web, pagina ophalen en JavaScript uitvoeren</string>
-    <string name="whats_new_cache">Snellere antwoorden met gecachte prompts &amp; tools</string>
 
     <!-- Tools -->
-    <string name="set_up_tools">Tools instellen</string>
     <string name="tools">Tools</string>
     <string name="tools_subtitle">Laat capabele modellen acties uitvoeren</string>
     <string name="tools_section_intro">Met tools kunnen capabele modellen tijdens een antwoord acties uitvoeren, zoals zoeken op het web of een berekening maken. Elke tool staat standaard uit – zet alleen de tools aan die je wilt gebruiken. Tools werken alleen met modellen die ze ondersteunen (let op het hamersymbool).</string>
@@ -332,13 +320,9 @@
     <string name="cd_supports_tools">Ondersteunt tools</string>
     <string name="cd_supports_thinking">Ondersteunt denken</string>
 
-    <!-- Sound and Haptic -->
-    <string name="sound_and_haptic">Geluid en haptiek</string>
-    <string name="sound_and_haptic_subtitle">Voltooiingsgeluid en haptiek bij typen</string>
+    <!-- Completion sound -->
     <string name="sound_on_completion_title">Geluid afspelen wanneer het genereren klaar is</string>
     <string name="sound_on_completion_desc">Speelt een korte toon af wanneer het model een antwoord voltooit terwijl de app op de achtergrond draait.</string>
-    <string name="haptic_on_generation_title">Haptische feedback bij genereren</string>
-    <string name="haptic_on_generation_desc">Een zachte tik terwijl elk deel van het antwoord binnenkomt.</string>
 
     <!-- Inference notification -->
     <string name="inference_notification_generating_title">Antwoord genereren…</string>
@@ -393,12 +377,6 @@
     <string name="tools_unsupported">Dit model ondersteunt geen tools</string>
     <string name="vision_module_available">Beeldondersteuning toevoegen · Downloaden</string>
     <string name="vision_module_downloading">Beeldondersteuning wordt gedownload — klaar bij het volgende laden van dit model</string>
-    <string name="whats_new_documents">Documenten — stel vragen over je bestanden</string>
-    <string name="whats_new_documents_detail">Voeg pdf\'s, Word-bestanden, e-books en meer toe</string>
-    <string name="whats_new_documents_search">Zoeken op het apparaat vindt de juiste passages</string>
-    <string name="whats_new_voice">Spraak — tik op de microfoon en spreek</string>
-    <string name="whats_new_voice_detail">Je woorden verschijnen terwijl je praat</string>
-    <string name="whats_new_voice_languages">Werkt offline in 35 talen</string>
     <string name="dictation_start">Dictatie starten</string>
     <string name="dictation_stop">Dictatie stoppen</string>
     <string name="dictation_permission_denied">Geef toegang tot de microfoon om te dicteren.</string>
@@ -414,4 +392,30 @@
     <string name="branch_title">%1$s (aftakking)</string>
     <string name="branch_title_numbered">%1$s (aftakking %2$d)</string>
     <string name="branch_created">Verder in een nieuwe chat</string>
+
+    <!-- General settings -->
+    <string name="general">Algemeen</string>
+    <string name="general_subtitle">Weergave, taal en haptiek</string>
+    <string name="first_screen">Startscherm</string>
+    <string name="last_opened_chat">Laatst geopende chat</string>
+    <string name="appearance">Weergave</string>
+    <string name="appearance_system">Systeem</string>
+    <string name="appearance_light">Licht</string>
+    <string name="appearance_dark">Donker</string>
+    <string name="app_language">App-taal</string>
+    <string name="haptic_feedback">Haptische feedback</string>
+    <string name="greeting_morning">Goedemorgen</string>
+    <string name="greeting_afternoon">Goedemiddag</string>
+    <string name="greeting_evening">Goedenavond</string>
+    <string name="greeting_mind_today">Waar denk je vandaag aan?</string>
+    <string name="greeting_mind_tonight">Waar denk je vanavond aan?</string>
+    <string name="greeting_help">Waarmee kan ik je helpen?</string>
+    <string name="greeting_start">Waar zullen we beginnen?</string>
+    <string name="greeting_ask">Vraag me wat je wilt</string>
+    <string name="greeting_working">Waar werk je aan?</string>
+    <string name="greeting_idea">Heb je een idee om te verkennen?</string>
+    <string name="attach">Bijvoegen</string>
+    <string name="remove_image">Afbeelding verwijderen</string>
+    <string name="thinking_on">Denken aan</string>
+    <string name="thinking_off">Denken uit</string>
 </resources>

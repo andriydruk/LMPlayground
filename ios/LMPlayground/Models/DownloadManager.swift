@@ -21,6 +21,39 @@ final class DownloadManager {
             guard bytesPerSecond > 0, expected > received else { return nil }
             return Double(expected - received) / bytesPerSecond
         }
+
+        /// "0.45 / 3.11 GB": both in the total's unit, always with the same
+        /// number of decimals, so the text keeps its length as it counts up.
+        var sizeText: String {
+            let unit: ByteCountFormatter.Units = expected >= 1_000_000_000 ? .useGB : .useMB
+            guard expected > 0 else { return Self.format(received, unit: unit) }
+            return "\(Self.format(received, unit: unit, showsUnit: false)) / \(Self.format(expected, unit: unit))"
+        }
+
+        /// "24.3 MB/s · 3m".
+        var paceText: String {
+            guard bytesPerSecond > 0 else { return "" }
+            var parts = ["\(Self.format(Int64(bytesPerSecond), unit: .useMB))/s"]
+            if let remainingSeconds {
+                // Whole minutes, then steps of five seconds: an estimate
+                // doesn't need to change every second.
+                let rounded = remainingSeconds >= 60 ? (remainingSeconds / 60).rounded() * 60
+                    : max((remainingSeconds / 5).rounded(.up) * 5, 5)
+                parts.append(Duration.seconds(rounded).formatted(
+                    .units(allowed: [.hours, .minutes, .seconds], width: .narrow, maximumUnitCount: 2)))
+            }
+            return parts.joined(separator: " · ")
+        }
+
+        private static func format(_ bytes: Int64, unit: ByteCountFormatter.Units, showsUnit: Bool = true) -> String {
+            let formatter = ByteCountFormatter()
+            formatter.countStyle = .file
+            formatter.allowedUnits = unit
+            formatter.allowsNonnumericFormatting = false
+            formatter.zeroPadsFractionDigits = true
+            formatter.includesUnit = showsUnit
+            return formatter.string(fromByteCount: bytes)
+        }
     }
 
     /// Why queued transfers aren't moving, when the network is the reason.
@@ -70,6 +103,8 @@ final class DownloadManager {
     @ObservationIgnored private var restarting: Set<String> = []
     @ObservationIgnored private let pathMonitor = NWPathMonitor()
     @ObservationIgnored private var path = (satisfied: true, expensive: false)
+    /// Files whose download the user cancelled, until they start it again.
+    @ObservationIgnored private var cancelled: Set<String> = []
 
     init(directory: URL = AppDirectories.models) {
         self.directory = directory
@@ -113,6 +148,7 @@ final class DownloadManager {
     func start(filename: String, url: URL) {
         guard !FileManager.default.fileExists(atPath: directory.appending(path: filename).path) else { return }
         requestNotificationPermission()
+        cancelled.remove(filename)
         sources[filename] = url
         retries[filename] = 0
         if downloads[filename] == nil || downloads[filename]?.failure != nil {
@@ -134,11 +170,13 @@ final class DownloadManager {
     }
 
     func cancel(_ filename: String) {
+        cancelled.insert(filename)
         session.getAllTasks { tasks in
             tasks.filter { $0.taskDescription == filename }.forEach { $0.cancel() }
         }
         downloads[filename] = nil
         sources[filename] = nil
+        lastSample[filename] = nil
     }
 
     /// One line per URLSession task, for diagnostics.
@@ -176,6 +214,8 @@ final class DownloadManager {
                 restarting.insert(name)
                 let received = task.countOfBytesReceived
                 let resumeData = await task.cancelByProducingResumeData()
+                // The user may have cancelled it in the meantime.
+                guard !cancelled.contains(name) else { continue }
                 let replacement = received > 0 ? resumeData.map { session.downloadTask(withResumeData: $0) } : nil
                 (replacement ?? session.downloadTask(with: request(for: url))).tagged(name).resume()
             }
@@ -211,15 +251,17 @@ final class DownloadManager {
     // MARK: - Delegate events (main actor)
 
     fileprivate func didWrite(_ filename: String, received: Int64, expected: Int64, task: URLSessionTask) {
+        // The transfer runs on for a moment after a cancel.
+        guard !cancelled.contains(filename) else { return }
         var progress = downloads[filename] ?? Progress()
         let now = Date()
         if let last = lastSample[filename] {
+            // Bytes arrive many times a second; show them once a second.
             let elapsed = now.timeIntervalSince(last.time)
-            if elapsed >= 0.5 {
-                let rate = Double(received - last.bytes) / elapsed
-                progress.bytesPerSecond = progress.bytesPerSecond == 0 ? rate : 0.7 * progress.bytesPerSecond + 0.3 * rate
-                lastSample[filename] = (now, received)
-            }
+            guard elapsed >= 1 else { return }
+            let rate = max(Double(received - last.bytes), 0) / elapsed
+            progress.bytesPerSecond = progress.bytesPerSecond == 0 ? rate : 0.7 * progress.bytesPerSecond + 0.3 * rate
+            lastSample[filename] = (now, received)
         } else {
             lastSample[filename] = (now, received)
             // First bytes: the size is known now, so check it fits.
@@ -252,6 +294,7 @@ final class DownloadManager {
         if (error as? URLError)?.code == .cancelled, resumeData == nil {
             return  // cancelled by the user
         }
+        lastSample[filename] = nil
         let attempt = (retries[filename] ?? 0) + 1
         retries[filename] = attempt
         if attempt <= Self.maxRetries {

@@ -2,43 +2,55 @@
 
 package com.druk.lmplayground.storage
 
-import android.content.Context
 import android.text.format.Formatter
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.outlined.Cancel
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -46,36 +58,56 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import kotlinx.coroutines.flow.drop
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import kotlin.math.roundToInt
 import com.druk.lmplayground.R
+import com.druk.lmplayground.download.DownloadProgressText
+import com.druk.lmplayground.models.ModelCapability
 import com.druk.lmplayground.models.ModelCapabilityIcons
 import com.druk.lmplayground.models.ModelInfo
 import com.druk.lmplayground.models.ModelInfoProvider
 import com.druk.lmplayground.models.ModelWithStatus
+import com.druk.lmplayground.models.capabilities
+import com.druk.lmplayground.models.matchesQuery
 import com.druk.lmplayground.models.releaseDateLabel
 import com.druk.lmplayground.models.supportsLanguage
+import com.druk.lmplayground.theme.GlassBackdrop
 import com.druk.lmplayground.theme.PlaygroundTheme
+import com.druk.lmplayground.theme.glass
+import com.druk.lmplayground.theme.glassBackdrop
+import com.druk.lmplayground.theme.rememberGlassBackdrop
 
 /**
- * Standalone Models screen used by [ModelsFragment] when reached via
+ * Standalone Models screen used by [ModelsActivity] when reached via
  * navigation on phone. Wraps [ModelsContent] in a Scaffold + back button. The
  * Content composable on its own is what the tablet Settings detail pane
  * embeds.
@@ -105,7 +137,6 @@ fun ModelsScreen(
     val snackbarHostState = remember { SnackbarHostState() }
 
     Scaffold(
-        snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.models)) },
@@ -140,18 +171,85 @@ fun ModelsScreen(
             onCancelMigration = onCancelMigration,
             embeddingModel = embeddingModel,
             dictationModel = dictationModel,
+            // The list runs on under the search field and the navigation bar.
             modifier = Modifier
                 .fillMaxSize()
-                .padding(padding),
+                .padding(
+                    top = padding.calculateTopPadding(),
+                    start = padding.calculateStartPadding(LocalLayoutDirection.current),
+                    end = padding.calculateEndPadding(LocalLayoutDirection.current),
+                ),
         )
     }
 }
 
 /**
+ * Finds models by name, maker or file name, with the badges in it as switches:
+ * only models with all the chosen ones are listed.
+ */
+@Composable
+private fun ModelSearchField(
+    query: String,
+    onQueryChange: (String) -> Unit,
+    filters: Set<ModelCapability>,
+    onFiltersChange: (Set<ModelCapability>) -> Unit,
+    backdrop: GlassBackdrop?,
+    modifier: Modifier = Modifier,
+) {
+    val focusManager = LocalFocusManager.current
+    TextField(
+        value = query,
+        onValueChange = onQueryChange,
+        placeholder = { Text(stringResource(R.string.search)) },
+        leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+        trailingIcon = {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(end = 6.dp)
+            ) {
+                ModelCapability.entries.forEach { capability ->
+                    IconToggleButton(
+                        checked = capability in filters,
+                        onCheckedChange = { onFiltersChange(if (it) filters + capability else filters - capability) },
+                        colors = IconButtonDefaults.iconToggleButtonColors(
+                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            checkedContainerColor = MaterialTheme.colorScheme.primary,
+                            checkedContentColor = MaterialTheme.colorScheme.onPrimary,
+                        ),
+                        modifier = Modifier.size(40.dp)
+                    ) {
+                        Icon(
+                            imageVector = capability.icon,
+                            contentDescription = stringResource(capability.label),
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                }
+                if (query.isNotEmpty()) {
+                    IconButton(onClick = { onQueryChange("") }, modifier = Modifier.size(40.dp)) {
+                        Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.clear))
+                    }
+                }
+            }
+        },
+        singleLine = true,
+        shape = CircleShape,
+        colors = TextFieldDefaults.colors(
+            focusedContainerColor = Color.Transparent,
+            unfocusedContainerColor = Color.Transparent,
+            focusedIndicatorColor = Color.Transparent,
+            unfocusedIndicatorColor = Color.Transparent,
+        ),
+        keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Search),
+        keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
+        modifier = modifier.fillMaxWidth().glass(backdrop)
+    )
+}
+
+/**
  * Headless Models content (grid + storage card + dialogs) for embedding into
- * either [ModelsScreen]'s Scaffold or the tablet Settings detail pane. The
- * caller supplies a [snackbarHostState] so snackbars hosted by an outer
- * Scaffold get the messages from here.
+ * either [ModelsScreen]'s Scaffold or the tablet Settings detail pane. Its
+ * messages show above the search field.
  */
 @Composable
 fun ModelsContent(
@@ -187,6 +285,11 @@ fun ModelsContent(
     var modelToDelete by remember { mutableStateOf<ModelInfo?>(null) }
     // Vision model awaiting the "with images / text only" download choice.
     var downloadChoiceModel by remember { mutableStateOf<ModelInfo?>(null) }
+    // While searching, only the models that match are listed.
+    var query by rememberSaveable { mutableStateOf("") }
+    // Only models with all of these are listed.
+    var filters by rememberSaveable { mutableStateOf(emptySet<ModelCapability>()) }
+    val searching = query.isNotBlank() || filters.isNotEmpty()
 
     // Show snackbar when message changes
     LaunchedEffect(snackbarMessage) {
@@ -200,8 +303,14 @@ fun ModelsContent(
     // file is present but whose image module (mmproj) is missing appears in
     // BOTH: under Downloaded as a (text-only) model, and under Available as a
     // downloadable image module.
-    val downloadedModels = allModels.filter { it.isDownloaded }
-    val availableModels = allModels.filter { !it.isDownloaded || it.needsVisionModule }
+    val downloadedModels = allModels.filter {
+        it.isDownloaded && it.model.matchesQuery(query) &&
+            it.model.capabilities(vision = it.isMmprojDownloaded).containsAll(filters)
+    }
+    val availableModels = allModels.filter {
+        (!it.isDownloaded || it.needsVisionModule) && it.model.matchesQuery(query) &&
+            it.model.capabilities().containsAll(filters)
+    }
 
     // The embedding model (document Q&A) surfaces under Downloaded when its
     // file is on disk or while its download runs — it can't be chatted with,
@@ -209,6 +318,7 @@ fun ModelsContent(
     // that) and never leaks into Available.
     val embeddingDownloadProgress = embeddingModel?.let { downloadingModels[it.model.name] }
     val showEmbeddingRow = embeddingModel != null &&
+        filters.isEmpty() && embeddingModel.model.matchesQuery(query) &&
         (embeddingModel.isDownloaded || embeddingDownloadProgress != null)
 
     // Same treatment for voice dictation: it can't be chatted with, the mic
@@ -216,6 +326,7 @@ fun ModelsContent(
     // arriving) so it never sits in Available as a chat model.
     val dictationDownloadProgress = dictationModel?.let { downloadingModels[it.model.name] }
     val showDictationRow = dictationModel != null &&
+        filters.isEmpty() && dictationModel.model.matchesQuery(query) &&
         (dictationModel.isDownloaded || dictationDownloadProgress != null)
 
     // When the device language is non-English, separate models that support the user's
@@ -231,6 +342,7 @@ fun ModelsContent(
     } else {
         emptyList()
     }
+    val showDownloaded = downloadedModels.isNotEmpty() || showEmbeddingRow || showDictationRow
 
     // Routing for an Available-row download tap:
     //  - a full vision model not yet downloaded → ask (with images / text only)
@@ -250,6 +362,10 @@ fun ModelsContent(
     // 7" tablet landscape we get 2 columns, on a Chromebook freeform window
     // we get 2-3 depending on width, and on phones we get a single column.
     val gridState = androidx.compose.foundation.lazy.grid.rememberLazyGridState()
+    // Another search starts from its first match.
+    LaunchedEffect(Unit) {
+        snapshotFlow { query to filters }.drop(1).collect { gridState.scrollToItem(0) }
+    }
     // Scroll-edge divider: shows a HorizontalDivider just below the topbar
     // once the user has scrolled past the first item, signalling that
     // content is now hidden behind the bar (same pattern as the chat scaffold).
@@ -259,6 +375,9 @@ fun ModelsContent(
                 gridState.firstVisibleItemScrollOffset > 0
         }
     }
+    val backdrop = rememberGlassBackdrop()
+    var searchHeightPx by remember { mutableIntStateOf(0) }
+    val searchHeight = with(LocalDensity.current) { searchHeightPx.toDp() }
     Box(
         modifier = modifier,
         contentAlignment = Alignment.TopCenter
@@ -276,11 +395,12 @@ fun ModelsContent(
             LazyVerticalGrid(
                 state = gridState,
                 columns = GridCells.Adaptive(minSize = 340.dp),
-                modifier = Modifier.fillMaxHeight(),
+                modifier = Modifier.fillMaxHeight().glassBackdrop(backdrop),
+                contentPadding = PaddingValues(bottom = searchHeight),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 // Storage info card spans the full grid width.
-                if (storageInfo != null) {
+                if (storageInfo != null && !searching) {
                     item(span = { GridItemSpan(maxLineSpan) }) {
                         StorageInfoCard(
                             storageInfo = storageInfo,
@@ -298,15 +418,30 @@ fun ModelsContent(
                 }
 
                 // Downloaded section header
-                item(span = { GridItemSpan(maxLineSpan) }) {
-                    Text(
-                        text = stringResource(R.string.downloaded_models),
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
-                    )
+                if (!searching || showDownloaded) {
+                    item(span = { GridItemSpan(maxLineSpan) }) {
+                        Text(
+                            text = stringResource(R.string.downloaded_models),
+                            style = MaterialTheme.typography.titleMedium,
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                        )
+                    }
                 }
 
-                if (downloadedModels.isEmpty() && !showEmbeddingRow && !showDictationRow) {
+                if (searching && !showDownloaded && availableModels.isEmpty()) {
+                    item(span = { GridItemSpan(maxLineSpan) }) {
+                        Text(
+                            text = stringResource(R.string.no_results),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 48.dp)
+                        )
+                    }
+                }
+
+                // The catalog is never empty: no models at all means still loading.
+                if (!searching && !showDownloaded && allModels.isNotEmpty()) {
                     item(span = { GridItemSpan(maxLineSpan) }) {
                         Text(
                             text = stringResource(R.string.no_downloaded_models),
@@ -432,6 +567,27 @@ fun ModelsContent(
                 }
             }
         }
+
+        SnackbarHost(
+            snackbarHostState,
+            Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = with(LocalDensity.current) { searchHeightPx.toDp() }),
+        )
+        ModelSearchField(
+            query = query,
+            onQueryChange = { query = it },
+            filters = filters,
+            onFiltersChange = { filters = it },
+            backdrop = backdrop,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .onSizeChanged { searchHeightPx = it.height }
+                .widthIn(max = 600.dp)
+                .navigationBarsPadding()
+                .imePadding()
+                .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 12.dp)
+        )
     }
     // (one less `}` here than before — the Scaffold lambda now lives in
     // ModelsScreen above and this function ends after the dialogs below.)
@@ -609,23 +765,23 @@ private fun StorageInfoCard(
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.width(12.dp))
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = if (storageInfo.isCustomFolder)
-                            stringResource(R.string.custom_folder)
-                        else
-                            stringResource(R.string.downloads_folder),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Text(
-                        text = storageInfo.path,
-                        style = MaterialTheme.typography.bodyMedium,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-                TextButton(onClick = onChangeFolderClick) {
+                // The end of the path names the folder, so a long one loses its start.
+                Text(
+                    text = storageInfo.path.trim('/').replace("/", " › "),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.StartEllipsis,
+                    modifier = Modifier
+                        .weight(1f)
+                        .alignByBaseline()
+                )
+                TextButton(
+                    onClick = onChangeFolderClick,
+                    modifier = Modifier.alignByBaseline(),
+                    // Ends in line with the bar below.
+                    contentPadding = PaddingValues(start = 12.dp)
+                ) {
                     Text(stringResource(R.string.change_folder))
                 }
             }
@@ -634,10 +790,7 @@ private fun StorageInfoCard(
 
             if (storageInfo.totalBytes > 0) {
                 val progressValue = storageInfo.usedBytes.toFloat() / storageInfo.totalBytes.toFloat()
-                LinearProgressIndicator(
-                    progress = { progressValue.coerceIn(0f, 1f) },
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                ProgressBar(progress = { progressValue.coerceIn(0f, 1f) })
                 Spacer(modifier = Modifier.height(4.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -752,75 +905,49 @@ private fun AvailableModelItem(
             Spacer(modifier = Modifier.width(12.dp))
         }
         Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = model.name,
-                style = MaterialTheme.typography.bodyLarge,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            if (downloadProgress != null) {
-                Text(
-                    text = formatDownloadStats(context, downloadProgress),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.primary
-                )
-            } else {
-                // For a module-only offer the main model is already installed,
-                // so describe just the image module rather than the full model.
-                Text(
-                    text = if (moduleOnly)
-                        stringResource(R.string.image_module_description)
-                    else
-                        model.description,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = model.name,
+                        style = MaterialTheme.typography.bodyLarge,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    // For a module-only offer the main model is already installed,
+                    // so describe just the image module rather than the full model.
+                    Text(
+                        text = if (moduleOnly)
+                            stringResource(R.string.image_module_description)
+                        else
+                            model.description,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    if (!moduleOnly && model.releaseDate != null) {
+                        Text(
+                            text = model.releaseDateLabel(),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+                ModelCapabilityIcons(
+                    model = model,
+                    vision = model.isVision,
+                    modifier = Modifier.padding(end = 4.dp)
                 )
             }
-            if (downloadProgress == null && !moduleOnly && model.releaseDate != null) {
-                Text(
-                    text = model.releaseDateLabel(),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
+            if (downloadProgress != null) DownloadProgressRow(downloadProgress)
         }
 
-        if (downloadProgress == null) {
-            ModelCapabilityIcons(
-                model = model,
-                vision = model.isVision,
-                modifier = Modifier.padding(end = 4.dp)
-            )
-        }
-
+        // One spot for both: Cancel takes Download's place.
         if (downloadProgress != null) {
-            Box(
-                modifier = Modifier.size(48.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                if (downloadProgress.progress >= 0f) {
-                    CircularProgressIndicator(
-                        progress = { downloadProgress.progress },
-                        modifier = Modifier.size(36.dp),
-                        strokeWidth = 3.dp
-                    )
-                } else {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(36.dp),
-                        strokeWidth = 3.dp
-                    )
-                }
-                IconButton(
-                    onClick = onCancelClick,
-                    modifier = Modifier.size(36.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Outlined.Close,
-                        contentDescription = stringResource(R.string.cancel),
-                        modifier = Modifier.size(18.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
+            IconButton(onClick = onCancelClick) {
+                Icon(
+                    imageVector = Icons.Outlined.Cancel,
+                    contentDescription = stringResource(R.string.cancel),
+                    tint = MaterialTheme.colorScheme.primary
+                )
             }
         } else {
             IconButton(onClick = onDownloadClick) {
@@ -837,40 +964,65 @@ private fun AvailableModelItem(
     }
 }
 
-private fun formatDownloadStats(context: Context, progress: DownloadProgress): String {
-    if (progress.progress < 0f) return progress.status
+/** Neutral, so the empty part reads as empty on the card and on the page. */
+@Composable
+private fun progressTrackColor() = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
 
-    val parts = mutableListOf<String>()
-
-    if (progress.totalBytes > 0) {
-        val downloaded = Formatter.formatFileSize(context, progress.bytesDownloaded)
-        val total = Formatter.formatFileSize(context, progress.totalBytes)
-        parts.add("$downloaded / $total")
-    } else if (progress.bytesDownloaded > 0) {
-        parts.add(Formatter.formatFileSize(context, progress.bytesDownloaded))
-    } else {
-        return progress.status
-    }
-
-    if (progress.speedBytesPerSec > 0) {
-        parts.add("${Formatter.formatFileSize(context, progress.speedBytesPerSec)}/s")
-    }
-
-    if (progress.etaSeconds > 0) {
-        parts.add(formatEta(progress.etaSeconds))
-    }
-
-    return parts.joinToString(" \u2022 ")
+/** One continuous bar: no gap after the filled part and no dot at the end. */
+@Composable
+private fun ProgressBar(progress: () -> Float) {
+    LinearProgressIndicator(
+        progress = progress,
+        modifier = Modifier.fillMaxWidth(),
+        trackColor = progressTrackColor(),
+        gapSize = 0.dp,
+        drawStopIndicator = {},
+    )
 }
 
-private fun formatEta(seconds: Long): String {
-    return when {
-        seconds < 60 -> "${seconds}s left"
-        seconds < 3600 -> "${seconds / 60}m ${seconds % 60}s left"
-        else -> {
-            val hours = seconds / 3600
-            val mins = (seconds % 3600) / 60
-            "${hours}h ${mins}m left"
+/** The bar, the size on the left, speed and time left on the right. */
+@Composable
+private fun DownloadProgressRow(progress: DownloadProgress) {
+    val started = progress.progress >= 0f && progress.bytesDownloaded > 0
+    // Progress comes once a second; the bar glides between.
+    val fraction by animateFloatAsState(
+        targetValue = progress.progress.coerceIn(0f, 1f),
+        animationSpec = tween(1000, easing = LinearEasing),
+        label = "download",
+    )
+    Column(modifier = Modifier.padding(top = 8.dp, end = 4.dp)) {
+        if (started) {
+            ProgressBar(progress = { fraction })
+        } else {
+            LinearProgressIndicator(
+                modifier = Modifier.fillMaxWidth(),
+                trackColor = progressTrackColor(),
+                gapSize = 0.dp,
+            )
+        }
+        Row(modifier = Modifier.padding(top = 4.dp)) {
+            // Digits of one width, so counting up doesn't shift the text.
+            val style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum")
+            val color = MaterialTheme.colorScheme.onSurfaceVariant
+            Text(
+                text = if (started) {
+                    DownloadProgressText.size(progress.bytesDownloaded, progress.totalBytes)
+                } else {
+                    progress.status
+                },
+                style = style,
+                color = color,
+                maxLines = 1,
+                modifier = Modifier.weight(1f),
+            )
+            if (started) {
+                Text(
+                    text = DownloadProgressText.pace(progress.speedBytesPerSec, progress.etaSeconds),
+                    style = style,
+                    color = color,
+                    maxLines = 1,
+                )
+            }
         }
     }
 }
@@ -884,8 +1036,7 @@ private fun ModelsScreenPreview() {
                 path = "/storage/emulated/0/Download",
                 usedBytes = 5_000_000_000,
                 totalBytes = 64_000_000_000,
-                availableBytes = 30_000_000_000,
-                isCustomFolder = false
+                availableBytes = 30_000_000_000
             ),
             allModels = ModelInfoProvider.allModels.take(5).mapIndexed { index, model ->
                 ModelWithStatus(model = model, isDownloaded = index < 2)

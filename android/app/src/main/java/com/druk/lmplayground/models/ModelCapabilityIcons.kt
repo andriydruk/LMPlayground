@@ -1,5 +1,6 @@
 package com.druk.lmplayground.models
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
@@ -13,10 +14,25 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.druk.lmplayground.R
+
+/** What a model can do beyond chat: its badges, and the model list's filters. */
+enum class ModelCapability(val icon: ImageVector, @param:StringRes val label: Int) {
+    VISION(Icons.Outlined.Image, R.string.cd_supports_vision),
+    TOOLS(Icons.Outlined.Build, R.string.cd_supports_tools),
+    THINKING(Icons.Outlined.Lightbulb, R.string.cd_supports_thinking),
+}
+
+/** The badges the model's row shows; see [ModelCapabilityIcons] for [vision]. */
+fun ModelInfo.capabilities(vision: Boolean = isVision): Set<ModelCapability> = buildSet {
+    if (vision) add(ModelCapability.VISION)
+    if (supportsTools) add(ModelCapability.TOOLS)
+    if (supportsThinking) add(ModelCapability.THINKING)
+}
 
 /**
  * Trailing capability icons for a model row: an image glyph for vision (image
@@ -35,32 +51,17 @@ fun ModelCapabilityIcons(
     iconSize: Dp = 18.dp,
     vision: Boolean = model.isVision,
 ) {
-    if (!vision && !model.supportsTools && !model.supportsThinking) return
+    val capabilities = model.capabilities(vision)
+    if (capabilities.isEmpty()) return
     Row(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (vision) {
+        capabilities.forEach { capability ->
             Icon(
-                imageVector = Icons.Outlined.Image,
-                contentDescription = stringResource(R.string.cd_supports_vision),
-                tint = tint,
-                modifier = Modifier.size(iconSize),
-            )
-        }
-        if (model.supportsTools) {
-            Icon(
-                imageVector = Icons.Outlined.Build,
-                contentDescription = stringResource(R.string.cd_supports_tools),
-                tint = tint,
-                modifier = Modifier.size(iconSize),
-            )
-        }
-        if (model.supportsThinking) {
-            Icon(
-                imageVector = Icons.Outlined.Lightbulb,
-                contentDescription = stringResource(R.string.cd_supports_thinking),
+                imageVector = capability.icon,
+                contentDescription = stringResource(capability.label),
                 tint = tint,
                 modifier = Modifier.size(iconSize),
             )

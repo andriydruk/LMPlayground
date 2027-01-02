@@ -6,6 +6,7 @@ struct RootView: View {
     @Environment(ModelRuntime.self) private var runtime
     @State private var showCrash = false
     @State private var showSettings = false
+    @State private var showLibrary = false
     @State private var drawerOpen = false
     @State private var debugScreen: DebugScreen?
     @Environment(\.horizontalSizeClass) private var sizeClass
@@ -23,16 +24,17 @@ struct RootView: View {
             } else {
                 if sizeClass == .compact {
                     SideDrawer(isOpen: $drawerOpen) {
-                        SessionsView(style: .drawer, showSettings: $showSettings, onOpen: { withAnimation(.snappy(duration: 0.3)) { drawerOpen = false } })
+                        SessionsView(style: .drawer, showSettings: $showSettings, onModels: { showLibrary = true },
+                                     onOpen: { withAnimation(.snappy(duration: 0.3)) { drawerOpen = false } })
                     } content: {
-                        ChatScreen()
+                        ChatScreen(isCovered: drawerOpen || showSettings || showLibrary)
                             .environment(\.openSidebar, OpenSidebarAction { withAnimation(.snappy(duration: 0.3)) { drawerOpen = true } })
                     }
                 } else {
                     NavigationSplitView {
-                        SessionsView(showSettings: $showSettings)
+                        SessionsView(showSettings: $showSettings, onModels: { showLibrary = true })
                     } detail: {
-                        ChatScreen()
+                        ChatScreen(isCovered: showSettings || showLibrary)
                     }
                 }
             }
@@ -41,13 +43,22 @@ struct RootView: View {
         .sheet(isPresented: $showSettings) {
             SettingsView()
         }
+        .sheet(isPresented: $showLibrary) {
+            NavigationStack {
+                ModelLibraryView()
+                    .toolbar { Button("Done") { showLibrary = false } }
+            }
+        }
         .sheet(item: $debugScreen) { screen in
             NavigationStack { screen.view }
         }
         #if DEBUG
         .task { await openDebugRoute() }
         #endif
-        .onAppear { showCrash = runtime.crashFromLastLaunch != nil }
+        .onAppear {
+            AppSettings.applyAppearance()
+            showCrash = runtime.crashFromLastLaunch != nil
+        }
         .alert("A model crashed the app", isPresented: $showCrash) {
             Button("OK", role: .cancel) { runtime.crashFromLastLaunch = nil }
         } message: {
@@ -63,7 +74,7 @@ extension RootView {
     /// Screenshot and review hook, debug builds only: `-uiSeedChats YES` adds
     /// the scroll test chats, `-uiOpenLatest YES` opens the newest chat,
     /// `-uiModel <filename>` loads a model and
-    /// `-uiScreen settings|faq|privacy|advanced|models` opens a screen.
+    /// `-uiScreen settings|faq|privacy|general|advanced|models` opens a screen.
     private func openDebugRoute() async {
         let defaults = UserDefaults.standard
         if defaults.bool(forKey: "uiSeedChats") {
@@ -95,7 +106,7 @@ extension RootView {
 
 /// Screens a debug launch argument can open on their own.
 enum DebugScreen: String, Identifiable {
-    case faq, privacy, advanced, models
+    case faq, privacy, general, advanced, models
 
     var id: String { rawValue }
 
@@ -104,6 +115,7 @@ enum DebugScreen: String, Identifiable {
         switch self {
         case .faq: FAQView()
         case .privacy: PrivacyPolicyView()
+        case .general: GeneralSettingsView()
         case .advanced: AdvancedSettingsView()
         case .models: ModelLibraryView()
         }

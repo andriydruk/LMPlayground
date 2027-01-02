@@ -1,7 +1,6 @@
 import Foundation
 import LlamaKit
 import Observation
-import UIKit
 
 /// The conversation screen's state and actions (Android: ConversationViewModel
 /// + GenerationCoordinator + ChatSessionStore wiring).
@@ -11,7 +10,9 @@ final class ConversationModel {
 
     // MARK: State
 
-    private(set) var session: ChatSession?
+    private(set) var session: ChatSession? {
+        didSet { if let id = session?.id { AppSettings.lastSessionId = id } }
+    }
     private(set) var messages: [ChatMessage] = []
     private(set) var isGenerating = false
     var draft = ""
@@ -27,6 +28,8 @@ final class ConversationModel {
     /// The model a reopened conversation used, when another one (or none) is
     /// loaded: offered as a one-tap switch for a few seconds.
     var sessionModelHint: ModelDescriptor?
+    /// Which line an empty chat greets with; each new chat takes the next.
+    private(set) var greetingLine = Int.random(in: 0..<6)
     /// A document waiting for the user to agree to download the embedding
     /// model.
     private(set) var documentAwaitingEmbeddingModel: RagDocument?
@@ -46,12 +49,7 @@ final class ConversationModel {
     let rag: RagStore
     @ObservationIgnored let tools = ToolRegistry()
     @ObservationIgnored private var documentsTask: Task<Void, Never>?
-    /// The streaming tick (Android: GenerationHaptics), throttled so a fast
-    /// stream feels like typing rather than one long buzz.
-    @ObservationIgnored private let haptics = UIImpactFeedbackGenerator(style: .light)
-    @ObservationIgnored private var hapticsThisTurn = false
-    @ObservationIgnored private var lastHaptic = Date.distantPast
-    private static let hapticInterval: TimeInterval = 0.06
+    @ObservationIgnored private let haptics = GenerationHaptics()
 
     /// The engine session for the current conversation, model and settings.
     private var generation: GenerationSession?
@@ -75,6 +73,7 @@ final class ConversationModel {
 
     func newConversation() {
         stop()
+        greetingLine += 1
         session = nil
         messages = []
         tools.links.restore([:])
@@ -98,6 +97,18 @@ final class ConversationModel {
             : models.downloaded.first { $0.filename == chat.modelFilename }
         observeDocuments()
         invalidateGeneration()
+    }
+
+    /// Reopen the chat that was open last; stays on a new chat if it's gone.
+    func openLastSession() {
+        guard let id = AppSettings.lastSessionId, let chat = try? store.session(id) else { return }
+        open(chat)
+    }
+
+    /// Rename a chat; the open one shows its new title at once.
+    func rename(_ id: String, title: String) {
+        guard (try? store.renameSession(id, title: title)) != nil else { return }
+        if session?.id == id { session?.title = title }
     }
 
     /// Change sampling settings: the engine session is rebuilt and the
@@ -307,7 +318,7 @@ final class ConversationModel {
         if thinkingEnabled && loaded.supportsThinking { reply.thinkingStartedAt = Date() }
         messages.append(reply)
         isGenerating = true
-        startHaptics()
+        haptics.begin(enabled: AppSettings.hapticsOnGeneration)
 
         let thinking = thinkingEnabled && loaded.supportsThinking
         let supportsThinking = loaded.supportsThinking
@@ -458,7 +469,7 @@ final class ConversationModel {
         }
         messages[last] = reply
         isGenerating = true
-        startHaptics()
+        haptics.begin(enabled: AppSettings.hapticsOnGeneration)
 
         let resume = TurnRunner.Resume(thinkingTokens: reply.thinkingTokens, responseTokens: reply.responseTokens,
                                        inThinking: inThinking)
@@ -519,17 +530,9 @@ final class ConversationModel {
             })
     }
 
-    private func startHaptics() {
-        hapticsThisTurn = AppSettings.hapticsOnGeneration
-        if hapticsThisTurn { haptics.prepare() }
-    }
-
     private func applyDelta(_ text: String, thinkingTokens: Int, responseTokens: Int, thinkingJustStarted: Bool) {
         guard isGenerating, let last = messages.indices.last else { return }
-        if hapticsThisTurn, Date().timeIntervalSince(lastHaptic) >= Self.hapticInterval {
-            haptics.impactOccurred(intensity: 0.5)
-            lastHaptic = Date()
-        }
+        haptics.received(text)
         var message = messages[last]
         if thinkingJustStarted, message.thinkingStartedAt == nil { message.thinkingStartedAt = Date() }
         if let started = message.thinkingStartedAt {

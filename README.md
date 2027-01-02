@@ -38,6 +38,7 @@ LM Playground is an app for Android, iPhone, and iPad that runs language models 
 | GPT-OSS | 20B | OpenAI |
 | Qwen 3.5 | 0.8B, 2B, 4B (all vision) | Alibaba |
 | Qwen 3 | 0.6B, 1.7B, 4B | Alibaba |
+| Bonsai 2 | 4B (vision) | PrismML |
 | Gemma 4 | E2B, E4B (vision), 12B | Google |
 | Gemma 3n | E2B, E4B | Google |
 | Gemma 3 | 1B, 4B (vision) | Google |
@@ -52,6 +53,7 @@ LM Playground is an app for Android, iPhone, and iPad that runs language models 
 | LFM3 | 1.7B, Omni 2B (vision) | Liquid AI |
 | SmolLM3 | 3B | Hugging Face |
 | MiniCPM5 | 1B, 2B | OpenBMB |
+| MiniTranslator | 2B | Caldalis |
 | Spark-X2.6 | 4B | XHToken |
 | Ministral 3 | 3B, 8B (Instruct & Reasoning, all vision) | Mistral |
 | Llama 3.2 | 1B, 3B | Meta |

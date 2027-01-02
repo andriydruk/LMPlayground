@@ -47,18 +47,7 @@ DEBUG_KEYS = {"Engine Lab", "Debug"}
 # iOS key -> Android string name, where the iOS wording differs only in
 # capitalization or phrasing and Android's translation fits.
 ALIASES = {
-    "System prompts": "system_prompts",
-    "Context size": "context_size",
-    "Repetition penalty": "repetition_penalty",
-    "Chats": "conversations",
-    "New chat": "new_conversation",
-    "Rename chat": "rename_conversation",
-    "Choose a model": "select_model",
     "Copied": "response_copied",
-    "With image understanding": "download_with_images",
-    "Available in your language": "supports_your_language",
-    "Read web pages": "tool_web_fetch_title",
-    "Photo Library": "choose_from_library",
 }
 
 # iOS key -> Android plurals name, for keys that need plural forms.
