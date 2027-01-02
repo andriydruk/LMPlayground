@@ -19,6 +19,8 @@ struct HingeReader: UIViewRepresentable {
     func makeUIView(context: Context) -> UIView {
         let view = UIView()
         view.isUserInteractionEnabled = false
+        // Older Xcodes don't have the hinge API: the app builds without it there.
+        #if compiler(>=6.4)
         if #available(iOS 27.1, *) {
             let binding = $posture
             view.addInteraction(UIHingeInteraction { _, update in
@@ -32,6 +34,7 @@ struct HingeReader: UIViewRepresentable {
                 if binding.wrappedValue != posture { binding.wrappedValue = posture }
             })
         }
+        #endif
         return view
     }
 
