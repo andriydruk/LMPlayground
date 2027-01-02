@@ -46,11 +46,17 @@ struct ChatScreen: View {
 }
 
 struct ConversationView: View {
+    /// The widest the messages and the input get: on a wide screen (the
+    /// open iPhone Duo, an iPad) they stay a centered column, so lines
+    /// don't run the whole width.
+    static let readableWidth: CGFloat = 768
+
     @Environment(ConversationModel.self) private var model
     @Environment(DictationController.self) private var dictation
     @Environment(ModelRuntime.self) private var runtime
     @Environment(ModelStore.self) private var store
     @Environment(\.openSidebar) private var openSidebar
+    @Environment(\.drawerShown) private var drawerShown
     @Environment(\.scenePhase) private var scenePhase
 
     @Binding var showPicker: Bool
@@ -72,13 +78,17 @@ struct ConversationView: View {
                 HintPills()
                 InputBar(showParams: $showParams)
             }
+            .frame(maxWidth: Self.readableWidth)
         }
         .navigationTitle(model.session?.title ?? String(localized: "New chat"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if let openSidebar {
+            // Not while the drawer is out: the folded iPhone Duo draws these
+            // two in a column of its own beside the status bar, which stays
+            // put over the pushed-aside chat.
+            if let openSidebar, !drawerShown {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Open navigation drawer", systemImage: "line.3.horizontal") { openSidebar() }
+                    Button("Open navigation drawer", systemImage: openSidebar.systemImage) { openSidebar() }
                         .accessibilityIdentifier("menuButton")
                 }
             }
@@ -86,10 +96,12 @@ struct ConversationView: View {
                 ModelTitle(action: openPicker)
                     .disabled(model.isGenerating)
             }
-            ToolbarItem(placement: .topBarTrailing) {
-                Button("New chat", systemImage: "square.and.pencil") { model.newConversation() }
-                    .keyboardShortcut("n", modifiers: .command)
-                    .accessibilityIdentifier("newChatButton")
+            if !drawerShown {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("New chat", systemImage: "square.and.pencil") { model.newConversation() }
+                        .keyboardShortcut("n", modifiers: .command)
+                        .accessibilityIdentifier("newChatButton")
+                }
             }
         }
         .onChange(of: model.isGenerating) { _, generating in
@@ -258,6 +270,7 @@ private struct MessageList<Row: View>: View {
         var fromEnd: CGFloat
         var contentHeight: CGFloat
         var visibleHeight: CGFloat
+        var visibleWidth: CGFloat
     }
 
     var body: some View {
@@ -273,6 +286,8 @@ private struct MessageList<Row: View>: View {
             }
             .scrollTargetLayout()
             .padding()
+            .frame(maxWidth: ConversationView.readableWidth)
+            .frame(maxWidth: .infinity)
             // At the end, the chat keeps the last message in place, so a
             // section opening in it would push the text above it up.
             .environment(\.holdScroll, HoldScrollAction { [tracking] in
@@ -343,7 +358,8 @@ private struct MessageList<Row: View>: View {
         let top = geometry.contentOffset.y + geometry.contentInsets.top
         let visibleEnd = top + geometry.containerSize.height
         return Extent(top: top, fromEnd: geometry.contentSize.height - visibleEnd,
-                      contentHeight: geometry.contentSize.height, visibleHeight: geometry.containerSize.height)
+                      contentHeight: geometry.contentSize.height, visibleHeight: geometry.containerSize.height,
+                      visibleWidth: geometry.containerSize.width)
     }
 
     private func scrolled(from old: Extent, to new: Extent) {
@@ -352,9 +368,12 @@ private struct MessageList<Row: View>: View {
             tracking.following = new.fromEnd <= Self.endSlack
             if new.top < Self.pageMargin && shown < model.messages.count { shown += Self.page }
         }
-        // At the end, it stays there as the reply streams in and as the
-        // keyboard or a taller input takes room.
+        // At the end, it stays there as the reply streams in, as the
+        // keyboard or a taller input takes room, and as the chat gets wider
+        // or narrower (the sidebar shown or hidden, the Duo folded or
+        // opened), which rewraps every message.
         let resized = new.visibleHeight != old.visibleHeight
+            || new.visibleWidth != old.visibleWidth
             || (model.isGenerating && new.contentHeight != old.contentHeight)
         if resized && tracking.following && !touching, let last = model.messages.last?.id {
             position.scrollTo(id: last, anchor: .bottom)

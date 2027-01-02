@@ -38,6 +38,7 @@ struct SideDrawer<Sidebar: View, Content: View>: View {
                     .opacity(0.4 + 0.6 * progress)
 
                 content
+                    .environment(\.drawerShown, isOpen || progress > 0)
                     .frame(width: geometry.size.width)
                     .overlay {
                         // Takes taps on the pushed-aside chat.
@@ -49,7 +50,7 @@ struct SideDrawer<Sidebar: View, Content: View>: View {
                                 .accessibilityAddTraits(.isButton)
                         }
                     }
-                    .clipShape(.rect(cornerRadius: 40 * progress))
+                    .clipShape(DrawerClip(cornerRadius: 40 * progress))
                     .shadow(color: .black.opacity(0.3 * progress), radius: 16)
                     .offset(x: offset)
             }
@@ -99,13 +100,36 @@ struct SideDrawer<Sidebar: View, Content: View>: View {
     }
 }
 
+/// Rounds the pushed-aside chat's corners. With the drawer closed it clips
+/// nothing: the folded iPhone Duo draws the chat's bar buttons in a column
+/// beside the status bar, outside the chat's frame, and a clip there would
+/// hide them.
+private struct DrawerClip: Shape {
+    var cornerRadius: CGFloat
+
+    var animatableData: CGFloat {
+        get { cornerRadius }
+        set { cornerRadius = newValue }
+    }
+
+    func path(in rect: CGRect) -> Path {
+        guard cornerRadius > 0 else { return Path(rect.insetBy(dx: -rect.width, dy: -rect.height)) }
+        return Path(roundedRect: rect, cornerRadius: cornerRadius, style: .continuous)
+    }
+}
+
 /// Opens the drawer from inside the chat; nil where the sidebar is always
 /// shown (iPad).
 struct OpenSidebarAction {
+    /// The button's symbol: the menu for the drawer, the sidebar beside the
+    /// chat at the Duo's fold.
+    var systemImage = "line.3.horizontal"
     let action: () -> Void
     func callAsFunction() { action() }
 }
 
 extension EnvironmentValues {
     @Entry var openSidebar: OpenSidebarAction?
+    /// The drawer is open or being dragged out over the chat.
+    @Entry var drawerShown = false
 }

@@ -1,8 +1,10 @@
 import SwiftUI
 
 /// Saved conversations, pinned first, one line each (Android:
-/// SessionListDrawer). In the iPhone drawer it draws its own header; in the
-/// iPad split view the navigation bar carries the title and buttons.
+/// SessionListDrawer). In the iPhone drawer it draws its own header. In the
+/// split view (the open iPhone Duo, the iPad) the navigation bar carries
+/// Settings, the title and the sidebar's own hide button at its top trailing
+/// corner.
 struct SessionsView: View {
     enum Style { case drawer, sidebar }
 
@@ -55,6 +57,8 @@ struct SessionsView: View {
             Button("Settings", systemImage: "gearshape") { showSettings = true }
                 .labelStyle(.iconOnly)
                 .font(.title3)
+                // Plain, like the chat's bar buttons.
+                .foregroundStyle(.primary)
                 .frame(width: 44, height: 44)
                 .glassEffect(.regular.interactive(), in: .circle)
                 .accessibilityIdentifier("settingsButton")
