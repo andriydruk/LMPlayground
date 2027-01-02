@@ -4,6 +4,8 @@ import SwiftUI
 /// (the card dims the bar too, so it lives outside the navigation stack).
 struct ChatScreen: View {
     @Environment(ConversationModel.self) private var model
+    /// The sidebar or another screen is over the chat.
+    var isCovered = false
 
     @State private var showPicker = false
     @State private var showParams = false
@@ -12,7 +14,8 @@ struct ChatScreen: View {
 
     var body: some View {
         NavigationStack {
-            ConversationView(showPicker: $showPicker, showParams: $showParams, showLibrary: $showLibrary)
+            ConversationView(showPicker: $showPicker, showParams: $showParams, showLibrary: $showLibrary,
+                             isCovered: isCovered || showPicker || showParams || showLibrary)
         }
         .overlay {
             if showPicker {
@@ -56,53 +59,103 @@ struct ConversationView: View {
     @Environment(ModelRuntime.self) private var runtime
     @Environment(ModelStore.self) private var store
     @Environment(\.openSidebar) private var openSidebar
-    @Environment(\.drawerShown) private var drawerShown
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @Environment(\.scenePhase) private var scenePhase
 
     @Binding var showPicker: Bool
     @Binding var showParams: Bool
     @Binding var showLibrary: Bool
+    var isCovered = false
     /// The user message open in the in-place editor.
     @State private var editing: ChatMessage.ID?
     @State private var sessionReport: String?
+    @State private var renaming = false
+    @State private var newTitle = ""
+    @Environment(\.chatStore) private var chatStore
 
     var body: some View {
-        messageList
-        // An inset, not an overlay: the scroll view reaches under the bar, so
-        // an overlay's top edge would sit under the status bar.
-        .safeAreaInset(edge: .top, spacing: 0) {
-            LoadingHairline()
+        // Beside the list, not an overlay on it: over an empty list, that
+        // never drew.
+        ZStack {
+            messageList
+            if model.messages.isEmpty {
+                // Gone where the keyboard leaves no room for it, rather than
+                // pushing the input under the keyboard.
+                ViewThatFits(in: .vertical) {
+                    GreetingView(lineIndex: model.greetingLine)
+                    Color.clear
+                }
+                .allowsHitTesting(false)
+            }
         }
-        .safeAreaInset(edge: .bottom) {
+        // The chat dissolves under the bar and the input: a progressive blur,
+        // strong at the screen's edge and easing off toward the chat, rather
+        // than a backing with a line under it.
+        .scrollEdgeEffectStyle(.soft, for: .vertical)
+        // A bar, not an inset, so the scroll edge effect reaches under it.
+        .safeAreaBar(edge: .bottom) {
             VStack(spacing: 8) {
-                HintPills()
-                InputBar(showParams: $showParams)
+                // A phone on its side has no room for them over the keyboard.
+                if verticalSizeClass != .compact { HintPills() }
+                InputBar(showParams: $showParams, onPickModel: openPicker,
+                         opensOnLoad: !isCovered && !renaming && editing == nil)
             }
             .frame(maxWidth: Self.readableWidth)
         }
         .navigationTitle(model.session?.title ?? String(localized: "New chat"))
         .navigationBarTitleDisplayMode(.inline)
+        // The menu on the left; new chat and the chat's own menu on the
+        // right. The chat's title stays the window's, not the bar's.
         .toolbar {
-            // Not while the drawer is out: the folded iPhone Duo draws these
-            // two in a column of its own beside the status bar, which stays
-            // put over the pushed-aside chat.
-            if let openSidebar, !drawerShown {
+            if let openSidebar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Open navigation drawer", systemImage: openSidebar.systemImage) { openSidebar() }
-                        .accessibilityIdentifier("menuButton")
+                    Button { openSidebar() } label: {
+                        if let symbol = openSidebar.systemImage {
+                            Image(systemName: symbol)
+                        } else {
+                            Image(uiImage: MenuIcon.image)
+                        }
+                    }
+                    .accessibilityLabel("Open navigation drawer")
+                    .accessibilityIdentifier("menuButton")
                 }
             }
             ToolbarItem(placement: .principal) {
-                ModelTitle(action: openPicker)
-                    .disabled(model.isGenerating)
+                Color.clear
+                    .frame(width: 1, height: 1)
+                    .accessibilityHidden(true)
             }
-            if !drawerShown {
-                ToolbarItem(placement: .topBarTrailing) {
+            // One capsule: new chat and the chat's menu.
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                Button("New chat", systemImage: "square.and.pencil") { model.newConversation() }
+                    .keyboardShortcut("n", modifiers: .command)
+                    .accessibilityIdentifier("newChatButton")
+                Menu {
                     Button("New chat", systemImage: "square.and.pencil") { model.newConversation() }
-                        .keyboardShortcut("n", modifiers: .command)
-                        .accessibilityIdentifier("newChatButton")
+                    if runtime.loaded != nil {
+                        Button("Generation Parameters", systemImage: "slider.horizontal.3") { showParams = true }
+                    }
+                    if let session = model.session {
+                        Section(session.title) {
+                            Button("Rename", systemImage: "pencil") {
+                                newTitle = session.title
+                                renaming = true
+                            }
+                            Button("Delete", systemImage: "trash", role: .destructive) { deleteChat() }
+                        }
+                    }
+                } label: {
+                    Label("More options", systemImage: "ellipsis")
                 }
+                .accessibilityIdentifier("chatMenu")
             }
+        }
+        .alert("Rename chat", isPresented: $renaming) {
+            TextField("Title", text: $newTitle)
+            Button("Save") {
+                if let id = model.session?.id { model.rename(id, title: newTitle) }
+            }
+            Button("Cancel", role: .cancel) {}
         }
         .onChange(of: model.isGenerating) { _, generating in
             if generating { editing = nil }
@@ -176,12 +229,6 @@ struct ConversationView: View {
         .onTapGesture {
             if editing == nil { UIApplication.shared.dismissKeyboard() }
         }
-        .overlay {
-            // Android: What's New while no model is loaded.
-            if model.messages.isEmpty && runtime.loaded == nil && !isLoading {
-                WhatsNewView()
-            }
-        }
     }
 
     /// Edit and regenerate run the model; branching only needs a saved chat
@@ -208,9 +255,13 @@ struct ConversationView: View {
         return actions
     }
 
-    private var isLoading: Bool {
-        if case .loading = runtime.phase { return true }
-        return false
+    /// As the sidebar's Delete: the chat, its images and its documents' files.
+    private func deleteChat() {
+        guard let id = model.session?.id else { return }
+        model.newConversation()
+        let images = (try? chatStore?.deleteSession(id)) ?? []
+        ChatImageStore.delete(images)
+        model.rag.sweepOrphanFiles()
     }
 
     private func openPicker() {
@@ -396,33 +447,32 @@ extension EnvironmentValues {
     @Entry var holdScroll: HoldScrollAction?
 }
 
-/// The centered title: the model's name over its load progress or size, and
-/// a chevron that opens the picker (Android: ConversationBar).
-private struct ModelTitle: View {
+/// The model in the message field: its name and, while it loads, how far in a
+/// lighter tone; a tap opens the picker (Android: ModelChip).
+private struct ModelChip: View {
     @Environment(ModelRuntime.self) private var runtime
     @Environment(ModelStore.self) private var store
     var action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            VStack(spacing: 0) {
-                HStack(spacing: 4) {
-                    Text(title)
-                        .font(.headline)
-                        .lineLimit(1)
-                    Image(systemName: "chevron.down")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(.secondary)
-                }
+            HStack(spacing: 4) {
+                Text(title)
+                    .fontWeight(.semibold)
+                    .lineLimit(1)
+                    // The progress gives way before the name.
+                    .layoutPriority(1)
                 if let subtitle {
                     Text(verbatim: subtitle)
-                        .font(.caption)
                         .foregroundStyle(.secondary)
                         .monospacedDigit()
                         .contentTransition(.numericText())
+                        .lineLimit(1)
                 }
             }
-            .padding(.horizontal, 12)
+            .font(.subheadline)
+            .padding(.horizontal, 6)
+            .frame(minHeight: 44)
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
@@ -443,47 +493,123 @@ private struct ModelTitle: View {
             return progress > 0 ? progress.formatted(.percent.precision(.fractionLength(0)))
                                 : String(localized: "Loading…")
         }
-        guard let loaded = runtime.loaded?.descriptor else { return nil }
-        return store.reclaimableBytes(loaded).formattedBytes
+        return nil
     }
 }
 
-/// Model-loading progress as a hairline along the bottom of the navigation
-/// bar (Android: the line under ConversationBar).
-private struct LoadingHairline: View {
+/// The sidebar button: two lines, the lower one shorter (Android:
+/// ChatIcons.Menu). A template image, so the bar tints it like a symbol.
+private enum MenuIcon {
+    static let image: UIImage = {
+        let size = CGSize(width: 20, height: 20)
+        let image = UIGraphicsImageRenderer(size: size).image { _ in
+            let path = UIBezierPath()
+            path.move(to: CGPoint(x: 2, y: 7))
+            path.addLine(to: CGPoint(x: 18, y: 7))
+            path.move(to: CGPoint(x: 2, y: 13))
+            path.addLine(to: CGPoint(x: 12, y: 13))
+            path.lineWidth = 2
+            path.lineCapStyle = .round
+            UIColor.black.setStroke()
+            path.stroke()
+        }
+        return image.withRenderingMode(.alwaysTemplate)
+    }()
+}
+
+/// Model loading as light around the message field: a glow whose colors travel
+/// around it, and a bright line, clockwise from the top, as far as the load has
+/// come (Android: loadingGlow).
+private struct LoadingGlow: View {
     @Environment(ModelRuntime.self) private var runtime
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// The field's corners; `.infinity` for a capsule.
+    var cornerRadius: CGFloat
 
     var body: some View {
-        if case .loading(_, let progress) = runtime.phase {
-            GeometryReader { geometry in
-                Rectangle()
-                    .fill(.tint)
-                    .frame(width: geometry.size.width * progress)
-                    .animation(.linear(duration: 0.2), value: progress)
+        ZStack {
+            if case .loading(_, let progress) = runtime.phase {
+                TimelineView(.animation(minimumInterval: 1 / 30, paused: reduceMotion)) { context in
+                    let turn = reduceMotion ? 0 : context.date.timeIntervalSinceReferenceDate
+                        .truncatingRemainder(dividingBy: 3.2) / 3.2
+                    GeometryReader { geometry in
+                        light(progress: progress,
+                              colors: Self.colors(turn: turn, flatness: geometry.size.height / geometry.size.width))
+                    }
+                }
+                .transition(.opacity)
             }
-            .frame(height: 2)
-            .accessibilityHidden(true)
+        }
+        .animation(.easeOut(duration: 0.5), value: isLoading)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+
+    private var isLoading: Bool {
+        if case .loading = runtime.phase { return true }
+        return false
+    }
+
+    private func light(progress: Double, colors: AngularGradient) -> some View {
+        ZStack {
+            line(to: 1, colors, width: 9).blur(radius: 9).opacity(0.6)
+            line(to: progress, colors, width: 5).blur(radius: 4).opacity(0.7)
+            line(to: 1, colors, width: 2.5).opacity(0.3)
+            line(to: progress, colors, width: 2.5)
         }
     }
-}
 
-/// What's New, centered in an empty chat while no model is loaded (Android:
-/// WhatsNewText). Same strings as Android, so it reads the same everywhere.
-private struct WhatsNewView: View {
-    var body: some View {
-        VStack(spacing: 8) {
-            Text("What's New")
-                .font(.title.weight(.semibold))
-                .padding(.bottom, 8)
-            Text("Voice — tap the mic and speak")
-            Text("Your words appear as you talk")
-            Text("Works offline in 35 languages")
+    private func line(to end: Double, _ colors: AngularGradient, width: CGFloat) -> some View {
+        Outline(cornerRadius: cornerRadius)
+            .trim(from: 0, to: end)
+            .stroke(colors, style: StrokeStyle(lineWidth: width, lineCap: .round))
+            .padding(1.25)
+            .animation(.linear(duration: 0.2), value: end)
+    }
+
+    /// Blue, violet, pink, orange and teal.
+    private static let palette: [SIMD3<Double>] = [
+        [0.10, 0.55, 1.00], [0.56, 0.36, 1.00], [1.00, 0.31, 0.64], [1.00, 0.60, 0.24], [0.18, 0.81, 0.77],
+    ]
+
+    /// The palette around the field, turned by `turn` of a full circle. The
+    /// turn happens on a circle flattened to the field's shape, so the colors
+    /// keep their pace along the long sides.
+    private static func colors(turn: Double, flatness: Double) -> AngularGradient {
+        let steps = 48
+        let stops = (0...steps).map { step in
+            let angle = Double(step) / Double(steps)
+            let place = (angle - turn + 1).truncatingRemainder(dividingBy: 1) * Double(palette.count)
+            let index = Int(place) % palette.count
+            let color = palette[index]
+                + (palette[(index + 1) % palette.count] - palette[index]) * (place - place.rounded(.down))
+            var flat = atan2(sin(angle * 2 * .pi) * flatness, cos(angle * 2 * .pi)) / (2 * .pi)
+            if flat < 0 { flat += 1 }
+            return Gradient.Stop(color: Color(red: color.x, green: color.y, blue: color.z),
+                                 location: step == steps ? 1 : flat)
         }
-        .font(.body)
-        .multilineTextAlignment(.center)
-        .foregroundStyle(.secondary)
-        .padding(.horizontal, 32)
-        .allowsHitTesting(false)
+        return AngularGradient(stops: stops, center: .center)
+    }
+
+    /// A rounded rectangle whose path starts at the middle of the top.
+    private struct Outline: Shape {
+        var cornerRadius: CGFloat
+
+        func path(in rect: CGRect) -> Path {
+            let r = min(cornerRadius, rect.width / 2, rect.height / 2)
+            var path = Path()
+            path.move(to: CGPoint(x: rect.midX, y: rect.minY))
+            path.addArc(tangent1End: CGPoint(x: rect.maxX, y: rect.minY),
+                        tangent2End: CGPoint(x: rect.maxX, y: rect.midY), radius: r)
+            path.addArc(tangent1End: CGPoint(x: rect.maxX, y: rect.maxY),
+                        tangent2End: CGPoint(x: rect.midX, y: rect.maxY), radius: r)
+            path.addArc(tangent1End: CGPoint(x: rect.minX, y: rect.maxY),
+                        tangent2End: CGPoint(x: rect.minX, y: rect.midY), radius: r)
+            path.addArc(tangent1End: CGPoint(x: rect.minX, y: rect.minY),
+                        tangent2End: CGPoint(x: rect.midX, y: rect.minY), radius: r)
+            path.closeSubpath()
+            return path
+        }
     }
 }
 
@@ -497,6 +623,11 @@ struct InputBar: View {
     @Environment(ModelRuntime.self) private var runtime
     @Environment(DictationController.self) private var dictation
     @Binding var showParams: Bool
+    /// Opens the model picker.
+    var onPickModel: () -> Void = {}
+    /// Open the keyboard when a model finishes loading; not while something
+    /// else is over the chat or has the keyboard.
+    var opensOnLoad = true
     @FocusState private var focused: Bool
     /// Set by a tap on the collapsed bar until the editor takes focus.
     @State private var expanding = false
@@ -531,6 +662,11 @@ struct InputBar: View {
         .onChange(of: focused) { _, now in
             if now { expanding = false }
         }
+        .onChange(of: runtime.loaded?.descriptor.filename) { _, loaded in
+            guard loaded != nil, opensOnLoad, !focused else { return }
+            // The editor takes focus as it appears, or now if it is there.
+            if expanded { focused = true } else { expanding = true }
+        }
         .onChange(of: dictation.state) { _, state in
             guard case .listening(let text) = state else { return }
             let base = dictationBase ?? model.draft
@@ -559,24 +695,40 @@ struct InputBar: View {
     private var collapsed: some View {
         HStack(spacing: 2) {
             attach
-            Button {
-                expanding = true
-            } label: {
-                Text("Message")
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                    .padding(.leading, 4)
-                    .contentShape(.rect)
+            if runtime.loaded == nil {
+                // Nothing to send to yet: the field offers the picker, or
+                // shows the model loading.
+                Button(action: onPickModel) {
+                    ModelStatusText()
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("modelPickerButton")
+            } else {
+                Button {
+                    expanding = true
+                } label: {
+                    Text("Message")
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                        .padding(.leading, 4)
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("messageField")
+                // The hint gives way before the name.
+                ModelChip(action: onPickModel)
+                    .layoutPriority(1)
+                    .disabled(model.isGenerating)
             }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("messageField")
-            // Dictation runs its own engine, so it works with no chat model
-            // loaded; only a reply in progress blocks it.
-            MicButton(enabled: !model.isGenerating)
+            mic
             if model.isGenerating { stop }
         }
         .padding(4)
         .glassEffect(.regular.interactive(), in: .capsule)
+        .overlay { LoadingGlow(cornerRadius: .infinity) }
     }
 
     /// The text on top, the controls in a row under it.
@@ -597,33 +749,37 @@ struct InputBar: View {
                 .task { if expanding { focused = true } }
             HStack(spacing: 2) {
                 attach
+                ModelChip(action: onPickModel)
+                    .disabled(model.isGenerating)
                 if runtime.loaded?.descriptor.offersThinkingToggle == true {
-                    Button {
-                        model.thinkingEnabled.toggle()
-                    } label: {
-                        Image(systemName: model.thinkingEnabled ? "lightbulb.fill" : "lightbulb")
-                            .font(.title3)
-                            .foregroundStyle(model.thinkingEnabled ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
-                            .frame(width: 44, height: 44)
-                            .contentShape(.rect)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(model.thinkingEnabled ? "Thinking on" : "Thinking off")
-                    .accessibilityIdentifier("thinkingToggle")
+                    ThinkingChip(isOn: model.thinkingEnabled) { model.thinkingEnabled.toggle() }
+                        .disabled(model.isGenerating)
                 }
                 Spacer()
-                MicButton(enabled: !model.isGenerating)
-                if model.isGenerating { stop } else { send }
+                mic
+                if model.isGenerating {
+                    stop
+                } else if model.canSend {
+                    send
+                }
             }
             .padding(.horizontal, 4)
             .padding(.bottom, 4)
         }
-        .glassEffect(.regular, in: .rect(cornerRadius: 26))
+        .glassEffect(.regular, in: .rect(cornerRadius: 24))
+        .overlay { LoadingGlow(cornerRadius: 24) }
     }
 
     private var attach: some View {
         AttachmentMenu(allowsImages: runtime.loaded?.supportsVision == true)
+            // In the text colour, like the mic.
+            .tint(.primary)
             .disabled(runtime.loaded == nil || model.isGenerating)
+    }
+
+    /// Waits for a model, like attach; while on it can always be stopped.
+    private var mic: some View {
+        MicButton(enabled: (runtime.loaded != nil || dictation.micOn) && !model.isGenerating)
     }
 
     private var send: some View {
@@ -634,7 +790,7 @@ struct InputBar: View {
                 .font(.body.weight(.semibold))
                 .foregroundStyle(.white)
                 .frame(width: 36, height: 36)
-                .background(Circle().fill(model.canSend ? AnyShapeStyle(.tint) : AnyShapeStyle(.gray.opacity(0.4))))
+                .background(Circle().fill(.tint))
                 .frame(width: 44, height: 44)
                 .contentShape(.rect)
         }
@@ -653,7 +809,8 @@ struct InputBar: View {
                 .font(.footnote)
                 .foregroundStyle(Color(.systemBackground))
                 .frame(width: 36, height: 36)
-                .background(Circle().fill(.primary))
+                // A plain colour: the glass would dull `.primary` to grey.
+                .background(Circle().fill(Color(.label)))
                 .frame(width: 44, height: 44)
                 .contentShape(.rect)
         }
@@ -672,6 +829,63 @@ struct InputBar: View {
         if text.isEmpty { return base }
         if base.isEmpty || base.last?.isWhitespace == true { return base + text }
         return base + " " + text
+    }
+}
+
+/// The collapsed field's text while no model is ready: the one loading and
+/// how far, or an offer to choose one (Android: the same in UserInput).
+private struct ModelStatusText: View {
+    @Environment(ModelRuntime.self) private var runtime
+    @Environment(ModelStore.self) private var store
+
+    var body: some View {
+        HStack(spacing: 4) {
+            if case .loading(let filename, let progress) = runtime.phase {
+                Text(verbatim: store.downloaded.first { $0.filename == filename }?.name ?? filename)
+                    .lineLimit(1)
+                Text(verbatim: progress > 0 ? progress.formatted(.percent.precision(.fractionLength(0)))
+                                            : String(localized: "Loading…"))
+                    .monospacedDigit()
+                    .contentTransition(.numericText())
+            } else {
+                Text("Choose a model")
+                Image(systemName: "chevron.down")
+                    .font(.footnote.weight(.semibold))
+            }
+        }
+        .foregroundStyle(.secondary)
+    }
+}
+
+/// The thinking switch as a pill beside the attach button (Android:
+/// ThinkingChip): tinted while on, an outline while off.
+private struct ThinkingChip: View {
+    var isOn: Bool
+    var action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Label("Thinking", systemImage: isOn ? "lightbulb.fill" : "lightbulb")
+                .font(.subheadline.weight(.medium))
+                // Whole; the model's name gives way.
+                .lineLimit(1)
+                .fixedSize()
+                .foregroundStyle(isOn ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+                .padding(.horizontal, 12)
+                .frame(height: 32)
+                .background {
+                    if isOn {
+                        Capsule().fill(.tint.opacity(0.15))
+                    } else {
+                        Capsule().strokeBorder(.quaternary)
+                    }
+                }
+                .frame(minHeight: 44)
+                .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(isOn ? "Thinking on" : "Thinking off")
+        .accessibilityIdentifier("thinkingToggle")
     }
 }
 

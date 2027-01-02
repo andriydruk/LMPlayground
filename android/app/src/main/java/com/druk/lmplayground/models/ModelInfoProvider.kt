@@ -47,6 +47,11 @@ object ModelInfoProvider {
     // explicit that only these six are natively supported.
     private val SMOLLM3_LANGS = listOf("en", "fr", "es", "de", "it", "pt")
     private val MINICPM_LANGS = listOf("en", "zh")
+    // MiniTranslator 2B: the 22 languages its card lists for translation.
+    private val MINITRANSLATOR_LANGS = listOf(
+        "zh", "en", "ja", "ko", "ar", "de", "fr", "es", "ru", "bn", "cs",
+        "et", "fa", "he", "id", "kn", "ro", "ta", "te", "tl", "tr", "uk"
+    )
     // The card claims 200+ languages without listing them; the broad set is
     // the closest honest filter.
     private val SPARK_LANGS = MULTILINGUAL_BROAD
@@ -130,6 +135,19 @@ object ModelInfoProvider {
             supportedLanguages = MULTILINGUAL_BROAD,
             mmprojFilename = "mmproj-Qwen_Qwen3.5-4B-f16.gguf",
             mmprojUri = Uri.parse("https://huggingface.co/bartowski/Qwen_Qwen3.5-4B-GGUF/resolve/main/mmproj-Qwen_Qwen3.5-4B-f16.gguf")
+        ),
+        // Qwen 3.5 4B with ternary weights. Q2_0 is the only packing upstream
+        // llama.cpp runs (b11556+); PQ2_0 and PTQ1_0 need PrismML's fork.
+        ModelInfo(
+            name = "Bonsai 2 4B",
+            filename = "Ternary-Bonsai-2-4B-Q2_0.gguf",
+            remoteUri = Uri.parse("https://huggingface.co/prism-ml/Ternary-Bonsai-2-4B-gguf/resolve/main/Ternary-Bonsai-2-4B-Q2_0.gguf"),
+            releaseDate = LocalDate.parse("2026-10-15"),
+            description = "PrismML \u00B7 Compact vision model \u00B7 1.21Gb + 367Mb mmproj",
+            logoRes = R.drawable.logo_prismml,
+            supportedLanguages = MULTILINGUAL_BROAD,
+            mmprojFilename = "Ternary-Bonsai-2-4B-mmproj-Q8_0.gguf",
+            mmprojUri = Uri.parse("https://huggingface.co/prism-ml/Ternary-Bonsai-2-4B-gguf/resolve/main/Ternary-Bonsai-2-4B-mmproj-Q8_0.gguf")
         ),
         ModelInfo(
             name = "Gemma 3 1B",
@@ -420,6 +438,17 @@ object ModelInfoProvider {
             logoRes = R.drawable.logo_openbmb,
             supportedLanguages = MINICPM_LANGS
         ),
+        // A MiniCPM5 2B fine-tune for translation; it keeps names and numbers
+        // more reliably than MiniCPM5 2B in Ukrainian, Russian and Romanian.
+        ModelInfo(
+            name = "MiniTranslator 2B",
+            filename = "MiniTranslator-2B-Q4_K_M.gguf",
+            remoteUri = Uri.parse("https://huggingface.co/Caldalis/MiniTranslator-2B-GGUF/resolve/main/MiniTranslator-2B-Q4_K_M.gguf"),
+            releaseDate = LocalDate.parse("2026-11-20"),
+            description = "Caldalis \u00B7 Translation model \u00B7 1.56Gb",
+            logoRes = R.drawable.logo_openbmb,
+            supportedLanguages = MINITRANSLATOR_LANGS
+        ),
         // Superseded by Spark-X2.6 below: same architecture, newer
         // post-training. Kept so an already-downloaded copy is still recognized.
         ModelInfo(
@@ -612,6 +641,7 @@ object ModelInfoProvider {
         "Qwen_Qwen3.5-0.8B-IQ4_XS.gguf",
         "Qwen_Qwen3.5-2B-IQ4_XS.gguf",
         "Qwen_Qwen3.5-4B-IQ4_XS.gguf",
+        "Ternary-Bonsai-2-4B-Q2_0.gguf",
         "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
         "LFM2.5-350M-Q4_K_M.gguf",
         "LFM2.5-1.2B-Instruct-Q4_K_M.gguf",
@@ -623,6 +653,7 @@ object ModelInfoProvider {
         "HuggingFaceTB_SmolLM3-3B-Q4_K_M.gguf",
         "MiniCPM5-1B-Q4_K_M.gguf",
         "MiniCPM5-2B-Q4_K_M.gguf",
+        "MiniTranslator-2B-Q4_K_M.gguf",
         "Spark-X2.5-4B-Q4_K_M.gguf",
         "Spark-X2.6-4B-Q4_K_M.gguf",
         "LFM3-1.7B-Q4_K_M.gguf",
@@ -655,6 +686,7 @@ object ModelInfoProvider {
         "Qwen_Qwen3.5-0.8B-IQ4_XS.gguf",
         "Qwen_Qwen3.5-2B-IQ4_XS.gguf",
         "Qwen_Qwen3.5-4B-IQ4_XS.gguf",
+        "Ternary-Bonsai-2-4B-Q2_0.gguf",
         "DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf",
         "DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf",
         "LFM2.5-350M-Q4_K_M.gguf",
@@ -667,6 +699,7 @@ object ModelInfoProvider {
         "HuggingFaceTB_SmolLM3-3B-Q4_K_M.gguf",
         "MiniCPM5-1B-Q4_K_M.gguf",
         "MiniCPM5-2B-Q4_K_M.gguf",
+        "MiniTranslator-2B-Q4_K_M.gguf",
         "Spark-X2.5-4B-Q4_K_M.gguf",
         "Spark-X2.6-4B-Q4_K_M.gguf",
         "LFM3-1.7B-Q4_K_M.gguf",
@@ -710,11 +743,13 @@ object ModelInfoProvider {
         "Qwen_Qwen3.5-0.8B-IQ4_XS.gguf" to ThinkingMode.OPTIONAL,
         "Qwen_Qwen3.5-2B-IQ4_XS.gguf" to ThinkingMode.OPTIONAL,
         "Qwen_Qwen3.5-4B-IQ4_XS.gguf" to ThinkingMode.OPTIONAL,
+        "Ternary-Bonsai-2-4B-Q2_0.gguf" to ThinkingMode.OPTIONAL,
         "gemma-4-E2B_q4_0-it.gguf" to ThinkingMode.OPTIONAL,
         "gemma-4-E4B_q4_0-it.gguf" to ThinkingMode.OPTIONAL,
         "HuggingFaceTB_SmolLM3-3B-Q4_K_M.gguf" to ThinkingMode.OPTIONAL,
         "MiniCPM5-1B-Q4_K_M.gguf" to ThinkingMode.OPTIONAL,
         "MiniCPM5-2B-Q4_K_M.gguf" to ThinkingMode.OPTIONAL,
+        "MiniTranslator-2B-Q4_K_M.gguf" to ThinkingMode.OPTIONAL,
         "granite-4.2-3b-Q4_K_M.gguf" to ThinkingMode.OPTIONAL,
         "Spark-X2.5-4B-Q4_K_M.gguf" to ThinkingMode.OPTIONAL,
         "Spark-X2.6-4B-Q4_K_M.gguf" to ThinkingMode.OPTIONAL,

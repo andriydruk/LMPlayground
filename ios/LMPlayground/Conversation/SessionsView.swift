@@ -1,10 +1,9 @@
 import SwiftUI
 
-/// Saved conversations, pinned first, one line each (Android:
-/// SessionListDrawer). In the iPhone drawer it draws its own header. In the
-/// split view (the open iPhone Duo, the iPad) the navigation bar carries
-/// Settings, the title and the sidebar's own hide button at its top trailing
-/// corner.
+/// The sidebar (Android: SessionListDrawer): models on top, then the pinned
+/// and the other saved conversations under small headings, one line each,
+/// and New chat and Settings floating at the bottom. The same in the iPhone drawer and the
+/// iPad split view.
 struct SessionsView: View {
     enum Style { case drawer, sidebar }
 
@@ -12,32 +11,33 @@ struct SessionsView: View {
     @Environment(\.chatStore) private var chatStore
     var style: Style = .sidebar
     @Binding var showSettings: Bool
+    /// Opens the model library.
+    var onModels: () -> Void = {}
+    /// Called once a chat is opened (or a new one started); the drawer closes.
     var onOpen: () -> Void = {}
 
     @State private var sessions: [ChatSession] = []
     @State private var renaming: ChatSession?
     @State private var newTitle = ""
+    /// The floating buttons', which grows with the text size.
+    @State private var buttonsHeight: CGFloat = 60
 
     var body: some View {
         VStack(spacing: 0) {
-            if style == .drawer {
-                header
-            }
+            actions
             list
         }
-        .navigationTitle("Chats")
-        .toolbar {
-            if style == .sidebar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button("Settings", systemImage: "gearshape") { showSettings = true }
-                        .keyboardShortcut(",", modifiers: .command)
-                }
-            }
-        }
+        // In the drawer the rows stop short of the trailing edge: the chat
+        // beside them takes the taps that close it. The buttons span it all.
+        .frame(maxWidth: style == .drawer ? 340 : .infinity)
+        .padding(.trailing, style == .drawer ? 64 : 0)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        // Floating over the end of the list, which scrolls under them.
+        .overlay(alignment: .bottom) { bottomButtons }
         .alert("Rename chat", isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } })) {
             TextField("Title", text: $newTitle)
             Button("Save") {
-                if let chat = renaming { try? chatStore?.renameSession(chat.id, title: newTitle) }
+                if let chat = renaming { conversation.rename(chat.id, title: newTitle) }
             }
             Button("Cancel", role: .cancel) {}
         }
@@ -49,42 +49,56 @@ struct SessionsView: View {
         }
     }
 
-    private var header: some View {
-        HStack {
-            Text("Chats")
-                .font(.title2.weight(.semibold))
-            Spacer()
-            Button("Settings", systemImage: "gearshape") { showSettings = true }
-                .labelStyle(.iconOnly)
-                .font(.title3)
-                // Plain, like the chat's bar buttons.
-                .foregroundStyle(.primary)
-                .frame(width: 44, height: 44)
-                .glassEffect(.regular.interactive(), in: .circle)
-                .accessibilityIdentifier("settingsButton")
-        }
-        // The navigation bar's height, so the title and gear line up with
-        // the chat's menu button beside them.
-        .frame(height: 44)
-        .padding(.leading, 20)
-        .padding(.trailing, 12)
-        .padding(.bottom, 8)
+    /// The model library, above the chats.
+    private var actions: some View {
+        SidebarAction(title: "Models", systemImage: "square.grid.2x2", action: onModels)
+            .accessibilityIdentifier("sidebarModels")
+            .padding(.horizontal, 10)
+        .padding(.top, style == .drawer ? 16 : 4)
     }
 
     private var list: some View {
-        List {
-            ForEach(sessions) { chat in
-                row(chat)
+        let pinned = sessions.filter(\.pinned)
+        let others = sessions.filter { !$0.pinned }
+        return List {
+            if !pinned.isEmpty {
+                header("Pinned")
+                ForEach(pinned) { chat in row(chat) }
+            }
+            if !others.isEmpty {
+                header("Chats")
+                ForEach(others) { chat in row(chat) }
             }
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
+        .scrollIndicators(.hidden)
+        .environment(\.defaultMinListRowHeight, 44)
+        // The last chats can scroll up clear of the floating buttons, and
+        // fade out as they pass under them.
+        .contentMargins(.bottom, buttonsHeight + 24, for: .scrollContent)
+        .mask {
+            VStack(spacing: 0) {
+                Color.black
+                LinearGradient(colors: [.black, .black.opacity(0)], startPoint: .top, endPoint: .bottom)
+                    .frame(height: buttonsHeight + 30)
+            }
+        }
         .overlay {
             if sessions.isEmpty {
-                ContentUnavailableView("No conversations yet", systemImage: "bubble.left.and.bubble.right",
+                ContentUnavailableView("No chats yet", systemImage: "bubble.left.and.bubble.right",
                                        description: Text("Your chats are saved here."))
             }
         }
+    }
+
+    private func header(_ title: LocalizedStringKey) -> some View {
+        Text(title)
+            .font(.subheadline.weight(.semibold))
+            .listRowSeparator(.hidden)
+            .listRowBackground(Color.clear)
+            .listRowInsets(EdgeInsets(top: 22, leading: 22, bottom: 4, trailing: 16))
+            .accessibilityAddTraits(.isHeader)
     }
 
     private func row(_ chat: ChatSession) -> some View {
@@ -93,28 +107,22 @@ struct SessionsView: View {
             if !selected { conversation.open(chat) }
             onOpen()
         } label: {
-            HStack(spacing: 6) {
-                Text(chat.title)
-                    .lineLimit(1)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                if chat.pinned {
-                    Image(systemName: "pin.fill")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .accessibilityLabel("Pinned")
-                }
-            }
-            .contentShape(.rect)
+            Text(chat.title)
+                .font(.callout)
+                .lineLimit(1)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(.rect)
         }
         .buttonStyle(.plain)
         .listRowSeparator(.hidden)
-        .listRowInsets(EdgeInsets(top: 0, leading: 20, bottom: 0, trailing: 16))
+        .listRowInsets(EdgeInsets(top: 0, leading: 22, bottom: 0, trailing: 16))
+        // Beside the chat, the open one is marked; the drawer covers the chat
+        // and closes on a choice.
         .listRowBackground(
-            Capsule()
-                .fill(selected ? Color.secondary.opacity(0.2) : .clear)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 1)
-        )
+            RoundedRectangle(cornerRadius: 12)
+                .fill(Color.primary.opacity(selected && style != .drawer ? 0.1 : 0))
+                .padding(.horizontal, 10))
+        .accessibilityAddTraits(selected ? .isSelected : [])
         // A long press, as on Android; horizontal drags close the drawer.
         .contextMenu {
             Button(chat.pinned ? "Unpin" : "Pin", systemImage: chat.pinned ? "pin.slash" : "pin") {
@@ -128,11 +136,81 @@ struct SessionsView: View {
         }
     }
 
+    /// New chat, in the accent colour, and Settings, floating at the bottom.
+    private var bottomButtons: some View {
+        HStack {
+            Button {
+                conversation.newConversation()
+                onOpen()
+            } label: {
+                Label("New chat", systemImage: "square.and.pencil")
+                    .font(.headline)
+                    .padding(.horizontal, 4)
+                    .frame(minHeight: 34)
+            }
+            .buttonStyle(.glassProminent)
+            .tint(Color(red: 0.1, green: 0.55, blue: 1))
+            .accessibilityIdentifier("sidebarNewChat")
+            Spacer()
+            Button {
+                showSettings = true
+            } label: {
+                Image(systemName: "gearshape")
+                    .font(.title3)
+                    .frame(minWidth: 36, minHeight: 36)
+            }
+            .buttonStyle(.glass)
+            .buttonBorderShape(.circle)
+            .keyboardShortcut(",", modifiers: .command)
+            .accessibilityLabel("Settings")
+            .accessibilityIdentifier("settingsButton")
+        }
+        .padding(.horizontal, 14)
+        .padding(.bottom, 10)
+        .onGeometryChange(for: CGFloat.self, of: \.size.height) { buttonsHeight = $0 }
+    }
+
     private func delete(_ chat: ChatSession) {
         if conversation.session?.id == chat.id { conversation.newConversation() }
         let images = (try? chatStore?.deleteSession(chat.id)) ?? []
         ChatImageStore.delete(images)
         // Its documents' rows went with it; drop their file copies.
         conversation.rag.sweepOrphanFiles()
+    }
+}
+
+/// A destination above the chats: an icon and a label, full width.
+private struct SidebarAction: View {
+    let title: LocalizedStringKey
+    let systemImage: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 14) {
+                Image(systemName: systemImage)
+                    .font(.title3)
+                    .frame(width: 28)
+                Text(title)
+                    .font(.title3)
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 12)
+            .frame(minHeight: 48)
+            .contentShape(.rect)
+        }
+        .buttonStyle(SidebarRowStyle())
+    }
+}
+
+/// A sidebar row: highlighted with a pill while pressed.
+private struct SidebarRowStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .foregroundStyle(.primary)
+            .background(
+                Capsule()
+                    .fill(Color.primary.opacity(configuration.isPressed ? 0.1 : 0))
+            )
     }
 }

@@ -13,11 +13,11 @@ struct AttachmentMenu: View {
 
     var body: some View {
         Menu {
-            Button("Document", systemImage: "doc.text") { showDocuments = true }
+            Button("Attach document", systemImage: "doc.text") { showDocuments = true }
             if allowsImages {
-                Button("Photo Library", systemImage: "photo.on.rectangle") { showLibrary = true }
+                Button("Choose from library", systemImage: "photo.on.rectangle") { showLibrary = true }
                 if UIImagePickerController.isSourceTypeAvailable(.camera) {
-                    Button("Camera", systemImage: "camera") { showCamera = true }
+                    Button("Take photo", systemImage: "camera") { showCamera = true }
                 }
             }
         } label: {

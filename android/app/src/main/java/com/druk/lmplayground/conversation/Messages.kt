@@ -26,15 +26,16 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.druk.lmplayground.R
+import com.druk.lmplayground.theme.GlassBackdrop
+import com.druk.lmplayground.theme.glass
+import com.druk.lmplayground.theme.glassBackdrop
 import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.HazeStyle
 import dev.chrisbanes.haze.hazeEffect
 import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.delay
@@ -51,20 +52,13 @@ fun Messages(
     // now overlaps the bottom of the message list.
     bottomInset: Dp = 0.dp,
     hazeState: HazeState? = null,
-    hazeStyle: HazeStyle = HazeStyle.Unspecified,
+    backdrop: GlassBackdrop? = null,
     isGenerating: Boolean = false,
     // Auto-scroll "follow the latest" flag, hoisted to the caller so the
     // jump-to-bottom button (now rendered above this list) can re-arm it.
     piningBottom: Boolean = false,
     onPiningBottomChange: (Boolean) -> Unit = {},
-    sessionModelHint: Pair<String, String>? = null,
-    onSessionModelHintClick: ((String) -> Unit)? = null,
-    onSessionModelHintDismiss: (() -> Unit)? = null,
     onTokenCountClicked: (() -> Unit)? = null,
-    // Non-null (the model name) when a vision model is loaded without its image
-    // module — surfaces a one-time "Add image support" download pill.
-    visionModuleHint: String? = null,
-    onVisionModuleHintClick: (() -> Unit)? = null,
     onImageClick: (Uri) -> Unit = {},
     // Edit & re-send a user message (text = the new content).
     onEditMessage: ((Message, String) -> Unit)? = null,
@@ -89,6 +83,7 @@ fun Messages(
             modifier = Modifier
                 .fillMaxSize()
                 .then(if (hazeState != null) Modifier.hazeSource(hazeState) else Modifier)
+                .then(if (backdrop != null) Modifier.glassBackdrop(backdrop) else Modifier)
         ) {
             itemsIndexed(
                 items = messages,
@@ -131,16 +126,30 @@ fun Messages(
                 }
             }
         }
+    }
+}
 
-        // The jump-to-bottom button is rendered by the caller above all chrome.
-        // This list still owns the transient "previously used model" hint pill,
-        // which sits just above the input dock (frosted, like the bars).
+/**
+ * The pills just above the input: the model this chat last used, or an offer
+ * of the image module that a loaded vision model lacks. Over the messages and
+ * an empty chat alike.
+ */
+@Composable
+internal fun ChatHintPills(
+    sessionModelHint: Pair<String, String>?,
+    onSessionModelHintClick: (String) -> Unit,
+    onSessionModelHintDismiss: () -> Unit,
+    visionModuleHint: Boolean,
+    onVisionModuleHintClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    backdrop: GlassBackdrop? = null,
+) {
+    Box(modifier) {
         if (sessionModelHint != null) {
             LaunchedEffect(sessionModelHint) {
                 delay(3000)
-                onSessionModelHintDismiss?.invoke()
+                onSessionModelHintDismiss()
             }
-            val frosted = hazeState != null
             ExtendedFloatingActionButton(
                 icon = {
                     Icon(
@@ -152,33 +161,23 @@ fun Messages(
                 text = {
                     Text(text = stringResource(R.string.previously_used_model, sessionModelHint.first))
                 },
-                onClick = { onSessionModelHintClick?.invoke(sessionModelHint.second) },
+                onClick = { onSessionModelHintClick(sessionModelHint.second) },
                 shape = CircleShape,
-                containerColor = if (frosted) Color.Transparent else MaterialTheme.colorScheme.surface,
+                containerColor = Color.Transparent,
                 contentColor = MaterialTheme.colorScheme.primary,
-                elevation = if (frosted) {
-                    FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp)
-                } else {
-                    FloatingActionButtonDefaults.elevation()
-                },
+                elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp),
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
-                    .padding(bottom = bottomInset)
                     .offset(x = 0.dp, y = (-32).dp)
                     .height(36.dp)
-                    .then(
-                        if (hazeState != null) {
-                            Modifier.clip(CircleShape).hazeEffect(hazeState, hazeStyle)
-                        } else Modifier
-                    )
+                    .glass(backdrop)
             )
         }
 
         // One-time offer to download a vision model's missing image module.
         // Mirrors the model-hint pill above, but is a CTA (no auto-dismiss) and
         // only shows when the model-hint pill isn't occupying the same slot.
-        if (visionModuleHint != null && sessionModelHint == null) {
-            val frosted = hazeState != null
+        if (visionModuleHint && sessionModelHint == null) {
             ExtendedFloatingActionButton(
                 icon = {
                     Icon(
@@ -190,25 +189,16 @@ fun Messages(
                 text = {
                     Text(text = stringResource(R.string.vision_module_available))
                 },
-                onClick = { onVisionModuleHintClick?.invoke() },
+                onClick = { onVisionModuleHintClick() },
                 shape = CircleShape,
-                containerColor = if (frosted) Color.Transparent else MaterialTheme.colorScheme.surface,
+                containerColor = Color.Transparent,
                 contentColor = MaterialTheme.colorScheme.primary,
-                elevation = if (frosted) {
-                    FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp)
-                } else {
-                    FloatingActionButtonDefaults.elevation()
-                },
+                elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp),
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
-                    .padding(bottom = bottomInset)
                     .offset(x = 0.dp, y = (-32).dp)
                     .height(36.dp)
-                    .then(
-                        if (hazeState != null) {
-                            Modifier.clip(CircleShape).hazeEffect(hazeState, hazeStyle)
-                        } else Modifier
-                    )
+                    .glass(backdrop)
             )
         }
     }

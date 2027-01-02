@@ -7,7 +7,7 @@
     <string name="menu_home">ホーム</string>
     <string name="menu_gallery">ギャラリー</string>
     <string name="menu_slideshow">スライドショー</string>
-    <string name="conversations">会話</string>
+    <string name="conversations">チャット</string>
     <string name="profile">プロフィール</string>
     <string name="jumpBottom">一番下へ移動</string>
     <string name="send">送信</string>
@@ -37,6 +37,7 @@
     <string name="not_available_subtitle">しばらくしてからもう一度お試しください！</string>
     <string name="attached_image">添付画像</string>
     <string name="search">検索</string>
+    <string name="no_results">結果なし</string>
     <string name="info">情報</string>
     <string name="more_options">その他のオプション</string>
     <string name="touch_and_hold_to_record">長押しで録音</string>
@@ -103,7 +104,7 @@
     <string name="faq_q13">ウェブツールは私のデータをオンラインに送信しますか？</string>
     <string name="faq_a13">有効にしたときだけです。ウェブ検索はモデルのクエリを DuckDuckGo に送信し、ウェブページを取得はモデルが開くことを選んだページをダウンロードします——これらのリクエストは開発者ではなくウェブサイト自体に送られます。JavaScript を実行はインターネットにアクセスせず、完全にデバイス上にとどまります。すべてのツールがオフのとき（デフォルト）、何もデバイスから外部に出ることはありません。詳細はプライバシーポリシーをご覧ください。</string>
     <string name="faq_q14">応答の準備ができたらアプリは通知してくれますか？</string>
-    <string name="faq_a14">はい。アプリがバックグラウンドにある間、通知がモデルの状態——読み込み済み、生成中、そして応答の準備完了——を追跡し、応答をコピーまたは共有できるようにします。設定 \u2192 サウンドと触覚 で短い完了チャイムを有効にすることもできます。モデルのダウンロードは、速度と残り時間を示す専用の進捗通知を表示します。</string>
+    <string name="faq_a14">はい。アプリがバックグラウンドにある間、通知がモデルの状態——読み込み済み、生成中、そして応答の準備完了——を追跡し、応答をコピーまたは共有できるようにします。設定 → 一般 → 生成完了時にサウンドを再生 で短い完了チャイムを有効にすることもできます。モデルのダウンロードは、速度と残り時間を示す専用の進捗通知を表示します。</string>
     <string name="faq_q15">音声入力で自分の声がどこかに送信されますか？</string>
     <string name="faq_a15">いいえ。チャット入力欄のマイクをタップして話すと、音声認識モデルが話しているそばから端末上で文字に変換します（35 言語対応）。音声が保存されたり送信されたりすることはなく、音声入力は完全にオフラインで動作します。モデル（718 MB）は、初めてマイクを使うときに一度だけダウンロードされます。</string>
     <string name="models">モデル</string>
@@ -112,8 +113,6 @@
     <string name="download_model">ダウンロード</string>
     <string name="storage_used_models">モデル：%s</string>
     <string name="storage_available">空き容量 %s</string>
-    <string name="downloads_folder">ダウンロードフォルダ</string>
-    <string name="custom_folder">カスタムフォルダ</string>
     <string name="delete_model_confirm">%s を削除しますか？</string>
     <string name="delete_model_message">モデルファイルが完全に削除されます。</string>
     <string name="downloaded_models">ダウンロード済み</string>
@@ -144,14 +143,14 @@
     <string name="migrating_models">モデルを移行中</string>
     <string name="migration_progress">%2$d 個中 %1$d 個をコピー中</string>
     <string name="select_model">モデルを選択</string>
-    <string name="new_conversation">新しい会話</string>
+    <string name="new_conversation">新しいチャット</string>
     <string name="close">閉じる</string>
     <string name="pinned_label">ピン留め</string>
     <string name="unpin">ピン留めを外す</string>
     <string name="pin">ピン留め</string>
     <string name="rename">名前を変更</string>
     <string name="delete">削除</string>
-    <string name="rename_conversation">会話の名前を変更</string>
+    <string name="rename_conversation">チャットの名前を変更</string>
     <string name="previously_used_model">前回使用：%s</string>
     <string name="choose_storage_folder">保存先フォルダを選択</string>
     <string name="choose_storage_folder_message">モデルを保存するフォルダを選択してください。アプリの使用に必要です。</string>
@@ -160,7 +159,7 @@
     <string name="generation_parameters">生成パラメータ</string>
     <string name="reset">リセット</string>
     <string name="context_size">コンテキストサイズ</string>
-    <string name="will_reset_conversation">会話がリセットされます</string>
+    <string name="will_reset_conversation">チャットがリセットされます</string>
     <string name="thinking_budget">思考バジェット</string>
     <string name="tokens_value">%d トークン</string>
     <string name="temperature">温度</string>
@@ -177,13 +176,6 @@
     <string name="expand_thinking">思考を展開する</string>
     <string name="thoughts">思考</string>
     <string name="functionality_not_available">機能は利用できません \uD83D\uDE48</string>
-    <string name="whats_new">新機能</string>
-    <string name="whats_new_vision">Vision — 写真を送って、それについてチャット</string>
-    <string name="whats_new_vision_detail">ギャラリーから画像を選ぶか、撮影</string>
-    <string name="whats_new_vision_models">Gemma、Qwen &amp; Ministral に対応</string>
-    <string name="whats_new_item_1">新しい Gemma 4 モデル（E2B、E4B）</string>
-    <string name="whats_new_item_2">モデルごとの生成パラメータ</string>
-    <string name="whats_new_item_3">思考バジェット制御</string>
 
     <!-- System prompts -->
     <string name="system_prompts">システムプロンプト</string>
@@ -246,7 +238,6 @@
     <string name="screenshot_download_models_sub">お好きなフォルダへ</string>
     <string name="supports_your_language">お使いの言語に対応</string>
     <string name="other_models">その他のモデル</string>
-    <string name="language">言語</string>
     <string name="language_system_default">システムのデフォルト</string>
 
     <!-- Inference engine service notification (foreground service while a
@@ -258,26 +249,17 @@
     <string name="inference_notification_loaded_title">モデルを読み込みました</string>
     <string name="inference_engine_crashed">おっと、問題が発生しました。\nモデルを再読み込みしてください。</string>
     <string name="message_too_large">メッセージが %1$d KB で、上限の %2$d KB を超えています。もっと短いメッセージを送ってください。</string>
-    <string name="replay_history_too_large">会話履歴が大きすぎて、このモデルに再読み込みできません。新しいチャットを開始して続けてください。</string>
+    <string name="replay_history_too_large">チャット履歴が大きすぎて、このモデルに再読み込みできません。新しいチャットを開始して続けてください。</string>
     <string name="system_prompt_too_large">システムプロンプトが %1$d KB で、上限の %2$d KB を超えています。もっと短いプロンプトをお試しください。</string>
-    <string name="history_message_too_large">この会話に保存されているメッセージが大きすぎて再読み込みできません。新しいチャットを開始して続けてください。</string>
+    <string name="history_message_too_large">このチャットに保存されているメッセージが大きすぎて再読み込みできません。新しいチャットを開始して続けてください。</string>
     <string name="model_load_failed_status">モデルを読み込めませんでした</string>
     <string name="model_load_failed_title">モデルを読み込めませんでした</string>
     <string name="model_load_failed_message">%1$s を読み込めませんでした。ファイルが破損しているか、このバージョンのアプリでまだ対応していないアーキテクチャが使われている可能性があります。別のモデルを試すか、アプリを更新してください。</string>
     <string name="model_load_failed_dismiss">OK</string>
 
-    <!-- What's New (1.7.0) -->
-    <string name="whats_new_tools">ウェブ検索、ページ取得、JavaScript の実行</string>
-    <string name="whats_new_cache">キャッシュされたプロンプト &amp; ツールで応答がさらに高速に</string>
-    <string name="set_up_tools">ツールを設定</string>
-
-    <!-- Sound and Haptic -->
-    <string name="sound_and_haptic">サウンドと触覚</string>
-    <string name="sound_and_haptic_subtitle">完了音と入力時の触覚フィードバック</string>
+    <!-- Completion sound -->
     <string name="sound_on_completion_title">生成完了時にサウンドを再生</string>
     <string name="sound_on_completion_desc">アプリがバックグラウンドにあるときにモデルが応答を完了すると、短いチャイムを鳴らします。</string>
-    <string name="haptic_on_generation_title">生成時の触覚フィードバック</string>
-    <string name="haptic_on_generation_desc">応答の各部分がストリーミングされるたびに、やさしく振動します。</string>
 
     <!-- Tools -->
     <string name="tools">ツール</string>
@@ -348,12 +330,6 @@
     <string name="tools_unsupported">このモデルはツールに対応していません</string>
     <string name="vision_module_available">画像サポートを追加 · ダウンロード</string>
     <string name="vision_module_downloading">画像サポートをダウンロード中 — 次回このモデルを読み込むときに使えます</string>
-    <string name="whats_new_documents">ドキュメント — ファイルについて質問</string>
-    <string name="whats_new_documents_detail">PDF、Wordファイル、電子書籍などを添付</string>
-    <string name="whats_new_documents_search">デバイス内検索で適切な箇所を見つけます</string>
-    <string name="whats_new_voice">音声 — マイクをタップして話す</string>
-    <string name="whats_new_voice_detail">話すそばから文字が表示されます</string>
-    <string name="whats_new_voice_languages">35 言語でオフライン動作</string>
     <string name="dictation_start">音声入力を開始</string>
     <string name="dictation_stop">音声入力を停止</string>
     <string name="dictation_permission_denied">音声入力にはマイクへのアクセスを許可してください。</string>
@@ -369,4 +345,30 @@
     <string name="branch_title">%1$s（分岐）</string>
     <string name="branch_title_numbered">%1$s（分岐 %2$d）</string>
     <string name="branch_created">新しいチャットで続けています</string>
+
+    <!-- General settings -->
+    <string name="general">一般</string>
+    <string name="general_subtitle">外観、言語、触覚フィードバック</string>
+    <string name="first_screen">最初の画面</string>
+    <string name="last_opened_chat">最後に開いたチャット</string>
+    <string name="appearance">外観</string>
+    <string name="appearance_system">システム</string>
+    <string name="appearance_light">ライト</string>
+    <string name="appearance_dark">ダーク</string>
+    <string name="app_language">アプリの言語</string>
+    <string name="haptic_feedback">触覚フィードバック</string>
+    <string name="greeting_morning">おはようございます</string>
+    <string name="greeting_afternoon">こんにちは</string>
+    <string name="greeting_evening">こんばんは</string>
+    <string name="greeting_mind_today">今日は何を考えていますか？</string>
+    <string name="greeting_mind_tonight">今夜は何を考えていますか？</string>
+    <string name="greeting_help">何かお手伝いしましょうか？</string>
+    <string name="greeting_start">何から始めましょうか？</string>
+    <string name="greeting_ask">何でも聞いてください</string>
+    <string name="greeting_working">何に取り組んでいますか？</string>
+    <string name="greeting_idea">試してみたいアイデアはありますか？</string>
+    <string name="attach">添付</string>
+    <string name="remove_image">画像を削除</string>
+    <string name="thinking_on">思考オン</string>
+    <string name="thinking_off">思考オフ</string>
 </resources>

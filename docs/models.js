@@ -23,13 +23,15 @@ const LANG_ISO = { iw:'he', in:'id', nb:'no', fil:'tl' };
 
 // Models data — sourced from app/src/main/java/com/druk/lmplayground/models/ModelInfoProvider.kt
 // Sorted by release date (newest first). `tools` mirrors the app's TOOL_CAPABLE set (hammer badge).
-// Sizes are Q4_K_M except Qwen 3.5 (Q3_K_M) and GPT-OSS (MXFP4).
+// Sizes are Q4_K_M except Bonsai 2 (Q2_0), Qwen 3.5 (Q3_K_M) and GPT-OSS (MXFP4).
 const MODELS = [
   // 2026-10-27
   { name:'LFM3 Omni 2B',            provider:'Liquid AI', desc:'Omni-modal vision model',         size:'1.61 GB',  quant:'Q4_K_M', tags:['new','chat'],                 tools:true,  langs:LFM3_OMNI_LANGS },
   { name:'LFM3 1.7B',               provider:'Liquid AI', desc:'Agentic reasoning model',         size:'1.10 GB',  quant:'Q4_K_M', tags:['new','reason','chat'],        tools:true,  langs:LFM25_LANGS },
   // 2026-10-19
   { name:'Spark-X2.6 4B',           provider:'XHToken',   desc:'Hybrid reasoning model',          size:'3.54 GB',  quant:'Q4_K_M', tags:['new','reason','chat'],        tools:true,  langs:MULTILINGUAL_BROAD },
+  // 2026-10-15
+  { name:'Bonsai 2 4B',             provider:'PrismML',   desc:'Compact vision model',            size:'1.21 GB',  quant:'Q2_0',   tags:['new','reason','chat'],        tools:true,  langs:MULTILINGUAL_BROAD },
   // 2026-09-06
   { name:'MiniCPM5 2B',             provider:'OpenBMB',   desc:'Hybrid reasoning model',          size:'1.56 GB',  quant:'Q4_K_M', tags:['new','reason','chat'],        tools:true,  langs:MINICPM_LANGS },
   // 2026-08-25
@@ -94,12 +96,12 @@ const MODELS = [
 
 const VISION_MODELS = new Set([
   'LFM3 Omni 2B', 'LFM2.5 VL 3B', 'LFM2.5 VL 1.6B', 'LFM2.5 VL 450M',
-  'Gemma 4 E4B', 'Gemma 4 E2B', 'Qwen 3.5 4B', 'Qwen 3.5 2B', 'Qwen 3.5 0.8B',
+  'Bonsai 2 4B', 'Gemma 4 E4B', 'Gemma 4 E2B', 'Qwen 3.5 4B', 'Qwen 3.5 2B', 'Qwen 3.5 0.8B',
   'Gemma 3 4B', 'Ministral 3 8B Reasoning', 'Ministral 3 8B Instruct',
   'Ministral 3 3B Reasoning', 'Ministral 3 3B Instruct',
 ]);
 const LOGOS = {
-  'Liquid AI': 'liquid', 'XHToken': 'xhtoken', 'OpenBMB': 'openbmb', 'IBM': 'ibm', 'Google': 'google',
+  'Liquid AI': 'liquid', 'XHToken': 'xhtoken', 'PrismML': 'prismml', 'OpenBMB': 'openbmb', 'IBM': 'ibm', 'Google': 'google',
   'Alibaba': 'qwen', 'NVIDIA': 'nvidia', 'OpenAI': 'openai', 'Hugging Face': 'huggingface',
   'DeepSeek': 'deepseek', 'Microsoft': 'microsoft', 'Mistral': 'mistral', 'Meta': 'meta'
 };

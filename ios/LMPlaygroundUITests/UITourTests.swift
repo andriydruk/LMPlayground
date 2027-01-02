@@ -28,7 +28,7 @@ final class UITourTests: XCTestCase {
         app.buttons["menuButton"].tap()
         sleep(1)
         shot("drawer")
-        // A tap on the pushed-aside chat closes the drawer.
+        // A tap on the blurred chat closes the drawer.
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
         sleep(1)
         shot("drawer-closed")
@@ -67,7 +67,9 @@ final class UITourTests: XCTestCase {
         sleep(1)
         shot("loaded")
 
-        app.buttons["messageField"].tap()
+        // The editor opens by itself once the model is loaded.
+        let collapsed = app.buttons["messageField"]
+        if collapsed.exists { collapsed.tap() }
         let field = app.textViews["messageField"].exists ? app.textViews["messageField"] : app.textFields["messageField"]
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         sleep(1)

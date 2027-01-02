@@ -12,10 +12,12 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -70,7 +72,7 @@ class RagRepositoryTest {
     private lateinit var scope: CoroutineScope
     private lateinit var collectorScope: CoroutineScope
     private lateinit var repository: RagRepository
-    private val failures = mutableListOf<RagRepository.IndexingFailure>()
+    private val failures = Channel<RagRepository.IndexingFailure>(Channel.UNLIMITED)
 
     @Before
     fun setUp() {
@@ -85,9 +87,8 @@ class RagRepositoryTest {
         // Failure events land here. Separate scope: the collector never
         // completes, so it must not be one of the children attachAndAwait
         // joins.
-        failures.clear()
         collectorScope = CoroutineScope(SupervisorJob() + UnconfinedTestDispatcher())
-        collectorScope.launch { repository.indexingFailures.collect { failures.add(it) } }
+        collectorScope.launch { repository.indexingFailures.collect { failures.send(it) } }
     }
 
     @After
@@ -127,6 +128,14 @@ class RagRepositoryTest {
         scope.coroutineContext.job.children.forEach { it.join() }
         docId
     }
+
+    /**
+     * The failure reported for the last attach. The indexing job can finish on
+     * a Room thread before the collector has seen its event, so joining the
+     * job is not enough: wait for the event itself.
+     */
+    private suspend fun awaitFailure(): RagRepository.IndexingFailure =
+        withTimeout(5_000) { failures.receive() }
 
     @Test
     fun `attach indexes a text document to READY with chunks`() = runBlocking {
@@ -192,8 +201,8 @@ class RagRepositoryTest {
         // No chip left behind — the failure arrives as a one-shot event.
         assertEquals(null, db.ragDao().getDocument(docId))
         assertEquals(
-            listOf(RagRepository.IndexingFailure("data.bin", "UNSUPPORTED")),
-            failures,
+            RagRepository.IndexingFailure("data.bin", "UNSUPPORTED"),
+            awaitFailure(),
         )
         assertFalse(repository.hasReadyDocuments(sessionId))
     }
@@ -206,7 +215,7 @@ class RagRepositoryTest {
         val docId = attachAndAwait(sessionId, writeTextFile("t.txt", "some text"), "t.txt")
 
         assertEquals(null, db.ragDao().getDocument(docId))
-        assertEquals(RagRepository.ERROR_EMBEDDING, failures.single().reasonCode)
+        assertEquals(RagRepository.ERROR_EMBEDDING, awaitFailure().reasonCode)
     }
 
     @Test
@@ -220,7 +229,7 @@ class RagRepositoryTest {
         )
 
         assertEquals(null, db.ragDao().getDocument(docId))
-        assertEquals("TOO_LARGE", failures.single().reasonCode)
+        assertEquals("TOO_LARGE", awaitFailure().reasonCode)
     }
 
     @Test

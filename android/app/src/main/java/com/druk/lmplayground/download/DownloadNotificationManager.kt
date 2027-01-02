@@ -9,7 +9,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
-import android.text.format.Formatter
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.work.WorkManager
@@ -142,37 +141,11 @@ class DownloadNotificationManager(private val context: Context) {
         speedBytesPerSec: Long,
         etaSeconds: Long
     ): String {
-        val parts = mutableListOf<String>()
-
-        if (totalBytes > 0) {
-            val downloaded = Formatter.formatFileSize(context, bytesDownloaded)
-            val total = Formatter.formatFileSize(context, totalBytes)
-            parts.add("$downloaded / $total")
-        } else if (bytesDownloaded > 0) {
-            parts.add(Formatter.formatFileSize(context, bytesDownloaded))
-        }
-
-        if (speedBytesPerSec > 0) {
-            parts.add("${Formatter.formatFileSize(context, speedBytesPerSec)}/s")
-        }
-
-        if (etaSeconds > 0) {
-            parts.add(formatEta(etaSeconds))
-        }
-
-        return parts.joinToString(" \u2022 ")
-    }
-
-    private fun formatEta(seconds: Long): String {
-        return when {
-            seconds < 60 -> "${seconds}s left"
-            seconds < 3600 -> "${seconds / 60}m ${seconds % 60}s left"
-            else -> {
-                val hours = seconds / 3600
-                val mins = (seconds % 3600) / 60
-                "${hours}h ${mins}m left"
-            }
-        }
+        if (totalBytes <= 0 && bytesDownloaded <= 0) return ""
+        return listOf(
+            DownloadProgressText.size(bytesDownloaded, totalBytes),
+            DownloadProgressText.pace(speedBytesPerSec, etaSeconds),
+        ).filter { it.isNotEmpty() }.joinToString(" \u00B7 ")
     }
 
     class CancelDownloadReceiver : BroadcastReceiver() {

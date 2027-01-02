@@ -4,6 +4,7 @@ import android.app.Activity
 import android.app.Application
 import android.content.ComponentName
 import android.os.Bundle
+import androidx.appcompat.app.AppCompatDelegate
 import com.druk.llamacpp.InferenceClient
 import com.druk.llamacpp.LlamaCpp
 import com.druk.lmplayground.data.AppDatabase
@@ -59,6 +60,8 @@ class App : Application() {
         // process only needs to host LlamaService — skip Room, repos, and
         // the inference-client binding (no service to bind from there).
         if (ProcessUtils.isLlamaProcess()) return
+
+        AppCompatDelegate.setDefaultNightMode(StoragePreferences(this).appearance.nightMode)
 
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
             override fun onActivityStarted(activity: Activity) {

@@ -161,7 +161,8 @@ internal fun MicButton(
         Icon(
             imageVector = Icons.Filled.Mic,
             contentDescription = description,
-            modifier = if (!enabled) Modifier.alpha(0.8f) else Modifier,
+            // As faint as the other disabled buttons.
+            modifier = if (!enabled) Modifier.alpha(0.38f) else Modifier,
             tint = LocalContentColor.current,
         )
     }
